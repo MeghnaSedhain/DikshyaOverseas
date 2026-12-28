@@ -1,18 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowRight, ArrowDown, Play, Pause, Volume2, VolumeX } from 'lucide-react';
+import { Play, Pause } from 'lucide-react';
 import { COMPANY_INFO } from '../data/siteData';
 import { APPLE_EASE } from './MotionPrimitives';
-import { scrollToSection } from './SmoothScroll';
 
 export default function HeroSection() {
   const navigate = useNavigate();
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(true);
-  const [isMuted, setIsMuted] = useState(true);
-  const [progress, setProgress] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
 
   const { scrollYProgress } = useScroll({
@@ -40,12 +37,6 @@ export default function HeroSection() {
     }
   }, []);
 
-  const handleTimeUpdate = () => {
-    const video = videoRef.current;
-    if (!video || !video.duration) return;
-    setProgress((video.currentTime / video.duration) * 100);
-  };
-
   const togglePlayback = () => {
     const video = videoRef.current;
     if (!video) return;
@@ -56,13 +47,6 @@ export default function HeroSection() {
       video.pause();
       setIsPlaying(false);
     }
-  };
-
-  const toggleMute = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    video.muted = !video.muted;
-    setIsMuted(video.muted);
   };
 
   const line1Words = COMPANY_INFO.heroHeadlineLine1.split(' ');
@@ -97,7 +81,6 @@ export default function HeroSection() {
             playsInline
             preload="auto"
             aria-label="Dikshya Overseas cinematic brand video"
-            onTimeUpdate={handleTimeUpdate}
             className="h-full w-full object-cover object-center [transform:translateZ(0)] [backface-visibility:hidden]"
           />
         )}
@@ -120,8 +103,8 @@ export default function HeroSection() {
       >
         <div className="flex flex-col gap-9 lg:flex-row lg:items-end lg:justify-between">
           {/* Left: Sculptural Headline + Supporting Copy + CTAs */}
-          <div className="max-w-3xl">
-            <h1 className="font-display text-[clamp(2.55rem,5.9vw,5.15rem)] font-semibold leading-[0.98] tracking-[-0.042em] text-white [text-shadow:0_8px_36px_rgba(0,0,0,0.5)]">
+          <div className="max-w-5xl">
+            <h1 className="font-hero text-[clamp(2rem,4.1vw,3.75rem)] font-medium leading-[1.08] tracking-[-0.025em] text-white">
               <span className="block">
                 {line1Words.map((word, idx) => (
                   <span
@@ -169,7 +152,7 @@ export default function HeroSection() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.78, delay: 0.66, ease: APPLE_EASE }}
-              className="mt-5 max-w-lg text-[15px] sm:text-[16.5px] font-normal leading-[1.62] text-white/80 [text-shadow:0_2px_18px_rgba(0,0,0,0.6)]"
+              className="mt-5 max-w-xl text-[15.5px] sm:text-[17px] font-normal leading-[1.68] tracking-[0.005em] text-white/85 [text-shadow:0_2px_18px_rgba(0,0,0,0.6)]"
             >
               Connecting skilled professionals from Nepal with trusted international employers across the GCC and Malaysia.
             </motion.p>
@@ -187,7 +170,6 @@ export default function HeroSection() {
                 className="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-[13.5px] font-semibold text-[#0D0C0C] transition-all duration-300 hover:bg-[#F3F2F1] hover:shadow-[0_14px_38px_-10px_rgba(255,255,255,0.42)] cursor-pointer"
               >
                 Explore Opportunities
-                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </button>
 
               <button
@@ -202,61 +184,26 @@ export default function HeroSection() {
         </div>
       </motion.div>
 
-      {/* Bottom Film Transport Bar with Whisper-Thin Live Crimson→White Progress Line */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.0, duration: 0.65 }}
-        className="relative z-10 w-full"
-      >
-        <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-10">
-          <div className="relative h-[1.5px] w-full bg-white/15 overflow-hidden">
-            {!reducedMotion && (
-              <div
-                className="h-full bg-gradient-to-r from-[#E31E24] via-[#FF6E72] to-white transition-[width] duration-200 ease-linear"
-                style={{ width: `${progress}%` }}
-              />
-            )}
-          </div>
-
-          <div className="flex items-center justify-between gap-4 py-4">
-            <div className="flex items-center gap-2">
-              {!reducedMotion && (
-                <>
-                  <button
-                    type="button"
-                    onClick={togglePlayback}
-                    aria-label={isPlaying ? 'Pause background video' : 'Play background video'}
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-white/[0.06] text-white/90 backdrop-blur-md transition-all hover:border-[#E31E24] hover:bg-[#E31E24]/20 cursor-pointer"
-                  >
-                    {isPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5 ml-0.5" />}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={toggleMute}
-                    aria-label={isMuted ? 'Unmute background video' : 'Mute background video'}
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-white/[0.06] text-white/90 backdrop-blur-md transition-all hover:border-[#E31E24] hover:bg-[#E31E24]/20 cursor-pointer"
-                  >
-                    {isMuted ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
-                  </button>
-                </>
-              )}
-              <span className="ml-2 hidden sm:inline text-[11px] font-medium uppercase tracking-[0.2em] text-white/55">
-                Kathmandu · Global Workforce
-              </span>
-            </div>
-
+      {/* Bottom Video Playback Control */}
+      {!reducedMotion && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.0, duration: 0.65 }}
+          className="relative z-10 w-full"
+        >
+          <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-10 py-4">
             <button
               type="button"
-              onClick={() => scrollToSection('#about')}
-              className="group inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.22em] text-white/75 transition-colors hover:text-white cursor-pointer"
+              onClick={togglePlayback}
+              aria-label={isPlaying ? 'Pause background video' : 'Play background video'}
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-white/[0.06] text-white/90 backdrop-blur-md transition-all hover:border-[#E31E24] hover:bg-[#E31E24]/20 cursor-pointer"
             >
-              <span>Scroll to explore</span>
-              <ArrowDown className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-y-0.5" />
+              {isPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5 ml-0.5" />}
             </button>
           </div>
-        </div>
-      </motion.div>
+        </motion.div>
+      )}
     </section>
   );
 }

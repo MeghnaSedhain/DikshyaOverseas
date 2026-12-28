@@ -13,7 +13,14 @@ import {
  * an obsidian-and-crimson meridian globe with a tilted orbital flight path
  * and ascending aircraft smoothly rotating in true 3D perspective.
  */
-export default function OrbitalBrand3D({ className = '' }: { className?: string }) {
+export default function OrbitalBrand3D({
+  className = '',
+  size = 'default',
+}: {
+  className?: string;
+  size?: 'default' | 'lg';
+}) {
+  const isLarge = size === 'lg';
   const ref = useRef<HTMLDivElement>(null);
   const prefersReduced = useReducedMotion();
 
@@ -52,7 +59,11 @@ export default function OrbitalBrand3D({ className = '' }: { className?: string 
       {/* Subtle crimson back-halo */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute h-52 w-52 sm:h-64 sm:w-64 rounded-full bg-[radial-gradient(circle,rgba(227,30,36,0.22)_0%,transparent_68%)] blur-xl"
+        className={`pointer-events-none absolute rounded-full bg-[radial-gradient(circle,rgba(227,30,36,0.24)_0%,transparent_68%)] blur-xl ${
+          isLarge
+            ? 'h-64 w-64 sm:h-80 sm:w-80 lg:h-[360px] lg:w-[360px]'
+            : 'h-52 w-52 sm:h-64 sm:w-64'
+        }`}
       />
 
       <motion.div
@@ -65,12 +76,20 @@ export default function OrbitalBrand3D({ className = '' }: { className?: string 
                 transformStyle: 'preserve-3d',
               }
         }
-        className="relative flex h-56 w-56 sm:h-68 sm:w-68 items-center justify-center will-change-transform"
+        className={`relative flex items-center justify-center will-change-transform ${
+          isLarge
+            ? 'h-64 w-64 sm:h-[332px] sm:w-[332px] lg:h-[372px] lg:w-[372px]'
+            : 'h-56 w-56 sm:h-68 sm:w-68'
+        }`}
       >
         {/* Inner Shaded Obsidian-Charcoal Globe */}
         <motion.div
           style={prefersReduced ? undefined : { rotateZ: scrollTiltY }}
-          className="relative flex h-36 w-36 sm:h-42 sm:w-42 items-center justify-center rounded-full border border-white/15 bg-[radial-gradient(circle_at_32%_28%,#3A3836_0%,#181717_55%,#070707_100%)] shadow-[inset_-12px_-16px_28px_rgba(0,0,0,0.85),0_20px_50px_-10px_rgba(0,0,0,0.85)]"
+          className={`relative flex items-center justify-center rounded-full border border-white/15 bg-[radial-gradient(circle_at_32%_28%,#3A3836_0%,#181717_55%,#070707_100%)] shadow-[inset_-12px_-16px_28px_rgba(0,0,0,0.85),0_20px_50px_-10px_rgba(0,0,0,0.85)] ${
+            isLarge
+              ? 'h-40 w-40 sm:h-52 sm:w-52 lg:h-[232px] lg:w-[232px]'
+              : 'h-36 w-36 sm:h-42 sm:w-42'
+          }`}
         >
           {/* Logo-inspired Crimson Half-Globe Meridian Arc */}
           <svg
@@ -100,7 +119,6 @@ export default function OrbitalBrand3D({ className = '' }: { className?: string 
               ry="16"
               stroke="rgba(255,255,255,0.12)"
               strokeWidth="1"
-              strokeDasharray="3 5"
             />
             <ellipse
               cx="60"
@@ -120,30 +138,46 @@ export default function OrbitalBrand3D({ className = '' }: { className?: string 
             transform: 'rotateX(68deg) rotateY(22deg)',
             transformStyle: 'preserve-3d',
           }}
-          className="pointer-events-none absolute h-48 w-48 sm:h-58 sm:w-58 rounded-full border border-white/15"
+          className={`pointer-events-none absolute rounded-full border border-white/28 ${
+            isLarge
+              ? 'h-56 w-56 sm:h-[288px] sm:w-[288px] lg:h-[322px] lg:w-[322px]'
+              : 'h-48 w-48 sm:h-58 sm:w-58'
+          }`}
         />
 
-        {/* Primary Dashed Orbital Flight Path with Orbiting Crimson Jet */}
+        {/* Primary Orbital Flight Path with Orbiting Crimson Jet */}
         <div
           style={{
             transform: 'rotateX(64deg) rotateY(-24deg)',
             transformStyle: 'preserve-3d',
           }}
-          className="pointer-events-none absolute h-52 w-52 sm:h-64 sm:w-64"
+          className={`pointer-events-none absolute ${
+            isLarge
+              ? 'h-60 w-60 sm:h-[314px] sm:w-[314px] lg:h-[354px] lg:w-[354px]'
+              : 'h-52 w-52 sm:h-64 sm:w-64'
+          }`}
         >
           <motion.div
             animate={prefersReduced ? undefined : { rotateZ: 360 }}
             transition={{ duration: 14, repeat: Infinity, ease: 'linear' }}
-            className="relative h-full w-full rounded-full border border-dashed border-white/40"
+            style={{ transformStyle: 'preserve-3d' }}
+            className="relative h-full w-full rounded-full border border-white/38"
           >
             {/* Ascending Crimson Aircraft Node riding the 3D orbit */}
             <div
               style={{
                 transform: 'translate(-50%, -50%) rotateX(-64deg) rotateZ(22deg)',
               }}
-              className="absolute top-0 left-1/2 flex h-9 w-9 items-center justify-center rounded-full bg-[#0D0C0C] ring-1 ring-[#E31E24]/70 shadow-[0_0_24px_rgba(227,30,36,0.75)]"
+              className={`absolute top-0 left-1/2 flex items-center justify-center rounded-full bg-[#0D0C0C] ring-1 ring-[#E31E24]/70 shadow-[0_0_24px_rgba(227,30,36,0.75)] ${
+                isLarge ? 'h-10 w-10 lg:h-11 lg:w-11' : 'h-9 w-9'
+              }`}
             >
-              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="#E31E24" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                className={isLarge ? 'h-5 w-5 lg:h-6 lg:w-6' : 'h-5 w-5'}
+                fill="#E31E24"
+                aria-hidden="true"
+              >
                 <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" />
               </svg>
             </div>
@@ -153,7 +187,9 @@ export default function OrbitalBrand3D({ className = '' }: { className?: string 
         {/* Crisp Orbital Metadata Tag */}
         <div
           style={{ transform: 'translateZ(30px)' }}
-          className="pointer-events-none absolute -bottom-1 right-2 rounded-full border border-white/15 bg-[#141313]/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#D4D2CF] backdrop-blur-md"
+          className={`pointer-events-none absolute -bottom-1 right-2 rounded-full border border-white/15 bg-[#141313]/90 font-semibold uppercase tracking-[0.2em] text-[#D4D2CF] backdrop-blur-md ${
+            isLarge ? 'px-3.5 py-1.5 text-[11px]' : 'px-3 py-1 text-[10px]'
+          }`}
         >
           KTM · 7 Nations
         </div>

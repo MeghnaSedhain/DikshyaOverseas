@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUp, Mail, Phone, MapPin, Globe, ArrowUpRight, X } from 'lucide-react';
+import { Mail, Phone, MapPin, Globe, X } from 'lucide-react';
 import BrandLogo from './BrandLogo';
 import { COMPANY_INFO, SERVICES } from '../data/siteData';
-import { scrollToTopInstant } from './SmoothScroll';
 
 export default function Footer() {
   const [policyModal, setPolicyModal] = useState<'privacy' | 'terms' | null>(null);
@@ -15,19 +14,7 @@ export default function Footer() {
     { label: 'Industries', to: '/industries' },
     { label: 'Recruitment Process', to: '/process' },
     { label: 'Clientele', to: '/clients' },
-    { label: 'News & Media', to: '/news' },
     { label: 'Contact', to: '/contact' },
-  ];
-
-  const featuredIndustries = [
-    'Construction & Contracting',
-    'Operation & Maintenance',
-    'Oil & Gas',
-    'Hospitality',
-    'Manufacturing',
-    'Health Sector',
-    'Transport & Shipping',
-    'Facility Management',
   ];
 
   return (
@@ -44,25 +31,11 @@ export default function Footer() {
               {COMPANY_INFO.secondaryTagline} Delivering ethical, transparent international recruitment,
               talent sourcing, and workforce preparation connecting Nepal with trusted global employers.
             </p>
-            <div className="flex flex-wrap items-center gap-2.5 pt-2">
-              {COMPANY_INFO.socials.map((s) => (
-                <a
-                  key={s.name}
-                  href={s.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-xs font-medium text-white/80 transition-colors hover:border-[#E31E24] hover:text-white"
-                >
-                  {s.label}
-                  <ArrowUpRight className="h-3 w-3 opacity-60" />
-                </a>
-              ))}
-            </div>
           </div>
 
           {/* Quick Links */}
           <div className="lg:col-span-2">
-            <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D4D2CF] mb-5">
+            <h3 className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#D4D2CF] mb-5">
               Quick Links
             </h3>
             <ul className="space-y-2.5 text-sm">
@@ -79,13 +52,13 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Services & Industries */}
-          <div className="lg:col-span-3 space-y-8">
+          {/* Our Services */}
+          <div className="lg:col-span-3">
             <div>
-              <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D4D2CF] mb-4">
+              <h3 className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#D4D2CF] mb-5">
                 Our Services
               </h3>
-              <ul className="space-y-2 text-sm">
+              <ul className="space-y-2.5 text-sm">
                 {SERVICES.map((service) => (
                   <li key={service.id}>
                     <Link
@@ -98,28 +71,11 @@ export default function Footer() {
                 ))}
               </ul>
             </div>
-
-            <div>
-              <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D4D2CF] mb-3">
-                Key Industries
-              </h3>
-              <div className="flex flex-wrap gap-x-3 gap-y-1.5 text-xs text-[#999592]">
-                {featuredIndustries.map((ind) => (
-                  <Link
-                    key={ind}
-                    to="/industries"
-                    className="hover:text-white transition-colors"
-                  >
-                    {ind}
-                  </Link>
-                ))}
-              </div>
-            </div>
           </div>
 
           {/* Contact & Location Map */}
           <div className="lg:col-span-3 space-y-4">
-            <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D4D2CF] mb-5">
+            <h3 className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#D4D2CF] mb-5">
               Head Office
             </h3>
             <ul className="space-y-3 text-sm text-[#ADAAA6]">
@@ -152,17 +108,23 @@ export default function Footer() {
               </li>
             </ul>
 
-            <a
-              href={COMPANY_INFO.mapsUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-3 block overflow-hidden rounded-lg border border-white/15 bg-[#2B2A29]/40 transition-colors hover:border-[#E31E24]"
-            >
-              <div className="flex items-center justify-between px-3.5 py-2.5 text-xs font-medium text-white/85">
-                <span>View on Google Maps</span>
-                <ArrowUpRight className="h-3.5 w-3.5 text-[#E31E24]" />
-              </div>
-            </a>
+            <div className="mt-3 overflow-hidden rounded-xl border border-white/15 bg-[#1A1918]">
+              <iframe
+                title="Dikshya Overseas Pvt. Ltd. — Exact Location Map"
+                src={COMPANY_INFO.mapsEmbedUrl}
+                className="h-36 w-full border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+              <a
+                href={COMPANY_INFO.mapsUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center justify-center border-t border-white/10 bg-[#2B2A29]/50 px-3.5 py-2.5 text-xs font-medium text-white/90 transition-colors hover:bg-[#E31E24] hover:text-white"
+              >
+                <span>Open Exact Location in Google Maps</span>
+              </a>
+            </div>
           </div>
         </div>
 
@@ -188,15 +150,6 @@ export default function Footer() {
               Terms & Conditions
             </button>
           </div>
-
-          <button
-            type="button"
-            onClick={() => scrollToTopInstant()}
-            className="group inline-flex items-center gap-2 self-start sm:self-auto rounded-full border border-white/20 bg-white/[0.04] px-4 py-2 text-xs font-medium text-white transition-all hover:border-[#E31E24] hover:bg-[#E31E24] cursor-pointer"
-          >
-            Back to Top
-            <ArrowUp className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5" />
-          </button>
         </div>
       </div>
 
@@ -219,7 +172,7 @@ export default function Footer() {
             <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D4D2CF] mb-2">
               {COMPANY_INFO.legalName}
             </p>
-            <h4 className="font-display text-2xl font-bold mb-4">
+            <h4 className="font-display text-2xl font-medium mb-4">
               {policyModal === 'privacy' ? 'Privacy Policy' : 'Terms & Conditions'}
             </h4>
             <p className="text-sm leading-relaxed text-[#D2CFCC]">

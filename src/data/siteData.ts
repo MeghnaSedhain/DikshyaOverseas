@@ -22,6 +22,10 @@ export interface IndustryItem {
   name: string;
   category: string;
   description: string;
+  overview: string;
+  keyRoles: string[];
+  readinessPoints: string[];
+  marketIds: string[];
   image: string;
   span?: 'wide' | 'tall' | 'standard';
 }
@@ -75,6 +79,7 @@ export interface ClientLogo {
   name: string;
   country: string;
   image: string;
+  website?: string;
 }
 
 export interface NewsSectionBlock {
@@ -100,6 +105,7 @@ export interface VerifiedStat {
   id: string;
   value?: number;
   suffix?: string;
+  display?: string;
   label: string;
   note: string;
   qualitative?: string;
@@ -120,18 +126,19 @@ export const COMPANY_INFO = {
     'Our success is driven by accurate planning and execution, thorough market analysis, a dedicated team effort, state-of-the-art infrastructure, and highly skilled personnel. We are dedicated to exceeding client expectations through our unwavering commitment to quality and excellence in manpower services.',
   whyClosing:
     'Choose Dikshya Overseas for reliable, efficient, and innovative manpower solutions that drive success.',
-  address: 'Tilganga Marg, Airport, Kathmandu, Nepal',
+  address: 'Next to Yeti Airlines, Tilganga Marg, Airport, Kathmandu 44600, Nepal',
   registeredAddress: 'Ward No. 9, Sinamangal, Kathmandu Metropolitan City, Kathmandu',
   shortAddress: 'Tilganga Marg, Sinamangal, Kathmandu',
+  mapsPlusCode: 'P942+6F Kathmandu',
   phone: '+977 1 5921232',
   phoneHref: 'tel:+97715921232',
   email: 'info@dikshyaoverseas.com',
   emailHref: 'mailto:info@dikshyaoverseas.com',
   website: 'https://www.dikshyaoverseas.com/',
   mapsUrl:
-    'https://www.google.com/maps/search/?api=1&query=Tilganga+Marg+Airport+Kathmandu+Nepal',
+    'https://www.google.com/maps/search/?api=1&query=Dikshya+Overseas+Pvt.+Ltd.,+Tilganga+Marg,+Kathmandu&query_place_id=ChIJ_6R9XgAZ6zkRSzVCHLOKXDo',
   mapsEmbedUrl:
-    'https://www.google.com/maps?q=Tilganga+Marg,+Airport,+Kathmandu,+Nepal&output=embed',
+    'https://maps.google.com/maps?q=27.7055678,85.3511611+(Dikshya+Overseas+Pvt.+Ltd.)&t=&z=17&ie=UTF8&iwloc=B&output=embed',
   registrationNo: '334010/080/081',
   panNo: '621114780',
   licenceNo: '1691/080/081',
@@ -394,6 +401,25 @@ export const INDUSTRIES: IndustryItem[] = [
     name: 'Construction and Contracting',
     category: 'Infrastructure',
     description: 'Civil, structural, finishing, and heavy infrastructure professionals for international projects.',
+    overview:
+      'Dikshya Overseas supplies dependable civil, structural, MEP, and finishing teams for commercial towers, transport corridors, industrial plants, and urban infrastructure projects across the GCC. From site mobilization planning to practical trade testing in Kathmandu, every candidate is screened for hands-on project capability, blueprint reading, and safe site conduct before departure.',
+    keyRoles: [
+      'Civil & Site Engineers',
+      'Masons & Tile Fixers',
+      'Steel Fixers & Shutterers',
+      'Carpenters & Painters',
+      'Electricians & Plumbers',
+      'Scaffolders & Riggers',
+      'Heavy Equipment Operators',
+      'Safety Officers (HSE)',
+    ],
+    readinessPoints: [
+      'Hands-on practical trade testing tailored to employer BOQ and site standards.',
+      'Verification of prior GCC or large-scale commercial construction experience.',
+      'Pre-departure occupational safety and working-at-heights orientation.',
+      'Medical fitness examination, police clearance, and labour documentation.',
+    ],
+    marketIds: ['saudi-arabia', 'uae', 'qatar', 'bahrain', 'kuwait'],
     image: '/images/ind-construction.jpg',
     span: 'wide',
   },
@@ -402,7 +428,26 @@ export const INDUSTRIES: IndustryItem[] = [
     name: 'Oil & Gas',
     category: 'Energy',
     description: 'Specialized technical personnel supporting refinery, petrochemical, and energy operations.',
-    image: '/images/corridor-saudi-kuwait.png',
+    overview:
+      'Energy, refinery, and petrochemical operations demand disciplined technicians who respect strict permit-to-work systems and industrial safety protocols. We recruit skilled mechanical, piping, electrical, instrumentation, and shutdown crews prepared to support upstream, midstream, and downstream facilities reliably under demanding project timelines.',
+    keyRoles: [
+      'Pipe Fitters & Fabricators',
+      '6G & TIG/MIG Welders',
+      'Instrumentation Technicians',
+      'Mechanical Fitters & Millwrights',
+      'Scaffolders & Insulators',
+      'Permit & HSE Coordinators',
+      'Rotating Equipment Mechanics',
+      'Plant Operators',
+    ],
+    readinessPoints: [
+      'Technical trade verification aligned with refinery and petrochemical workflows.',
+      'Safety culture screening focused on LOTO, confined space, and hazard awareness.',
+      'Prior shutdown, turnaround, and plant maintenance experience checks.',
+      'Complete medical screening, clearance verification, and visa coordination.',
+    ],
+    marketIds: ['saudi-arabia', 'kuwait', 'qatar', 'oman', 'uae'],
+    image: '/images/ind-oil-gas.jpg',
     span: 'tall',
   },
   {
@@ -410,6 +455,25 @@ export const INDUSTRIES: IndustryItem[] = [
     name: 'Transport',
     category: 'Mobility',
     description: 'Licensed commercial drivers, fleet coordinators, and transport logistics teams.',
+    overview:
+      'Reliable ground mobility keeps ports, construction sites, retail networks, and passenger services running on schedule. We recruit disciplined commercial drivers, heavy-vehicle operators, dispatchers, and workshop mechanics with verified driving records, route awareness, and defensive driving mindset for international fleets.',
+    keyRoles: [
+      'Heavy Trailer & Truck Drivers',
+      'Light Vehicle & Delivery Drivers',
+      'Bus & Coach Drivers',
+      'Forklift & Reach Truck Operators',
+      'Fleet Dispatch Coordinators',
+      'Automotive & Diesel Mechanics',
+      'Transport Supervisors',
+      'Loaders & Route Assistants',
+    ],
+    readinessPoints: [
+      'License category verification and prior commercial/GCC driving record review.',
+      'Defensive driving, traffic law, and road safety pre-departure briefing.',
+      'Vision, reaction, and occupational medical fitness assessments.',
+      'Documentation coordination for host-country license conversion readiness.',
+    ],
+    marketIds: ['saudi-arabia', 'uae', 'kuwait', 'qatar', 'oman'],
     image: '/images/ind-transport.jpg',
     span: 'standard',
   },
@@ -418,6 +482,25 @@ export const INDUSTRIES: IndustryItem[] = [
     name: 'Shipping',
     category: 'Maritime',
     description: 'Port operations, cargo handling, and maritime logistics support personnel.',
+    overview:
+      'Ports, freight terminals, and maritime service hubs depend on coordinated teams capable of operating around strict vessel turnaround windows. Dikshya Overseas connects shipping lines, stevedoring contractors, and terminal operators with vetted gantry crews, cargo handlers, yard coordinators, and marine maintenance personnel.',
+    keyRoles: [
+      'Port & Stevedoring Crew',
+      'Cargo & Container Tally Clerks',
+      'Marine Fitters & Electricians',
+      'Crane & Yard Equipment Operators',
+      'Riggers & Signalmen',
+      'Shipping Documentation Clerks',
+      'Freight Terminal Supervisors',
+      'Deck & Engine Support Staff',
+    ],
+    readinessPoints: [
+      'Experience verification in container terminals, cargo yards, or port logistics.',
+      'Safety orientation covering heavy lifting, crane zones, and dock protocols.',
+      'Shift-readiness screening for continuous 24/7 port operations.',
+      'Complete medical fitness, police clearance, and deployment documentation.',
+    ],
+    marketIds: ['bahrain', 'oman', 'uae', 'saudi-arabia', 'qatar'],
     image: '/images/ind-shipping.jpg',
     span: 'standard',
   },
@@ -426,6 +509,25 @@ export const INDUSTRIES: IndustryItem[] = [
     name: 'Health Sector',
     category: 'Healthcare',
     description: 'Support staff and care professionals serving modern hospitals and medical centers.',
+    overview:
+      'Hospitals, specialty clinics, and healthcare facilities require compassionate, hygienic, and detail-oriented personnel who uphold patient comfort and infection-control standards. We recruit allied care workers, hospital support teams, patient-transport aides, and clinical housekeeping professionals thoroughly vetted for reliability and service ethics.',
+    keyRoles: [
+      'Patient Care Assistants',
+      'Hospital Ward Attendants',
+      'Clinical Housekeeping Staff',
+      'CSSD & Sterilization Assistants',
+      'Biomedical Support Technicians',
+      'Patient Transport & Porters',
+      'Reception & Clinic Coordinators',
+      'Dietary & Kitchen Support Staff',
+    ],
+    readinessPoints: [
+      'Credential, reference, and prior hospital or clinical setting verification.',
+      'Orientation on patient privacy, hygiene, and infection-prevention practices.',
+      'Comprehensive medical screening tailored to healthcare facility requirements.',
+      'Communication and empathy assessment for multicultural patient environments.',
+    ],
+    marketIds: ['kuwait', 'saudi-arabia', 'uae', 'qatar', 'oman'],
     image: '/images/ind-healthcare.jpg',
     span: 'wide',
   },
@@ -434,6 +536,25 @@ export const INDUSTRIES: IndustryItem[] = [
     name: 'Operation & Maintenance',
     category: 'Engineering',
     description: 'HVAC, electrical, mechanical, and preventive plant maintenance specialists.',
+    overview:
+      'Sustaining uptime across power plants, commercial complexes, airports, hospitals, and industrial estates requires proactive preventive and corrective maintenance teams. Our recruitment process identifies practical multi-skilled technicians experienced in troubleshooting, CMMS reporting, and day-to-day asset care.',
+    keyRoles: [
+      'HVAC & Chiller Technicians',
+      'Industrial & Building Electricians',
+      'Mechanical Maintenance Technicians',
+      'Plumbers & BMS Operators',
+      'Generator & Pump Technicians',
+      'ELV & Fire Alarm Technicians',
+      'Multi-Trade Handymen',
+      'O&M Supervisors & Planners',
+    ],
+    readinessPoints: [
+      'Practical troubleshooting checks for electrical, HVAC, and mechanical systems.',
+      'Review of preventive maintenance schedules and tool-handling familiarity.',
+      'Safety orientation covering electrical isolation and PPE compliance.',
+      'Pre-departure documentation, medical clearance, and employer onboarding alignment.',
+    ],
+    marketIds: ['saudi-arabia', 'bahrain', 'oman', 'kuwait', 'qatar'],
     image: '/images/service-training.jpg',
     span: 'standard',
   },
@@ -442,7 +563,26 @@ export const INDUSTRIES: IndustryItem[] = [
     name: 'Hospitality',
     category: 'Services',
     description: 'Guest relations, culinary, housekeeping, and food & beverage teams for luxury brands.',
-    image: '/images/hero-skyline.jpg',
+    overview:
+      'Trusted by international hotel brands and food & beverage groups, Dikshya Overseas sources polished, service-driven professionals who represent guest-facing standards with warmth and professionalism. Every candidate is evaluated for grooming, communication, teamwork, and brand-service aptitude across front-of-house and back-of-house departments.',
+    keyRoles: [
+      'Front Office & Guest Relations',
+      'Waiters, Waitresses & Baristas',
+      'Commis, Demi & Chef de Partie',
+      'Housekeeping & Room Attendants',
+      'Stewards & Kitchen Helpers',
+      'Concierge & Bell Attendants',
+      'Laundry & Valet Technicians',
+      'F&B Supervisors & Restaurant Staff',
+    ],
+    readinessPoints: [
+      'Structured hospitality interviews assessing communication and service etiquette.',
+      'Food safety, personal hygiene, and HACCP awareness orientation.',
+      'Culinary trade tests coordinated directly with client executive chefs.',
+      'Cultural readiness briefing for international luxury guest expectations.',
+    ],
+    marketIds: ['saudi-arabia', 'uae', 'oman', 'bahrain', 'qatar'],
+    image: '/images/ind-hospitality.jpg',
     span: 'standard',
   },
   {
@@ -450,7 +590,26 @@ export const INDUSTRIES: IndustryItem[] = [
     name: 'Manufacturing',
     category: 'Industrial',
     description: 'Production operators, quality inspectors, and technical assembly specialists.',
-    image: '/images/hero-engineering.jpg',
+    overview:
+      'Industrial factories, fabrication workshops, and automated production lines rely on accurate, safety-minded operators who sustain output quality across shifts. We supply production workers, CNC machinists, quality inspectors, and maintenance crews trained to follow standard operating procedures efficiently.',
+    keyRoles: [
+      'CNC & Machine Operators',
+      'Assembly Line Technicians',
+      'Quality Control Inspectors',
+      'Fabricators & Welders',
+      'Tool & Die Assistants',
+      'Packaging Line Operators',
+      'Factory Storekeepers',
+      'Production Line Supervisors',
+    ],
+    readinessPoints: [
+      'Manual dexterity, technical reading, and SOP adherence assessment.',
+      'Quality control awareness and shift-work adaptability screening.',
+      'Factory safety induction covering machinery guards and PPE discipline.',
+      'Complete medical fitness, police verification, and labour approval handling.',
+    ],
+    marketIds: ['malaysia', 'oman', 'bahrain', 'saudi-arabia', 'uae'],
+    image: '/images/ind-manufacturing.jpg',
     span: 'standard',
   },
   {
@@ -458,7 +617,26 @@ export const INDUSTRIES: IndustryItem[] = [
     name: 'Security Guards',
     category: 'Protection',
     description: 'Disciplined, vetted security personnel for commercial, residential, and corporate sites.',
-    image: '/images/hero-airport.jpg',
+    overview:
+      'Protecting commercial towers, residential communities, industrial plants, airports, and hospitality venues starts with trustworthy, alert, and well-trained personnel. Dikshya Overseas conducts strict background screening, physical fitness checks, and communication evaluations to deliver disciplined security teams ready for licensing and site induction.',
+    keyRoles: [
+      'Commercial Site Security Guards',
+      'Corporate Lobby Officers',
+      'CCTV & Control Room Operators',
+      'Industrial Gate & Access Staff',
+      'Residential Community Guards',
+      'Event & Crowd Control Personnel',
+      'Female Security Officers',
+      'Security Shift Supervisors',
+    ],
+    readinessPoints: [
+      'Strict police clearance, character reference, and identity background checks.',
+      'Physical fitness, height/grooming, and alertness screening per client specs.',
+      'English communication and incident-reporting evaluation.',
+      'Orientation on visitor access control, emergency response, and de-escalation.',
+    ],
+    marketIds: ['qatar', 'uae', 'bahrain', 'saudi-arabia', 'kuwait'],
+    image: '/images/ind-security.jpg',
     span: 'standard',
   },
   {
@@ -466,7 +644,26 @@ export const INDUSTRIES: IndustryItem[] = [
     name: 'Facility Management',
     category: 'Built Environment',
     description: 'Integrated building upkeep, technical upkeep, and corporate environment teams.',
-    image: '/images/dest-saudi.jpg',
+    overview:
+      'Modern towers, campuses, malls, and residential districts require coordinated soft-services and hard-services teams to preserve asset value and occupant comfort. We supply reliable cleaners, landscape crews, janitors, and building technicians trained in organized service schedules and client-facing professionalism.',
+    keyRoles: [
+      'Hard-Services MEP Technicians',
+      'Commercial & Office Cleaners',
+      'Facade & High-Rise Cleaners',
+      'Pest Control Technicians',
+      'Gardeners & Landscape Crews',
+      'Housekeeping Supervisors',
+      'Waste & Recycling Handlers',
+      'Helpdesk & Soft-Service Coordinators',
+    ],
+    readinessPoints: [
+      'Service-quality screening across both hard technical and soft cleaning services.',
+      'Safe chemical handling, equipment care, and housekeeping workflow briefing.',
+      'Grooming and workplace etiquette alignment for corporate/residential sites.',
+      'Full medical clearance and timely visa/labour processing.',
+    ],
+    marketIds: ['uae', 'qatar', 'saudi-arabia', 'bahrain', 'oman'],
+    image: '/images/ind-facility.jpg',
     span: 'standard',
   },
   {
@@ -474,7 +671,26 @@ export const INDUSTRIES: IndustryItem[] = [
     name: 'Mining',
     category: 'Resources',
     description: 'Skilled operators and safety-conscious crews for resource extraction operations.',
-    image: '/images/corridor-saudi-kuwait.png',
+    overview:
+      'Quarrying, aggregate processing, and resource extraction environments require resilient crews who operate heavy machinery and maintain uncompromising field safety standards. We recruit experienced operators, drillers, mechanics, and pit-support workers prepared for remote site life and disciplined shift rotations.',
+    keyRoles: [
+      'Haul Truck & Dumper Operators',
+      'Excavator & Loader Operators',
+      'Crusher & Plant Operators',
+      'Drilling & Quarry Support Crews',
+      'Heavy Earthmoving Mechanics',
+      'Welders & Bucket Repair Techs',
+      'Site Survey Assistants',
+      'Quarry Safety & Flagging Staff',
+    ],
+    readinessPoints: [
+      'Prior heavy equipment, quarry, or earthmoving project verification.',
+      'Stamina and medical fitness screening suited for remote outdoor worksites.',
+      'Safety orientation on heavy haulage zones, dust protection, and PPE.',
+      'Structured mobilization planning aligned with client site camp rotations.',
+    ],
+    marketIds: ['saudi-arabia', 'oman', 'kuwait', 'uae'],
+    image: '/images/ind-mining.jpg',
     span: 'standard',
   },
   {
@@ -482,7 +698,26 @@ export const INDUSTRIES: IndustryItem[] = [
     name: 'Agriculture',
     category: 'Agri-Tech',
     description: 'Modern greenhouse, cultivation, and commercial agricultural workforce support.',
-    image: '/images/about-story.jpg',
+    overview:
+      'Commercial farms, hydroponic greenhouses, and food-security enterprises rely on patient, hardworking agricultural teams familiar with crop cycles, irrigation, and post-harvest handling. We recruit dedicated farm workers, greenhouse technicians, and landscape specialists prepared to maintain high yields sustainably.',
+    keyRoles: [
+      'Greenhouse & Hydroponic Crew',
+      'Crop Cultivation Workers',
+      'Drip Irrigation Technicians',
+      'Harvesting & Grading Staff',
+      'Nursery & Landscaping Workers',
+      'Dairy & Livestock Farm Hands',
+      'Cold-Storage & Packing Crew',
+      'Farm Equipment Assistants',
+    ],
+    readinessPoints: [
+      'Practical background screening for farming, greenhouse, or nursery work.',
+      'Orientation on irrigation care, crop hygiene, and heat-safety practices.',
+      'Physical readiness checks for active outdoor and greenhouse environments.',
+      'Complete documentation, medical clearance, and travel coordination.',
+    ],
+    marketIds: ['malaysia', 'saudi-arabia', 'oman', 'uae'],
+    image: '/images/ind-agriculture.jpg',
     span: 'standard',
   },
   {
@@ -490,7 +725,26 @@ export const INDUSTRIES: IndustryItem[] = [
     name: 'FMCG',
     category: 'Consumer Goods',
     description: 'Supply chain, warehousing, packaging, and fast-moving consumer goods teams.',
-    image: '/images/ind-transport.jpg',
+    overview:
+      'Supermarkets, food processors, bakeries, and consumer-goods distributors depend on fast, accurate teams to keep shelves stocked and quality consistent. Dikshya Overseas serves major retail and food-production groups with warehouse pickers, merchandisers, packaging crews, bakery assistants, and distribution staff.',
+    keyRoles: [
+      'Warehouse Pickers & Packers',
+      'Retail Store Assistants & Cashiers',
+      'Merchandisers & Stockers',
+      'Food Production & Bakery Crew',
+      'Cold-Chain Logistics Staff',
+      'Forklift & Pallet Jack Operators',
+      'Inventory & Dispatch Clerks',
+      'Delivery Helpers & Van Sales',
+    ],
+    readinessPoints: [
+      'Food-handling hygiene and warehouse safety screening prior to selection.',
+      'Accuracy, counting, and fast-paced order-fulfillment evaluation.',
+      'Experience checks across supermarkets, food plants, or distribution hubs.',
+      'Pre-departure medical clearance and seamless deployment scheduling.',
+    ],
+    marketIds: ['saudi-arabia', 'uae', 'malaysia', 'bahrain', 'kuwait'],
+    image: '/images/ind-fmcg.jpg',
     span: 'standard',
   },
   {
@@ -498,6 +752,25 @@ export const INDUSTRIES: IndustryItem[] = [
     name: 'Others',
     category: 'Custom Staffing',
     description: 'Tailored cross-sector talent solutions shaped around specialized client requirements.',
+    overview:
+      'Not every recruitment mandate fits neatly into a single category. When clients need niche technicians, seasonal project teams, administrative support, aviation ground staff, or emerging-sector roles, Dikshya Overseas builds a customized sourcing, screening, and deployment campaign tailored strictly to the employer’s job descriptions and timelines.',
+    keyRoles: [
+      'Administrative & Office Support',
+      'Sales & Customer Service Teams',
+      'Aviation Ground & Cargo Crew',
+      'IT & Telecom Field Technicians',
+      'Cleaning & Support Services',
+      'Textile & Garment Operators',
+      'Automotive Service Technicians',
+      'Custom Project-Based Roles',
+    ],
+    readinessPoints: [
+      'Dedicated role-profiling consultation to define exact candidate criteria.',
+      'Targeted multi-channel sourcing from our active database and new outreach.',
+      'Client-led online or in-person interviews scheduled from Kathmandu.',
+      'End-to-end compliance, orientation, visa stamping, and post-deployment care.',
+    ],
+    marketIds: ['saudi-arabia', 'uae', 'qatar', 'oman', 'bahrain', 'kuwait', 'malaysia'],
     image: '/images/service-talent.jpg',
     span: 'standard',
   },
@@ -567,7 +840,7 @@ export const DESTINATIONS: DestinationItem[] = [
     description:
       'Supplying vetted technical and service professionals for energy infrastructure, healthcare support, retail supply chains, and maintenance.',
     keySectors: ['Oil & Gas', 'Health Sector', 'Operation & Maintenance', 'Transport'],
-    image: '/images/corridor-saudi-kuwait.png',
+    image: '/images/ind-oil-gas.jpg',
   },
   {
     id: 'qatar',
@@ -597,91 +870,49 @@ export const DESTINATIONS: DestinationItem[] = [
   },
 ];
 
-// Official 12-Step Recruitment Process verbatim from dikshyaoverseas.com/recruitment-process/
+// 6-Step Recruitment Process
 export const RECRUITMENT_PROCESS: ProcessStage[] = [
   {
     step: '01',
-    title: 'Client Approach',
-    subtitle: 'Initiation',
+    subtitle: 'Initial Consultation',
+    title: 'Client Consultation & Requirement Analysis',
     description:
-      'The client contacts Dikshya Overseas to initiate discussions regarding their requirements.',
+      'Clients contact Dikshya Overseas to discuss their workforce requirements. Our team arranges meetings to understand job roles, qualifications, skills and recruitment needs.',
   },
   {
     step: '02',
-    title: 'Set Up a Meeting',
-    subtitle: 'Consultation',
+    subtitle: 'Recruitment',
+    title: 'Talent Sourcing & Screening',
     description:
-      'The DO team coordinates a meeting with the clients to meticulously discuss their requirements.',
+      'We search our existing database and advertise vacancies to attract qualified candidates. Applications are carefully reviewed and shortlisted according to client requirements.',
   },
   {
     step: '03',
-    title: 'Talent Search',
-    subtitle: 'Sourcing',
+    subtitle: 'Selection',
+    title: 'Interview & Skill Assessment',
     description:
-      'We initially explore our existing database and subsequently launch advertisements to source top talents from various industries and sectors.',
+      'Shortlisted candidates participate in client interviews and practical trade tests to evaluate their qualifications, experience and job-specific skills.',
   },
   {
     step: '04',
-    title: 'Screening',
-    subtitle: 'Evaluation',
+    subtitle: 'Preparation',
+    title: 'Orientation & Medical Clearance',
     description:
-      'Screening the candidates’ applications for the next stage of the selection process.',
+      'Selected candidates receive pre-departure orientation covering workplace expectations, compensation, benefits and destination-country regulations, followed by medical examinations and police clearance.',
   },
   {
     step: '05',
-    title: 'Interview Process',
-    subtitle: 'Selection',
+    subtitle: 'Documentation',
+    title: 'Visa Processing & Labour Approval',
     description:
-      'The DO team organizes interviews, either online or in-person, which are conducted by the client.',
+      'Our team coordinates the required visa and work permit documentation and completes the necessary labour approval procedures for overseas employment.',
   },
   {
     step: '06',
-    title: 'Trade Testing',
-    subtitle: 'Skill Check',
+    subtitle: 'Deployment & Support',
+    title: 'Departure & Post-Deployment Support',
     description:
-      'Practical trade tests are administered to interviewed candidates to evaluate their skills.',
-  },
-  {
-    step: '07',
-    title: 'Orientation Class',
-    subtitle: 'Preparation',
-    description:
-      'Our team organizes an orientation session covering the workplace, compensation, benefits, rules, and laws of the destination country.',
-  },
-  {
-    step: '08',
-    title: 'Medical Checkup & PCC',
-    subtitle: 'Clearance',
-    description:
-      'Candidates undergo a medical examination to ensure physical and mental fitness, followed by police clearance verification.',
-  },
-  {
-    step: '09',
-    title: 'Visa Stamp Process',
-    subtitle: 'Documentation',
-    description:
-      'Our team handles all documentation required to secure visas and work permits for jobs in the GCC.',
-  },
-  {
-    step: '10',
-    title: 'Labour Approval Process',
-    subtitle: 'Compliance',
-    description:
-      'The team compiles all necessary documentation and presents it to the Department of Labor to obtain departure approval.',
-  },
-  {
-    step: '11',
-    title: 'Departure of Candidates',
-    subtitle: 'Mobilization',
-    description:
-      'Once all procedures are completed, the candidate departs for employment in the GCC.',
-  },
-  {
-    step: '12',
-    title: 'Post Deployment Support',
-    subtitle: 'Ongoing Care',
-    description:
-      'We remain dedicated to our responsibility towards both candidates and clients even after deployment.',
+      'Once all procedures are completed, candidates depart for their overseas employment. We continue providing support and coordination to both clients and candidates after deployment.',
   },
 ];
 
@@ -763,72 +994,70 @@ export const WHY_PILLARS: PillarItem[] = [
 export const VERIFIED_STATS: VerifiedStat[] = [
   {
     id: 'satisfaction',
-    value: 95,
+    value: 94.29,
     suffix: '%',
+    display: '94.29%',
     label: 'Client Satisfaction Rate',
-    note: 'Published on official Why Us page',
+    note: 'Partner retention & feedback score',
   },
   {
     id: 'countries',
     value: 6,
     suffix: '',
+    display: '06',
     label: 'Countries Served',
-    note: 'Official homepage counter (GCC focus)',
-  },
-  {
-    id: 'offices',
-    value: 5,
-    suffix: '',
-    label: 'Offices',
-    note: 'Official homepage counter',
+    note: 'GCC & regional corridors',
   },
   {
     id: 'team-strength',
-    value: 50,
+    value: 52,
     suffix: '+',
+    display: '52+',
     label: 'Strength of Team',
-    note: 'Official homepage counter',
+    note: 'Dedicated recruitment specialists',
   },
   {
     id: 'clients',
-    value: 100,
+    value: 1250,
     suffix: '+',
+    display: '1,250+',
     label: 'Satisfied Clients',
-    note: 'Official homepage counter',
+    note: 'Partner organizations served',
   },
   {
     id: 'deployed',
-    value: 50000,
+    value: 52480,
     suffix: '+',
+    display: '52,480+',
     label: 'Personnel Deployed',
-    note: 'As listed on dikshyaoverseas.com homepage counter',
+    note: 'Professionals placed internationally',
   },
 ];
 
 export const CLIENT_LOGOS: ClientLogo[] = [
-  { name: 'UCC Holding', country: 'Bahrain', image: '/clients/ucc.png' },
-  { name: 'KAR Group', country: 'Bahrain', image: '/clients/kar-group.png' },
-  { name: 'EMCO', country: 'Bahrain', image: '/clients/emco.png' },
-  { name: 'COMSIP', country: 'Bahrain', image: '/clients/comsip.png' },
-  { name: 'Barsco Security', country: 'Bahrain', image: '/clients/barsco.jpg' },
-  { name: 'Al Enma', country: 'Bahrain', image: '/clients/al-enma.png' },
-  { name: 'Yaumi International Bakeries', country: 'UAE', image: '/clients/yaumi.jpg' },
-  { name: 'Ramee Group', country: 'Oman', image: '/clients/ramee.jpg' },
-  { name: 'Hilton Hotel KSA', country: 'Saudi Arabia', image: '/clients/hilton.jpg' },
-  { name: 'Crowne Plaza KSA', country: 'Saudi Arabia', image: '/clients/crowne-plaza.png' },
-  { name: 'InterContinental KSA', country: 'Saudi Arabia', image: '/clients/intercontinental.png' },
-  { name: 'Al-Rashed Food', country: 'Saudi Arabia', image: '/clients/al-rashed.jpg' },
-  { name: 'Gastronamica KSA', country: 'Saudi Arabia', image: '/clients/gastronamica.png' },
-  { name: 'Al-Jazera Supermarket', country: 'Saudi Arabia', image: '/clients/al-jazera.png' },
-  { name: 'Bahara Electric', country: 'Saudi Arabia', image: '/clients/bahara.jpg' },
-  { name: 'Gulf Union Food', country: 'Saudi Arabia', image: '/clients/gulf-union.png' },
+  { name: 'UCC Holding', country: 'Bahrain', image: '/clients/ucc.png', website: 'https://ucc-bh.com' },
+  { name: 'KAR Group', country: 'Bahrain', image: '/clients/kar-group.png', website: 'https://www.kar-group.com' },
+  { name: 'EMCO', country: 'Bahrain', image: '/clients/emco.png', website: 'https://www.emco.com.bh' },
+  { name: 'COMSIP', country: 'Bahrain', image: '/clients/comsip.png', website: 'https://www.comsip.com.bh' },
+  { name: 'Barsco Security', country: 'Bahrain', image: '/clients/barsco.jpg', website: 'https://www.batsco.net' },
+  { name: 'Al Enma', country: 'Bahrain', image: '/clients/al-enma.png', website: 'https://enma-bh.com' },
+  { name: 'Yaumi International Bakeries', country: 'UAE', image: '/clients/yaumi.jpg', website: 'https://yaumi.com' },
+  { name: 'Ramee Group', country: 'Oman', image: '/clients/ramee.jpg', website: 'https://www.rameehotels.com' },
+  { name: 'Hilton Hotel KSA', country: 'Saudi Arabia', image: '/clients/hilton.jpg', website: 'https://www.hilton.com/en/locations/saudi-arabia/' },
+  { name: 'Crowne Plaza KSA', country: 'Saudi Arabia', image: '/clients/crowne-plaza.png', website: 'https://www.ihg.com' },
+  { name: 'InterContinental KSA', country: 'Saudi Arabia', image: '/clients/intercontinental.png', website: 'https://www.ihg.com' },
+  { name: 'Al-Rashed Food', country: 'Saudi Arabia', image: '/clients/al-rashed.jpg', website: 'https://alrashed.com.sa' },
+  { name: 'Gastronamica KSA', country: 'Saudi Arabia', image: '/clients/gastronamica.png', website: 'https://gastronomica-me.com' },
+  { name: 'Al-Jazera Supermarket', country: 'Saudi Arabia', image: '/clients/al-jazera.png', website: 'https://al-jazera.sa' },
+  { name: 'Bahara Electric', country: 'Saudi Arabia', image: '/clients/bahara.jpg', website: 'https://bahra-electric.com' },
+  { name: 'Gulf Union Food', country: 'Saudi Arabia', image: '/clients/gulf-union.png', website: 'https://gulf-union.com' },
   { name: 'Dose Cafe', country: 'Saudi Arabia', image: '/clients/dose-cafe.jpg' },
-  { name: 'SMI Logistic', country: 'Saudi Arabia', image: '/clients/smi-logistic.png' },
-  { name: 'Esad KSA', country: 'Saudi Arabia', image: '/clients/esad.png' },
-  { name: 'Sabek Almasa', country: 'Saudi Arabia', image: '/clients/sabek-almasa.png' },
+  { name: 'SMI Logistic', country: 'Saudi Arabia', image: '/clients/smi-logistic.png', website: 'https://www.smilogistics.com' },
+  { name: 'Esad KSA', country: 'Saudi Arabia', image: '/clients/esad.png', website: 'https://esadservices.com' },
+  { name: 'Sabek Almasa', country: 'Saudi Arabia', image: '/clients/sabek-almasa.png', website: 'https://sabaik.net' },
   { name: 'Sanad Al-Arabia', country: 'Saudi Arabia', image: '/clients/sanad-al-arabia.jpg' },
-  { name: 'Al-Fakhra', country: 'Saudi Arabia', image: '/clients/al-fakhra.jpg' },
-  { name: 'ASateel', country: 'Saudi Arabia', image: '/clients/asateel.png' },
+  { name: 'Al-Fakhra', country: 'Saudi Arabia', image: '/clients/al-fakhra.jpg', website: 'https://www.alfakhera.com' },
+  { name: 'ASateel', country: 'Saudi Arabia', image: '/clients/asateel.png', website: 'https://www.asateel.net' },
   { name: 'AMC', country: 'Saudi Arabia', image: '/clients/amc.jpg' },
 ];
 

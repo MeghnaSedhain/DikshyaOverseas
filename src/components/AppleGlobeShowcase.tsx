@@ -6,7 +6,7 @@ import { feature } from 'topojson-client';
 import type { Topology, GeometryCollection } from 'topojson-specification';
 import type { Feature, Geometry } from 'geojson';
 import worldAtlas from 'world-atlas/countries-110m.json';
-import { ArrowRight, Rotate3D } from 'lucide-react';
+import { Rotate3D } from 'lucide-react';
 import { COMPANY_INFO, DESTINATIONS } from '../data/siteData';
 import { APPLE_EASE } from './MotionPrimitives';
 
@@ -30,7 +30,7 @@ const GLOBE_STOPS: GlobeStop[] = [
     label: 'Origin · Kathmandu HQ',
     title: 'Precision Talent Begins in Nepal.',
     description:
-      'From our headquarters near Tribhuvan International Airport, skilled professionals are sourced, vetted, and prepared through structured orientation.',
+      'Licensed under Foreign Employment Licence No. 1691/080/081, our Tilganga Marg headquarters recruits nationwide, conducts practical trade tests, and completes medical, visa, labour approval, and pre-departure orientation before every deployment.',
     rotation: [-85.3, -24, 0],
     activeIsos: ['524'],
     coords: COMPANY_INFO.headquartersCoords,
@@ -41,7 +41,7 @@ const GLOBE_STOPS: GlobeStop[] = [
     label: 'Gulf Corridor · East',
     title: 'UAE, Oman & Qatar.',
     description:
-      'Active pipelines connecting civil technicians, hospitality teams, energy crews, and maritime specialists with leading Gulf employers.',
+      'Deploying vetted Nepalese professionals across UAE hospitality, food production, and facilities; Oman energy, shipping, and hotel groups; and Qatar civil contracting, oil & gas, and security operations.',
     rotation: [-55, -22, 0],
     activeIsos: ['784', '512', '634'],
     coords: [54.3773, 24.4539],
@@ -52,7 +52,7 @@ const GLOBE_STOPS: GlobeStop[] = [
     label: 'Gulf Corridor · West',
     title: 'Saudi Arabia, Bahrain & Kuwait.',
     description:
-      'Supporting large-scale contracting, operation & maintenance, industrial fabrication, healthcare support, and corporate facilities.',
+      'Our strongest GCC corridor, supplying Saudi Arabian hospitality, FMCG, retail, and contracting leaders; Bahraini engineering, manufacturing, and security firms; and Kuwaiti energy, healthcare, transport, and maintenance teams.',
     rotation: [-46.5, -24, 0],
     activeIsos: ['682', '048', '414'],
     coords: [46.6753, 24.7136],
@@ -63,7 +63,7 @@ const GLOBE_STOPS: GlobeStop[] = [
     label: 'Southeast Asia',
     title: 'Malaysia Industrial Hubs.',
     description:
-      'Disciplined workforce solutions serving modern manufacturing plants, FMCG supply chains, agriculture, and commercial security.',
+      'Connecting dependable, pre-screened workers from Nepal with Malaysian employers across modern manufacturing plants, FMCG packaging and warehousing, commercial agriculture, and commercial security services.',
     rotation: [-101.7, -8, 0],
     activeIsos: ['458'],
     coords: [101.6869, 3.139],
@@ -76,7 +76,7 @@ function lerp(a: number, b: number, t: number) {
 
 /**
  * Apple AirPods-style pinned 3D scroll-rotating Orthographic Globe.
- * Scrolling smoothly rotates the real Earth across Nepal → GCC → Malaysia,
+ * Scrolling smoothly rotates the real Earth across Nepal, GCC, and Malaysia,
  * revealing every destination angle and callout. Also supports direct drag-to-spin!
  */
 export default function AppleGlobeShowcase() {
@@ -195,10 +195,9 @@ export default function AppleGlobeShowcase() {
         <div className="relative z-10 mx-auto grid w-full max-w-[1400px] grid-cols-1 items-center gap-8 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:px-10 pt-16">
           {/* Left: Dynamic Callout Story synced to Globe Rotation */}
           <div className="lg:col-span-5">
-            <div className="mb-4 flex items-center gap-3">
-              <span className="h-[1px] w-8 bg-[#E31E24]" />
+            <div className="mb-4">
               <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#F05A5F]">
-                Global Reach · 3D Tour
+                Global Reach
               </span>
             </div>
 
@@ -209,15 +208,15 @@ export default function AppleGlobeShowcase() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -12 }}
                 transition={{ duration: 0.38, ease: APPLE_EASE }}
-                className="min-h-[210px] sm:min-h-[220px]"
+                className="min-h-[240px] sm:min-h-[250px]"
               >
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D4D2CF] mb-2">
                   {activeStop.step} / 0{GLOBE_STOPS.length} · {activeStop.label}
                 </p>
-                <h2 className="font-display text-[clamp(2rem,4vw,3.4rem)] font-bold leading-[1.06] tracking-[-0.03em] text-white">
+                <h2 className="font-display text-[clamp(2rem,4vw,3.4rem)] font-medium leading-[1.06] tracking-[-0.03em] text-white">
                   {activeStop.title}
                 </h2>
-                <p className="mt-4 text-[15.5px] leading-[1.68] text-[#ADAAA6] max-w-md">
+                <p className="mt-4 text-[15.5px] leading-[1.68] text-[#ADAAA6] max-w-lg">
                   {activeStop.description}
                 </p>
               </motion.div>
@@ -242,7 +241,6 @@ export default function AppleGlobeShowcase() {
                 className="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#0D0C0C] transition-all hover:bg-[#E31E24] hover:text-white cursor-pointer"
               >
                 Explore All 7 Countries
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </button>
               <span className="inline-flex items-center gap-1.5 text-xs text-[#999592]">
                 <Rotate3D className="h-4 w-4 text-[#E31E24]" />
@@ -351,9 +349,8 @@ export default function AppleGlobeShowcase() {
                       <path
                         key={`garc-${arc.id}`}
                         d={arc.d}
-                        stroke={arc.isHighlighted ? '#E31E24' : 'rgba(255,255,255,0.28)'}
-                        strokeWidth={arc.isHighlighted ? 2.4 : 1}
-                        strokeDasharray={arc.isHighlighted ? undefined : '4 5'}
+                        stroke={arc.isHighlighted ? '#E31E24' : 'rgba(255,255,255,0.22)'}
+                        strokeWidth={arc.isHighlighted ? 2.4 : 0.9}
                         filter={arc.isHighlighted ? 'url(#globeGlow)' : undefined}
                       />
                     ) : null

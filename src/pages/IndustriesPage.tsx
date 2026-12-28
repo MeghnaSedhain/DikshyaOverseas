@@ -2,7 +2,6 @@ import React from 'react';
 import PageTransition from '../components/PageTransition';
 import PageHero from '../components/PageHero';
 import IndustriesSection from '../components/IndustriesSection';
-import FinalCtaSection from '../components/FinalCtaSection';
 
 export default function IndustriesPage() {
   return (
@@ -15,7 +14,6 @@ export default function IndustriesPage() {
         backgroundImage="/images/ind-construction.jpg"
       />
       <IndustriesSection showHeader={false} />
-      <FinalCtaSection />
     </PageTransition>
   );
 }

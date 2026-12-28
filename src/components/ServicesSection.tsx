@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowRight, Check, X } from 'lucide-react';
+import { Check, X } from 'lucide-react';
 import { SERVICES, type ServiceItem } from '../data/siteData';
 import { WordReveal, APPLE_EASE } from './MotionPrimitives';
 import Scroll3DStage from './Scroll3DStage';
@@ -59,8 +59,7 @@ export default function ServicesSection({ showHeader = true }: { showHeader?: bo
       <div className="relative mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-10">
         {showHeader && (
           <div className="max-w-3xl pb-16 sm:pb-24 border-b border-[#E5E5E3]">
-            <div className="mb-5 flex items-center gap-3">
-              <span className="h-[1px] w-8 bg-[#E31E24]" />
+            <div className="mb-5">
               <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#E31E24]">
                 Our Services
               </span>
@@ -68,7 +67,7 @@ export default function ServicesSection({ showHeader = true }: { showHeader?: bo
             <WordReveal
               text="Precision Workforce Solutions, Built for Scale."
               as="h2"
-              className="font-display text-[clamp(2.2rem,4.6vw,4rem)] font-bold leading-[1.06] tracking-[-0.03em] text-[#0D0C0C]"
+              className="font-display text-[clamp(2.2rem,4.6vw,4rem)] font-medium leading-[1.06] tracking-[-0.03em] text-[#0D0C0C]"
             />
             <p className="mt-5 text-base sm:text-lg leading-relaxed text-[#54514F]">
               Three integrated disciplines working together to source, prepare, and connect
@@ -115,7 +114,7 @@ export default function ServicesSection({ showHeader = true }: { showHeader?: bo
                   <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D4D2CF] mb-3">
                     {service.title}
                   </p>
-                  <h3 className="font-display text-2xl sm:text-3xl lg:text-[2.2rem] font-bold leading-[1.15] tracking-[-0.025em] text-[#0D0C0C]">
+                  <h3 className="font-display text-2xl sm:text-3xl lg:text-[2.2rem] font-medium leading-[1.15] tracking-[-0.025em] text-[#0D0C0C]">
                     {service.headline}
                   </h3>
                   <p className="mt-5 text-[15.5px] leading-[1.7] text-[#54514F]">
@@ -138,7 +137,6 @@ export default function ServicesSection({ showHeader = true }: { showHeader?: bo
                       className="group inline-flex items-center gap-2 rounded-full bg-[#0D0C0C] px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#E31E24] cursor-pointer"
                     >
                       Explore Service
-                      <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                     </button>
                   </div>
                 </div>
@@ -191,7 +189,7 @@ export default function ServicesSection({ showHeader = true }: { showHeader?: bo
               </div>
 
               <div className="p-6 sm:p-8 space-y-5">
-                <h4 className="font-display text-2xl sm:text-3xl font-bold leading-tight text-[#0D0C0C]">
+                <h4 className="font-display text-2xl sm:text-3xl font-medium leading-tight text-[#0D0C0C]">
                   {selectedService.headline}
                 </h4>
                 <p className="text-sm sm:text-[15px] leading-relaxed text-[#54514F]">
@@ -229,7 +227,6 @@ export default function ServicesSection({ showHeader = true }: { showHeader?: bo
                     className="inline-flex items-center gap-2 rounded-full bg-[#E31E24] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#C2181E] cursor-pointer"
                   >
                     Inquire About {selectedService.title}
-                    <ArrowRight className="h-4 w-4" />
                   </button>
                 </div>
               </div>

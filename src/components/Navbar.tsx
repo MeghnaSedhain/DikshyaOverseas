@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ArrowUpRight, ChevronDown } from 'lucide-react';
+import { Menu, X, ChevronDown } from 'lucide-react';
 import BrandLogo from './BrandLogo';
 import { APPLE_EASE } from './MotionPrimitives';
+import { DESTINATIONS } from '../data/siteData';
 
 interface NavSubLink {
   label: string;
@@ -25,8 +26,6 @@ const NAV_LINKS: NavLink[] = [
       { label: 'Team & Organization', to: '/about/team-organization' },
     ],
   },
-  { label: 'Destinations', to: '/destinations' },
-  { label: 'Industries', to: '/industries' },
   {
     label: 'Services',
     to: '/services',
@@ -36,9 +35,17 @@ const NAV_LINKS: NavLink[] = [
       { label: 'Entry to Training Hub', to: '/services/training-hub' },
     ],
   },
+  {
+    label: 'Destinations',
+    to: '/destinations',
+    children: DESTINATIONS.map((dest) => ({
+      label: dest.name,
+      to: `/destinations/${dest.id}`,
+    })),
+  },
+  { label: 'Industries', to: '/industries' },
   { label: 'Clients', to: '/clients' },
   { label: 'Our Process', to: '/process' },
-  { label: 'News & Media', to: '/news' },
 ];
 
 export default function Navbar() {
@@ -46,9 +53,13 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [onLightSection, setOnLightSection] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const [openMobileGroup, setOpenMobileGroup] = useState<string | null>(null);
 
   useEffect(() => {
     setMobileOpen(false);
+    setOpenDropdown(null);
+    setOpenMobileGroup(null);
     setScrolled(window.scrollY > 48);
     setOnLightSection(false);
   }, [pathname]);
@@ -126,11 +137,21 @@ export default function Navbar() {
               const isActive =
                 pathname === link.to || (link.to !== '/' && pathname.startsWith(`${link.to}/`));
               if (link.children) {
+                const isOpen = openDropdown === link.to;
                 return (
-                  <div key={link.to} className="group relative">
+                  <div
+                    key={link.to}
+                    className="relative"
+                    onMouseEnter={() => setOpenDropdown(link.to)}
+                    onMouseLeave={() => setOpenDropdown(null)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Escape') setOpenDropdown(null);
+                    }}
+                  >
                     <div className="flex items-center">
                       <Link
                         to={link.to}
+                        onClick={() => setOpenDropdown(null)}
                         className={`relative px-2.5 py-1.5 text-[12.5px] font-medium tracking-[0.01em] transition-colors duration-200 whitespace-nowrap ${
                           useLightBar
                             ? isActive
@@ -143,20 +164,38 @@ export default function Navbar() {
                       >
                         {link.label}
                       </Link>
-                      <ChevronDown
-                        aria-hidden="true"
-                        className={`mr-1 h-3.5 w-3.5 transition-transform group-hover:rotate-180 group-focus-within:rotate-180 ${
-                          useLightBar ? 'text-[#54514F]' : 'text-white/75'
-                        }`}
-                      />
+                      <button
+                        type="button"
+                        onClick={() => setOpenDropdown(isOpen ? null : link.to)}
+                        aria-label={`Toggle ${link.label} submenu`}
+                        aria-expanded={isOpen}
+                        className="mr-1 cursor-pointer"
+                      >
+                        <ChevronDown
+                          aria-hidden="true"
+                          className={`h-3.5 w-3.5 transition-transform ${isOpen ? 'rotate-180' : ''} ${
+                            useLightBar ? 'text-[#54514F]' : 'text-white/75'
+                          }`}
+                        />
+                      </button>
                     </div>
 
-                    <div className="invisible absolute left-0 top-full z-[70] min-w-56 translate-y-1 pt-2 opacity-0 transition-all group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+                    <div
+                      className={`absolute left-0 top-full z-[70] min-w-56 pt-2 transition-all duration-150 ${
+                        isOpen
+                          ? 'visible translate-y-0 opacity-100'
+                          : 'invisible pointer-events-none translate-y-1 opacity-0'
+                      }`}
+                    >
                       <div className="overflow-hidden rounded-xl border border-[#E5E5E3] bg-white py-2 shadow-xl">
                         {link.children.map((child) => (
                           <Link
                             key={child.to}
                             to={child.to}
+                            onClick={(e) => {
+                              setOpenDropdown(null);
+                              e.currentTarget.blur();
+                            }}
                             className={`block px-4 py-2.5 text-sm transition-colors ${
                               isSubLinkActive(child.to)
                                 ? 'bg-[#F8F8F7] font-semibold text-[#E31E24]'
@@ -210,7 +249,6 @@ export default function Navbar() {
               }`}
             >
               Get in Touch
-              <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
 
             <button
@@ -240,50 +278,72 @@ export default function Navbar() {
             transition={{ duration: 0.28 }}
             className="fixed inset-0 z-[55] bg-[#0D0C0C]/98 backdrop-blur-2xl xl:hidden flex flex-col justify-between px-6 pt-24 pb-10 overflow-y-auto"
           >
-            <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
-              {NAV_LINKS.map((link, idx) => (
-                <motion.div
-                  key={link.to}
-                  initial={{ opacity: 0, x: -16 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -10 }}
-                  transition={{ delay: 0.025 * idx, duration: 0.35, ease: APPLE_EASE }}
-                >
-                  <Link
-                    to={link.to}
-                    onClick={() => setMobileOpen(false)}
-                    className={`flex items-center justify-between border-b border-white/10 py-3.5 text-xl font-medium tracking-tight transition-colors ${
-                      pathname === link.to || (link.to !== '/' && pathname.startsWith(`${link.to}/`))
-                        ? 'text-[#E31E24]'
-                        : 'text-white/90 hover:text-white'
-                    }`}
+            <nav className="flex flex-col gap-0.5" aria-label="Mobile navigation">
+              {NAV_LINKS.map((link, idx) => {
+                const isGroupOpen = openMobileGroup === link.to;
+                return (
+                  <motion.div
+                    key={link.to}
+                    initial={{ opacity: 0, x: -16 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -10 }}
+                    transition={{ delay: 0.025 * idx, duration: 0.35, ease: APPLE_EASE }}
+                    className="border-b border-white/10"
                   >
-                    <span>{link.label}</span>
-                    <ArrowUpRight className="h-4 w-4 opacity-50" />
-                  </Link>
-                  {link.children && (
-                    <div
-                      className="ml-4 border-l border-white/15 py-1 pl-4"
-                      aria-label={`${link.label} submenu`}
-                    >
-                      {link.children.map((child) => (
-                        <Link
-                          key={child.to}
-                          to={child.to}
-                          onClick={() => setMobileOpen(false)}
-                          className={`block py-2.5 text-base transition-colors ${
-                            isSubLinkActive(child.to)
-                              ? 'font-semibold text-[#E31E24]'
-                              : 'text-white/70 hover:text-white'
-                          }`}
+                    <div className="flex items-center justify-between gap-2">
+                      <Link
+                        to={link.to}
+                        onClick={() => setMobileOpen(false)}
+                        className={`flex-1 py-3.5 text-xl font-medium tracking-tight transition-colors ${
+                          pathname === link.to || (link.to !== '/' && pathname.startsWith(`${link.to}/`))
+                            ? 'text-[#E31E24]'
+                            : 'text-white/90 hover:text-white'
+                        }`}
+                      >
+                        {link.label}
+                      </Link>
+                      {link.children && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setOpenMobileGroup((prev) => (prev === link.to ? null : link.to))
+                          }
+                          aria-expanded={isGroupOpen}
+                          aria-label={`Toggle ${link.label} submenu`}
+                          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white/75 transition-colors hover:bg-white/10 hover:text-white cursor-pointer"
                         >
-                          {child.label}
-                        </Link>
-                      ))}
+                          <ChevronDown
+                            className={`h-5 w-5 transition-transform duration-200 ${
+                              isGroupOpen ? 'rotate-180 text-[#E31E24]' : ''
+                            }`}
+                          />
+                        </button>
+                      )}
                     </div>
-                  )}
-                </motion.div>
-              ))}
+                    {link.children && isGroupOpen && (
+                      <div
+                        className="ml-3 mb-2 border-l border-white/15 pl-4 space-y-0.5"
+                        aria-label={`${link.label} submenu`}
+                      >
+                        {link.children.map((child) => (
+                          <Link
+                            key={child.to}
+                            to={child.to}
+                            onClick={() => setMobileOpen(false)}
+                            className={`block py-2 text-base transition-colors ${
+                              isSubLinkActive(child.to)
+                                ? 'font-semibold text-[#E31E24]'
+                                : 'text-white/70 hover:text-white'
+                            }`}
+                          >
+                            {child.label}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </motion.div>
+                );
+              })}
             </nav>
 
             <div className="mt-8 space-y-4">
@@ -293,7 +353,6 @@ export default function Navbar() {
                 className="flex w-full items-center justify-center gap-2 rounded-full bg-[#E31E24] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#C2181E]"
               >
                 Get in Touch
-                <ArrowUpRight className="h-4 w-4" />
               </Link>
               <p className="text-center text-xs text-white/50">
                 Tilganga Marg, Airport, Kathmandu, Nepal · +977 1 5921232

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Compass, Users, Building2, ShieldCheck, ExternalLink, X } from 'lucide-react';
+import { Compass, Users, Building2, ShieldCheck, ExternalLink, X } from 'lucide-react';
 import {
   COMPANY_INFO,
   LEADERSHIP_TEAM,
@@ -19,7 +19,13 @@ const STORY_TABS: { id: StoryTab; label: string; icon: React.ComponentType<{ cla
   { id: 'certificates', label: 'Licences & Certificates', icon: ShieldCheck },
 ];
 
-export default function AboutSection({ showHeader = true }: { showHeader?: boolean }) {
+export default function AboutSection({
+  showHeader = true,
+  showTabs = true,
+}: {
+  showHeader?: boolean;
+  showTabs?: boolean;
+}) {
   const navigate = useNavigate();
   const { hash } = useLocation();
   const [activeTab, setActiveTab] = useState<StoryTab>('company');
@@ -46,8 +52,7 @@ export default function AboutSection({ showHeader = true }: { showHeader?: boole
             {showHeader && (
               <>
                 <SectionFade>
-                  <div className="mb-5 flex items-center gap-3">
-                    <span className="h-[1px] w-8 bg-[#E31E24]" />
+                  <div className="mb-5">
                     <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#E31E24]">
                       Who We Are
                     </span>
@@ -57,7 +62,7 @@ export default function AboutSection({ showHeader = true }: { showHeader?: boole
                 <WordReveal
                   text="Bridging Talent and Opportunity Across Borders."
                   as="h2"
-                  className="font-display text-[clamp(2.25rem,4.5vw,3.9rem)] font-bold leading-[1.06] tracking-[-0.03em] text-[#0D0C0C]"
+                  className="font-display text-[clamp(2.25rem,4.5vw,3.9rem)] font-medium leading-[1.06] tracking-[-0.03em] text-[#0D0C0C]"
                 />
               </>
             )}
@@ -70,9 +75,11 @@ export default function AboutSection({ showHeader = true }: { showHeader?: boole
               >
                 {COMPANY_INFO.companyIntro}
               </p>
-              <p className="mt-4 text-[15px] leading-[1.7] text-[#63605E] max-w-xl">
-                {COMPANY_INFO.companyDetail}
-              </p>
+              {showTabs && (
+                <p className="mt-4 text-[15px] leading-[1.7] text-[#63605E] max-w-xl">
+                  {COMPANY_INFO.companyDetail}
+                </p>
+              )}
             </SectionFade>
 
             {/* Core Values Pills */}
@@ -92,14 +99,10 @@ export default function AboutSection({ showHeader = true }: { showHeader?: boole
                 <button
                   type="button"
                   onClick={() => navigate('/services')}
-                  className="group inline-flex items-center gap-2 text-sm font-semibold text-[#0D0C0C] border-b border-[#0D0C0C] pb-1 transition-colors hover:border-[#E31E24] hover:text-[#E31E24] cursor-pointer"
+                  className="inline-flex items-center justify-center rounded-full bg-[#0D0C0C] px-7 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#E31E24] cursor-pointer"
                 >
                   Explore Our Services
-                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </button>
-                <span className="text-xs font-medium uppercase tracking-[0.18em] text-[#736F6C]">
-                  {COMPANY_INFO.tagline}
-                </span>
               </div>
             </SectionFade>
           </div>
@@ -114,17 +117,12 @@ export default function AboutSection({ showHeader = true }: { showHeader?: boole
                   className="aspect-[16/11] w-full rounded-2xl shadow-[0_32px_80px_-28px_rgba(13,12,12,0.28)]"
                 />
               </Scroll3DStage>
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-[#63605E]">
-                <span className="font-medium text-[#0D0C0C]">
-                  Licence No. {COMPANY_INFO.licenceNo}
-                </span>
-                <span>{COMPANY_INFO.address}</span>
-              </div>
             </div>
           </div>
         </div>
 
         {/* Interactive Official Company Tabs: The Company / Leadership / Licences & Certificates */}
+        {showTabs && (
         <div className="mt-20 border-t border-[#E4E4E2] pt-12">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
             {/* Tab Selector */}
@@ -221,7 +219,7 @@ export default function AboutSection({ showHeader = true }: { showHeader?: boole
                           />
                         </div>
                         <div className="p-4">
-                          <h3 className="font-display text-sm font-bold text-[#0D0C0C] leading-snug">
+                          <h3 className="font-display text-sm font-medium text-[#0D0C0C] leading-snug">
                             {member.name}
                           </h3>
                           <p className="text-xs text-[#63605E] mt-0.5">{member.role}</p>
@@ -270,7 +268,7 @@ export default function AboutSection({ showHeader = true }: { showHeader?: boole
                           <p className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#E31E24]">
                             {cert.numberLabel} {cert.number}
                           </p>
-                          <h3 className="font-display text-sm font-bold text-[#0D0C0C] mt-1">
+                          <h3 className="font-display text-sm font-medium text-[#0D0C0C] mt-1">
                             {cert.title}
                           </h3>
                           <p className="text-[11px] text-[#63605E] mt-1">Issued {cert.issuedDate}</p>
@@ -283,6 +281,7 @@ export default function AboutSection({ showHeader = true }: { showHeader?: boole
             </div>
           </div>
         </div>
+        )}
       </div>
 
       {/* Official Certificate Lightbox Modal */}
@@ -315,7 +314,7 @@ export default function AboutSection({ showHeader = true }: { showHeader?: boole
               <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#E31E24]">
                 {activeCert.numberLabel} {activeCert.number}
               </p>
-              <h4 className="font-display text-xl font-bold mt-1">{activeCert.title}</h4>
+              <h4 className="font-display text-xl font-medium mt-1">{activeCert.title}</h4>
               <p className="text-xs text-[#63605E] mt-1 mb-4">
                 {activeCert.authority} · Issued {activeCert.issuedDate}
               </p>

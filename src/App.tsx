@@ -9,12 +9,13 @@ import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import AboutDetailPage from './pages/AboutDetailPage';
 import DestinationsPage from './pages/DestinationsPage';
+import DestinationDetailPage from './pages/DestinationDetailPage';
 import IndustriesPage from './pages/IndustriesPage';
+import IndustryDetailPage from './pages/IndustryDetailPage';
 import ServicesPage from './pages/ServicesPage';
 import ServiceDetailPage from './pages/ServiceDetailPage';
 import ClientsPage from './pages/ClientsPage';
 import ProcessPage from './pages/ProcessPage';
-import NewsPage from './pages/NewsPage';
 import ContactPage from './pages/ContactPage';
 
 function ScrollManager() {
@@ -39,7 +40,9 @@ function AnimatedRoutes() {
           element={<AboutDetailPage section="team-organization" />}
         />
         <Route path="/destinations" element={<DestinationsPage />} />
+        <Route path="/destinations/:countryId" element={<DestinationDetailPage />} />
         <Route path="/industries" element={<IndustriesPage />} />
+        <Route path="/industries/:industryId" element={<IndustryDetailPage />} />
         <Route path="/services" element={<ServicesPage />} />
         <Route
           path="/services/recruitment"
@@ -55,7 +58,6 @@ function AnimatedRoutes() {
         />
         <Route path="/clients" element={<ClientsPage />} />
         <Route path="/process" element={<ProcessPage />} />
-        <Route path="/news" element={<NewsPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

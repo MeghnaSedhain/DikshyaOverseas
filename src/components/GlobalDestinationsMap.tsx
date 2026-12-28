@@ -6,7 +6,7 @@ import { feature } from 'topojson-client';
 import type { Topology, GeometryCollection } from 'topojson-specification';
 import type { Feature, Geometry } from 'geojson';
 import worldAtlas from 'world-atlas/countries-110m.json';
-import { MapPin, ArrowRight } from 'lucide-react';
+import { MapPin } from 'lucide-react';
 import { COMPANY_INFO, DESTINATIONS } from '../data/siteData';
 import { WordReveal, SectionFade, APPLE_EASE } from './MotionPrimitives';
 import Tilt3DCard from './Tilt3DCard';
@@ -86,8 +86,7 @@ export default function GlobalDestinationsMap({ showHeader = true }: { showHeade
         {showHeader && (
           <div className="max-w-3xl mb-12 sm:mb-16">
             <SectionFade>
-              <div className="mb-5 flex items-center gap-3">
-                <span className="h-[1px] w-8 bg-[#E31E24]" />
+              <div className="mb-5">
                 <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#F05A5F]">
                   Global Destinations
                 </span>
@@ -96,7 +95,7 @@ export default function GlobalDestinationsMap({ showHeader = true }: { showHeade
             <WordReveal
               text="Connecting Opportunities Across Borders."
               as="h2"
-              className="font-display text-[clamp(2.2rem,4.5vw,3.9rem)] font-bold leading-[1.06] tracking-[-0.03em] text-white"
+              className="font-display text-[clamp(2.2rem,4.5vw,3.9rem)] font-medium leading-[1.06] tracking-[-0.03em] text-white"
             />
             <SectionFade delay={0.12}>
               <p className="mt-5 text-base sm:text-lg leading-relaxed text-[#ADAAA6]">
@@ -132,9 +131,12 @@ export default function GlobalDestinationsMap({ showHeader = true }: { showHeade
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-stretch">
           {/* Accurate Vector Map Container */}
           <div className="lg:col-span-8 relative overflow-hidden rounded-2xl border border-white/10 bg-[#141313] p-2 sm:p-4 flex flex-col justify-between">
-            <div className="flex items-center justify-between px-3 pt-2 pb-1 text-[11px] uppercase tracking-[0.18em] text-white/55">
-              <span>Origin · Kathmandu, Nepal (27.7° N, 85.3° E)</span>
-              <span className="hidden sm:inline text-[#D4D2CF]">7 Destination Nations</span>
+            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-3 pt-2 pb-1 text-[11px] uppercase tracking-[0.16em] text-white/55">
+              <span className="flex flex-wrap items-center gap-x-1.5">
+                <span>Origin · Kathmandu, Nepal</span>
+                <span className="whitespace-nowrap">(27.7° N, 85.3° E)</span>
+              </span>
+              <span className="hidden sm:inline text-[#D4D2CF] whitespace-nowrap">7 Destination Nations</span>
             </div>
 
             <div className="relative w-full aspect-[860/480]">
@@ -167,7 +169,6 @@ export default function GlobalDestinationsMap({ showHeader = true }: { showHeade
                     x2={MAP_WIDTH}
                     y2={y}
                     stroke="rgba(255,255,255,0.035)"
-                    strokeDasharray="3 6"
                   />
                 ))}
 
@@ -222,8 +223,7 @@ export default function GlobalDestinationsMap({ showHeader = true }: { showHeade
                         <motion.path
                           d={arcPath}
                           stroke={isActive ? 'url(#arcGradActive)' : 'rgba(240, 90, 95, 0.34)'}
-                          strokeWidth={isActive ? 2.4 : 1.1}
-                          strokeDasharray={isActive ? undefined : '4 5'}
+                          strokeWidth={isActive ? 2.4 : 0.9}
                           initial={{ opacity: 0 }}
                           whileInView={{ opacity: 1 }}
                           viewport={{ once: true, amount: 0.2 }}
@@ -281,7 +281,7 @@ export default function GlobalDestinationsMap({ showHeader = true }: { showHeade
                             fill="#FFFFFF"
                             fontSize={10}
                             fontWeight={600}
-                            fontFamily="Inter, sans-serif"
+                            fontFamily="'Manrope', sans-serif"
                           >
                             {dest.shortName}
                           </text>
@@ -315,7 +315,7 @@ export default function GlobalDestinationsMap({ showHeader = true }: { showHeade
                     fill="#F3F2F0"
                     fontSize={10.5}
                     fontWeight={700}
-                    fontFamily="Inter, sans-serif"
+                    fontFamily="'Manrope', sans-serif"
                   >
                     NEPAL (HQ)
                   </text>
@@ -323,22 +323,22 @@ export default function GlobalDestinationsMap({ showHeader = true }: { showHeade
               </svg>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-4 px-3 pb-1 text-[11px] text-white/55">
-              <div className="flex items-center gap-4">
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-full bg-white ring-1 ring-[#E31E24]" />
+            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-3 pb-1 text-[11px] text-white/55">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                  <span className="h-2.5 w-2.5 rounded-full bg-white ring-1 ring-[#E31E24] shrink-0" />
                   Origin (Nepal)
                 </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#E31E24]" />
+                <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#E31E24] shrink-0" />
                   Selected Destination
                 </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#3B1F21] ring-1 ring-[#F05A5F]/60" />
+                <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#3B1F21] ring-1 ring-[#F05A5F]/60 shrink-0" />
                   Active Corridor
                 </span>
               </div>
-              <span>Natural Earth projection · Natural coastline data</span>
+              <span className="whitespace-nowrap">Natural Earth projection</span>
             </div>
           </div>
 
@@ -375,7 +375,7 @@ export default function GlobalDestinationsMap({ showHeader = true }: { showHeade
                       <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#F05A5F]">
                         {selected.regionLabel}
                       </p>
-                      <h3 className="font-display text-2xl sm:text-3xl font-bold text-white mt-1.5">
+                      <h3 className="font-display text-2xl sm:text-3xl font-medium text-white mt-1.5">
                         {selected.name}
                       </h3>
                       <p className="mt-4 text-sm leading-[1.7] text-[#CCC9C5]">
@@ -401,11 +401,10 @@ export default function GlobalDestinationsMap({ showHeader = true }: { showHeade
 
                     <button
                       type="button"
-                      onClick={() => navigate('/contact')}
-                      className="mt-7 group inline-flex items-center justify-between rounded-full bg-[#E31E24] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#C2181E] cursor-pointer"
+                      onClick={() => navigate(`/destinations/${selected.id}`)}
+                      className="mt-7 group inline-flex items-center justify-center rounded-full bg-[#E31E24] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#C2181E] cursor-pointer"
                     >
-                      <span>Inquire for {selected.shortName}</span>
-                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                      <span>Explore {selected.shortName}</span>
                     </button>
                   </div>
                 </motion.div>

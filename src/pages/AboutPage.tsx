@@ -3,9 +3,7 @@ import { useLocation } from 'react-router-dom';
 import PageTransition from '../components/PageTransition';
 import PageHero from '../components/PageHero';
 import AboutSection from '../components/AboutSection';
-import TeamOrganizationSection from '../components/TeamOrganizationSection';
 import WhyDikshyaSection from '../components/WhyDikshyaSection';
-import FinalCtaSection from '../components/FinalCtaSection';
 import { scrollToSection } from '../components/SmoothScroll';
 
 export default function AboutPage() {
@@ -27,9 +25,7 @@ export default function AboutPage() {
         backgroundImage="/images/about-story.jpg"
       />
       <AboutSection showHeader={false} />
-      <TeamOrganizationSection />
       <WhyDikshyaSection />
-      <FinalCtaSection />
     </PageTransition>
   );
 }

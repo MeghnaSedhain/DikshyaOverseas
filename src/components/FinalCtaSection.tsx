@@ -1,7 +1,6 @@
-﻿import React, { useRef } from 'react';
+import React, { useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
 import { WordReveal, SectionFade } from './MotionPrimitives';
 
 export default function FinalCtaSection() {
@@ -48,14 +47,8 @@ export default function FinalCtaSection() {
         <WordReveal
           text="THE NEXT OPPORTUNITY STARTS WITH A CONNECTION."
           as="h2"
-          className="font-display text-[clamp(2.2rem,5.2vw,4.5rem)] font-bold leading-[1.03] tracking-[-0.035em] text-hero-silver"
+          className="font-display text-[clamp(2.2rem,5.2vw,4.5rem)] font-medium leading-[1.03] tracking-[-0.035em] text-hero-silver"
         />
-
-        <SectionFade delay={0.18}>
-          <p className="mx-auto mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-[#E2E0DD]">
-            Let&apos;s create meaningful opportunities and build a stronger global workforce together.
-          </p>
-        </SectionFade>
 
         <SectionFade delay={0.28}>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
@@ -65,7 +58,6 @@ export default function FinalCtaSection() {
               className="group inline-flex items-center gap-2.5 rounded-full bg-[#E31E24] px-8 py-4 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#C2181E] hover:shadow-[0_14px_36px_-8px_rgba(227,30,36,0.7)] cursor-pointer"
             >
               Contact Our Team
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </button>
             <button
               type="button"

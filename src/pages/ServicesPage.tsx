@@ -3,8 +3,6 @@ import { useLocation } from 'react-router-dom';
 import PageTransition from '../components/PageTransition';
 import PageHero from '../components/PageHero';
 import ServicesSection from '../components/ServicesSection';
-import ClientsAndStatsSection from '../components/ClientsAndStatsSection';
-import FinalCtaSection from '../components/FinalCtaSection';
 import { scrollToSection } from '../components/SmoothScroll';
 
 export default function ServicesPage() {
@@ -26,8 +24,6 @@ export default function ServicesPage() {
         backgroundImage="/images/service-recruitment.jpg"
       />
       <ServicesSection showHeader={false} />
-      <ClientsAndStatsSection />
-      <FinalCtaSection />
     </PageTransition>
   );
 }

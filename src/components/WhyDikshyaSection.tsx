@@ -14,8 +14,7 @@ export default function WhyDikshyaSection() {
           {/* Left Sticky Editorial Intro + Photo */}
           <div className="lg:col-span-5 lg:sticky lg:top-28">
             <SectionFade>
-              <div className="mb-5 flex items-center gap-3">
-                <span className="h-[1px] w-8 bg-[#E31E24]" />
+              <div className="mb-5">
                 <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#E31E24]">
                   Why Dikshya Overseas
                 </span>
@@ -25,7 +24,7 @@ export default function WhyDikshyaSection() {
             <WordReveal
               text="Built on Trust. Driven by Excellence."
               as="h2"
-              className="font-display text-[clamp(2.1rem,4vw,3.5rem)] font-bold leading-[1.07] tracking-[-0.03em] text-[#0D0C0C]"
+              className="font-display text-[clamp(2.1rem,4vw,3.5rem)] font-medium leading-[1.07] tracking-[-0.03em] text-[#0D0C0C]"
             />
 
             <SectionFade delay={0.12}>
@@ -56,7 +55,7 @@ export default function WhyDikshyaSection() {
                     {pillar.number}
                   </span>
                   <div>
-                    <h3 className="font-display text-xl sm:text-2xl font-bold text-[#0D0C0C] tracking-[-0.02em]">
+                    <h3 className="font-display text-xl sm:text-2xl font-medium text-[#0D0C0C] tracking-[-0.02em]">
                       {pillar.title}
                     </h3>
                     <p className="mt-2.5 text-[15.5px] leading-[1.7] text-[#54514F] max-w-xl">

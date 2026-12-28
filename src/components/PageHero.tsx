@@ -10,6 +10,7 @@ interface PageHeroProps {
   subtitle: string;
   breadcrumb: string;
   backgroundImage?: string;
+  aside?: React.ReactNode;
 }
 
 export default function PageHero({
@@ -18,6 +19,7 @@ export default function PageHero({
   subtitle,
   breadcrumb,
   backgroundImage,
+  aside,
 }: PageHeroProps) {
   return (
     <section
@@ -54,27 +56,45 @@ export default function PageHero({
           <span className="text-[#E6E4E1]">{breadcrumb}</span>
         </nav>
 
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, ease: APPLE_EASE }}
-          className="max-w-3xl"
+        <div
+          className={
+            aside
+              ? 'flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between'
+              : ''
+          }
         >
-          <div className="mb-4 flex items-center gap-3">
-            <span className="h-[1px] w-8 bg-[#E31E24]" />
-            <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#F05A5F]">
-              {eyebrow}
-            </span>
-          </div>
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, ease: APPLE_EASE }}
+            className="max-w-3xl"
+          >
+            <div className="mb-4">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#F05A5F]">
+                {eyebrow}
+              </span>
+            </div>
 
-          <h1 className="font-display text-[clamp(2.4rem,5.2vw,4.35rem)] font-semibold leading-[1.03] tracking-[-0.035em] text-white">
-            {title}
-          </h1>
+            <h1 className="font-display text-[clamp(2.4rem,5.2vw,4.35rem)] font-medium leading-[1.03] tracking-[-0.035em] text-white">
+              {title}
+            </h1>
 
-          <p className="mt-5 max-w-2xl text-base sm:text-lg leading-[1.65] text-[#C4C1BD]">
-            {subtitle}
-          </p>
-        </motion.div>
+            <p className="mt-5 max-w-2xl text-base sm:text-lg leading-[1.65] text-[#C4C1BD]">
+              {subtitle}
+            </p>
+          </motion.div>
+
+          {aside && (
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94, y: 16 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{ duration: 0.75, delay: 0.14, ease: APPLE_EASE }}
+              className="shrink-0 flex justify-center lg:justify-end lg:pr-4 xl:pr-8"
+            >
+              {aside}
+            </motion.div>
+          )}
+        </div>
       </div>
     </section>
   );
