@@ -15,7 +15,7 @@ export default function ServicesPage() {
         breadcrumb="Services"
         backgroundImage="/images/service-recruitment.jpg"
       />
-      <ServicesSection />
+      <ServicesSection showHeader={false} />
       <ClientsAndStatsSection />
       <FinalCtaSection />
     </PageTransition>

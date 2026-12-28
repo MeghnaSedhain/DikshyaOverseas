@@ -2,7 +2,7 @@ import React from 'react';
 import PageTransition from '../components/PageTransition';
 import HeroSection from '../components/HeroSection';
 import AboutSection from '../components/AboutSection';
-import GlobalDestinationsMap from '../components/GlobalDestinationsMap';
+import AppleGlobeShowcase from '../components/AppleGlobeShowcase';
 import IndustriesSection from '../components/IndustriesSection';
 import ServicesSection from '../components/ServicesSection';
 import ClientsAndStatsSection from '../components/ClientsAndStatsSection';
@@ -15,14 +15,14 @@ export default function HomePage() {
       {/* Dark Chapter: Cinematic Video Hero */}
       <HeroSection />
 
-      {/* White Chapter: Brand Introduction */}
+      {/* White Chapter: Brand Introduction with 3D Rotating Photography */}
       <AboutSection />
 
-      {/* Dark Chapters: Global Destinations & Industries */}
-      <GlobalDestinationsMap />
+      {/* Dark Chapters: Pinned 3D Scroll-Rotating Globe & Industries */}
+      <AppleGlobeShowcase />
       <IndustriesSection />
 
-      {/* White Chapters: Services & Clientele */}
+      {/* White Chapters: Services with 3D Perspective Stages & Clientele */}
       <ServicesSection />
       <ClientsAndStatsSection />
 

@@ -15,7 +15,7 @@ export default function AboutPage() {
         breadcrumb="About Us"
         backgroundImage="/images/about-story.jpg"
       />
-      <AboutSection />
+      <AboutSection showHeader={false} />
       <WhyDikshyaSection />
       <FinalCtaSection />
     </PageTransition>

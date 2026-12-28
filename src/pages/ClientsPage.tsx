@@ -15,7 +15,7 @@ export default function ClientsPage() {
         breadcrumb="Clients"
         backgroundImage="/images/hero-skyline.jpg"
       />
-      <ClientsAndStatsSection />
+      <ClientsAndStatsSection showHeader={false} />
       <WhyDikshyaSection />
       <FinalCtaSection />
     </PageTransition>

@@ -9,11 +9,12 @@ import worldAtlas from 'world-atlas/countries-110m.json';
 import { MapPin, ArrowRight } from 'lucide-react';
 import { COMPANY_INFO, DESTINATIONS } from '../data/siteData';
 import { WordReveal, SectionFade, APPLE_EASE } from './MotionPrimitives';
+import Tilt3DCard from './Tilt3DCard';
 
 const MAP_WIDTH = 860;
 const MAP_HEIGHT = 480;
 
-export default function GlobalDestinationsMap() {
+export default function GlobalDestinationsMap({ showHeader = true }: { showHeader?: boolean }) {
   const navigate = useNavigate();
   const [selectedId, setSelectedId] = useState(DESTINATIONS[0].id);
 
@@ -71,7 +72,9 @@ export default function GlobalDestinationsMap() {
     <section
       id="destinations"
       data-nav-theme="dark"
-      className="relative bg-[#0D0C0C] text-white py-24 sm:py-32 overflow-hidden"
+      className={`relative bg-[#0D0C0C] text-white ${
+        showHeader ? 'py-24 sm:py-32' : 'py-14 sm:py-20'
+      } overflow-hidden`}
     >
       {/* Subtle atmospheric lighting */}
       <div
@@ -80,28 +83,29 @@ export default function GlobalDestinationsMap() {
       />
 
       <div className="relative mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-10">
-        {/* Header */}
-        <div className="max-w-3xl mb-12 sm:mb-16">
-          <SectionFade>
-            <div className="mb-5 flex items-center gap-3">
-              <span className="h-[1px] w-8 bg-[#E31E24]" />
-              <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#F05A5F]">
-                Global Destinations
-              </span>
-            </div>
-          </SectionFade>
-          <WordReveal
-            text="Connecting Opportunities Across Borders."
-            as="h2"
-            className="font-display text-[clamp(2.2rem,4.5vw,3.9rem)] font-bold leading-[1.06] tracking-[-0.03em] text-white"
-          />
-          <SectionFade delay={0.12}>
-            <p className="mt-5 text-base sm:text-lg leading-relaxed text-[#ADAAA6]">
-              Accurate geographic routes linking our Kathmandu headquarters to trusted destination
-              markets across the Gulf Cooperation Council and Malaysia. Select a country to explore.
-            </p>
-          </SectionFade>
-        </div>
+        {showHeader && (
+          <div className="max-w-3xl mb-12 sm:mb-16">
+            <SectionFade>
+              <div className="mb-5 flex items-center gap-3">
+                <span className="h-[1px] w-8 bg-[#E31E24]" />
+                <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#F05A5F]">
+                  Global Destinations
+                </span>
+              </div>
+            </SectionFade>
+            <WordReveal
+              text="Connecting Opportunities Across Borders."
+              as="h2"
+              className="font-display text-[clamp(2.2rem,4.5vw,3.9rem)] font-bold leading-[1.06] tracking-[-0.03em] text-white"
+            />
+            <SectionFade delay={0.12}>
+              <p className="mt-5 text-base sm:text-lg leading-relaxed text-[#ADAAA6]">
+                Accurate geographic routes linking our Kathmandu headquarters to trusted destination
+                markets across the Gulf Cooperation Council and Malaysia. Select a country to explore.
+              </p>
+            </SectionFade>
+          </div>
+        )}
 
         {/* Country Selector Pill Strip */}
         <div className="mb-8 flex flex-wrap gap-2">
@@ -338,69 +342,74 @@ export default function GlobalDestinationsMap() {
             </div>
           </div>
 
-          {/* Selected Destination Card */}
+          {/* Selected Destination 3D Tilt Spotlight Card */}
           <div className="lg:col-span-4 flex flex-col">
             <AnimatePresence mode="wait">
-              <motion.div
-                key={selected.id}
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.42, ease: APPLE_EASE }}
-                className="flex h-full flex-col overflow-hidden rounded-2xl border border-white/12 bg-[#181717]"
-              >
-                <div className="relative aspect-[16/10] w-full overflow-hidden">
-                  <img
-                    src={selected.image}
-                    alt={`${selected.name} skyline and career opportunities`}
-                    className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#181717] via-[#181717]/20 to-transparent" />
-                  <div className="absolute bottom-3 left-5 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D4D2CF]">
-                    <MapPin className="h-3.5 w-3.5" />
-                    {selected.capital}
-                  </div>
-                </div>
-
-                <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
-                  <div>
-                    <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#F05A5F]">
-                      {selected.regionLabel}
-                    </p>
-                    <h3 className="font-display text-2xl sm:text-3xl font-bold text-white mt-1.5">
-                      {selected.name}
-                    </h3>
-                    <p className="mt-4 text-sm leading-[1.7] text-[#CCC9C5]">
-                      {selected.description}
-                    </p>
-
-                    <div className="mt-6">
-                      <p className="text-[10.5px] font-semibold uppercase tracking-[0.2em] text-white/50 mb-3">
-                        Key Focus Sectors
-                      </p>
-                      <div className="flex flex-wrap gap-2">
-                        {selected.keySectors.map((sector) => (
-                          <span
-                            key={sector}
-                            className="rounded-full border border-white/12 bg-white/[0.05] px-3 py-1 text-[11.5px] font-medium text-[#EFEFED]"
-                          >
-                            {sector}
-                          </span>
-                        ))}
-                      </div>
+              <Tilt3DCard key={selected.id} maxTilt={6} className="h-full">
+                <motion.div
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.42, ease: APPLE_EASE }}
+                  style={{ transformStyle: 'preserve-3d' }}
+                  className="flex h-full flex-col overflow-hidden rounded-2xl border border-white/12 bg-[#181717]"
+                >
+                  <div className="relative aspect-[16/10] w-full overflow-hidden">
+                    <img
+                      src={selected.image}
+                      alt={`${selected.name} skyline and career opportunities`}
+                      className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#181717] via-[#181717]/20 to-transparent" />
+                    <div
+                      style={{ transform: 'translateZ(22px)' }}
+                      className="absolute bottom-3 left-5 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D4D2CF]"
+                    >
+                      <MapPin className="h-3.5 w-3.5 text-[#E31E24]" />
+                      {selected.capital}
                     </div>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => navigate('/contact')}
-                    className="mt-7 group inline-flex items-center justify-between rounded-full bg-[#E31E24] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#C2181E] cursor-pointer"
-                  >
-                    <span>Inquire for {selected.shortName}</span>
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </button>
-                </div>
-              </motion.div>
+                  <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
+                    <div>
+                      <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#F05A5F]">
+                        {selected.regionLabel}
+                      </p>
+                      <h3 className="font-display text-2xl sm:text-3xl font-bold text-white mt-1.5">
+                        {selected.name}
+                      </h3>
+                      <p className="mt-4 text-sm leading-[1.7] text-[#CCC9C5]">
+                        {selected.description}
+                      </p>
+
+                      <div className="mt-6">
+                        <p className="text-[10.5px] font-semibold uppercase tracking-[0.2em] text-white/50 mb-3">
+                          Key Focus Sectors
+                        </p>
+                        <div className="flex flex-wrap gap-2">
+                          {selected.keySectors.map((sector) => (
+                            <span
+                              key={sector}
+                              className="rounded-full border border-white/12 bg-white/[0.05] px-3 py-1 text-[11.5px] font-medium text-[#EFEFED]"
+                            >
+                              {sector}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => navigate('/contact')}
+                      className="mt-7 group inline-flex items-center justify-between rounded-full bg-[#E31E24] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#C2181E] cursor-pointer"
+                    >
+                      <span>Inquire for {selected.shortName}</span>
+                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    </button>
+                  </div>
+                </motion.div>
+              </Tilt3DCard>
             </AnimatePresence>
           </div>
         </div>

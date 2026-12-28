@@ -11,11 +11,11 @@ export default function ProcessPage() {
       <PageHero
         eyebrow="How We Work"
         title="From Opportunity to Achievement."
-        subtitle="A structured, transparent six-stage recruitment workflow ensuring alignment, compliance, and lasting post-placement support."
+        subtitle="A structured, transparent twelve-stage recruitment workflow from initial client approach through post-deployment support."
         breadcrumb="Our Process"
         backgroundImage="/images/service-training.jpg"
       />
-      <ProcessTimelineSection />
+      <ProcessTimelineSection showHeader={false} />
       <WhyDikshyaSection />
       <FinalCtaSection />
     </PageTransition>

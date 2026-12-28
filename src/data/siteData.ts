@@ -1,3 +1,8 @@
+export interface ServiceSubItem {
+  title: string;
+  description: string;
+}
+
 export interface ServiceItem {
   id: string;
   number: string;
@@ -7,6 +12,7 @@ export interface ServiceItem {
   headline: string;
   description: string;
   highlights: string[];
+  subItems: ServiceSubItem[];
   image: string;
   imageAlt: string;
 }
@@ -47,6 +53,36 @@ export interface PillarItem {
   description: string;
 }
 
+export interface LeaderMember {
+  id: string;
+  name: string;
+  role: string;
+  image: string;
+  linkedin?: string;
+}
+
+export interface OfficialCertificate {
+  id: string;
+  title: string;
+  authority: string;
+  numberLabel: string;
+  number: string;
+  issuedDate: string;
+  image: string;
+}
+
+export interface ClientLogo {
+  name: string;
+  country: string;
+  image: string;
+}
+
+export interface NewsSectionBlock {
+  heading?: string;
+  paragraphs?: string[];
+  bullets?: string[];
+}
+
 export interface NewsArticle {
   id: string;
   slug: string;
@@ -55,6 +91,7 @@ export interface NewsArticle {
   title: string;
   excerpt: string;
   body: string[];
+  sections?: NewsSectionBlock[];
   image: string;
   featured?: boolean;
 }
@@ -71,13 +108,20 @@ export interface VerifiedStat {
 export const COMPANY_INFO = {
   name: 'Dikshya Overseas',
   legalName: 'Dikshya Overseas Pvt. Ltd.',
-  tagline: 'Connecting Talent. Creating Global Opportunities.',
-  secondaryTagline: 'Your Future. Our Global Connection.',
+  tagline: 'Hire Better, Succeed Faster',
+  secondaryTagline: 'Connecting Talent. Creating Global Opportunities.',
   heroHeadlineLine1: 'YOUR TALENT.',
   heroHeadlineLine2: 'OUR GLOBAL CONNECTION.',
   heroSupport:
-    'Connecting skilled professionals with trusted international opportunities. Building careers, empowering businesses and shaping a better global workforce.',
+    'Connecting skilled professionals from Nepal with trusted international employers across the GCC and Malaysia.',
+  companyIntro:
+    'As a premier Manpower Solutions Company, Dikshya Overseas specializes in sourcing and deploying highly skilled professionals to clients worldwide. With a rich legacy of industry experience and flawless service execution, we prioritize building long-term relationships by consistently meeting our service commitments.',
+  companyDetail:
+    'Our success is driven by accurate planning and execution, thorough market analysis, a dedicated team effort, state-of-the-art infrastructure, and highly skilled personnel. We are dedicated to exceeding client expectations through our unwavering commitment to quality and excellence in manpower services.',
+  whyClosing:
+    'Choose Dikshya Overseas for reliable, efficient, and innovative manpower solutions that drive success.',
   address: 'Tilganga Marg, Airport, Kathmandu, Nepal',
+  registeredAddress: 'Ward No. 9, Sinamangal, Kathmandu Metropolitan City, Kathmandu',
   shortAddress: 'Tilganga Marg, Sinamangal, Kathmandu',
   phone: '+977 1 5921232',
   phoneHref: 'tel:+97715921232',
@@ -88,19 +132,90 @@ export const COMPANY_INFO = {
     'https://www.google.com/maps/search/?api=1&query=Tilganga+Marg+Airport+Kathmandu+Nepal',
   mapsEmbedUrl:
     'https://www.google.com/maps?q=Tilganga+Marg,+Airport,+Kathmandu,+Nepal&output=embed',
-  vision:
-    'To be globally recognized as an impactful, efficient, and innovative Human Resources Consulting Partner.',
+  registrationNo: '334010/080/081',
+  panNo: '621114780',
+  licenceNo: '1691/080/081',
   mission:
-    'Delivering efficient, transparent, and ethical recruitment solutions that enhance client productivity while building lasting international career pathways.',
+    'Our mission at Dikshya Overseas is to provide unmatched recruitment solutions, enhancing our clients’ productivity and profitability across multiple countries.',
+  vision:
+    'Our vision at Dikshya Overseas is to be globally recognized as an impactful, efficient, and innovative Human Resources Consulting Partner.',
+  valuesText:
+    'At Dikshya Overseas, we value integrity, excellence, collaboration, innovation, growth, and sustainability, creating a productive environment for our clients and employees.',
+  coreValues: [
+    'Integrity',
+    'Excellence',
+    'Collaboration',
+    'Innovation',
+    'Growth',
+    'Sustainability',
+  ],
   chairperson: 'Ms. Dikshya Thapaliya',
   chairpersonRole: 'Chairperson',
-  headquartersCoords: [85.324, 27.7172] as [number, number], // Kathmandu, Nepal
+  headquartersCoords: [85.324, 27.7172] as [number, number],
   socials: [
-    { name: 'LinkedIn', href: 'https://www.linkedin.com/', label: 'LinkedIn' },
-    { name: 'Facebook', href: 'https://www.facebook.com/', label: 'Facebook' },
-    { name: 'Twitter / X', href: 'https://x.com/', label: 'Twitter' },
+    { name: 'LinkedIn', href: 'https://www.linkedin.com/in/dikshya-thapaliya-54541a144/', label: 'LinkedIn' },
+    { name: 'Website', href: 'https://www.dikshyaoverseas.com/', label: 'Official Site' },
   ],
 };
+
+export const LEADERSHIP_TEAM: LeaderMember[] = [
+  {
+    id: 'dikshya-thapaliya',
+    name: 'Dikshya Thapaliya',
+    role: 'Chairperson',
+    image: '/team/dikshya.jpg',
+    linkedin: 'https://www.linkedin.com/in/dikshya-thapaliya-54541a144/',
+  },
+  {
+    id: 'mahmoud-abdel-jaber',
+    name: 'Mahmoud Abdel Jaber',
+    role: 'Chief Operating Officer',
+    image: '/team/mahmoud.jpg',
+  },
+  {
+    id: 'chiranjivee-karn',
+    name: 'Chiranjivee Karn',
+    role: 'Operation Head',
+    image: '/team/chiranjivee.jpg',
+    linkedin: 'https://www.linkedin.com/in/chiranjivi-karn-5b660bb7/',
+  },
+  {
+    id: 'sanam-ditha',
+    name: 'Sanam Ditha',
+    role: 'Human Resource Head',
+    image: '/team/sanam.jpg',
+  },
+];
+
+export const OFFICIAL_CERTIFICATES: OfficialCertificate[] = [
+  {
+    id: 'company-registration',
+    title: 'Company Incorporation Certificate',
+    authority: 'Office of the Company Registrar · Ministry of Industry, Commerce & Supplies',
+    numberLabel: 'Registration No.',
+    number: '334010/080/081',
+    issuedDate: 'April 10, 2024',
+    image: '/certificates/registration.jpg',
+  },
+  {
+    id: 'pan-registration',
+    title: 'PAN Registration Certificate',
+    authority: 'Inland Revenue Office Battisputali · Ministry of Finance',
+    numberLabel: 'PAN No.',
+    number: '621114780',
+    issuedDate: 'May 2, 2024',
+    image: '/certificates/pan.jpg',
+  },
+  {
+    id: 'foreign-employment-licence',
+    title: 'Foreign Employment Business Licence',
+    authority: 'Department of Foreign Employment · Ministry of Labour, Employment & Social Security',
+    numberLabel: 'Licence No.',
+    number: '1691/080/081',
+    issuedDate: 'June 20, 2024',
+    image: '/certificates/license.jpg',
+  },
+];
 
 export const HERO_FRAMES = [
   {
@@ -127,14 +242,46 @@ export const SERVICES: ServiceItem[] = [
     slug: 'recruitment-services',
     eyebrow: 'SERVICE 01',
     title: 'Recruitment Services',
-    headline: 'Finding the Right People. Building Stronger Businesses.',
+    headline: 'This is where Dikshya Overseas steps in as your ideal recruitment partner.',
     description:
-      'End-to-end international recruitment designed to streamline hiring for global employers. From strategic requirement analysis and rigorous resume evaluation to interview coordination, background verification, and deployment compliance.',
+      'Our services aren’t just solutions; they’re transformations. We deliver tailored end-to-end recruitment that streamlines hiring, aligns hard and soft skills, and empowers businesses worldwide to lead their industries.',
     highlights: [
-      'Structured employer consultation & role alignment',
-      'Thorough hard & soft skill candidate evaluation',
-      'Seamless interview coordination & selection support',
-      'Complete documentation & compliance management',
+      'Efficient requisition management & tailored job description crafting',
+      'Strategic management of digital recruitment platforms & career fairs',
+      'Thorough resume evaluation for hard & soft skill alignment',
+      'Seamless interviews, background checks & compensation benchmarking',
+    ],
+    subItems: [
+      {
+        title: 'Executive Search',
+        description:
+          'Dedicated headhunters identifying and recruiting exceptional leaders and executives for crucial roles.',
+      },
+      {
+        title: 'Contract Staffing',
+        description:
+          'Skilled professionals on a contractual basis to scale your workforce efficiently for project-specific demands.',
+      },
+      {
+        title: 'Talent Consulting',
+        description:
+          'Tailored strategies and guidance on talent acquisition, retention, and management practices.',
+      },
+      {
+        title: 'Diversity & Inclusion Initiatives',
+        description:
+          'Prioritizing diverse and inclusive workforces bringing a wealth of perspectives and experience.',
+      },
+      {
+        title: 'Campus Recruitment',
+        description:
+          'Collaborating with educational institutions to attract innovative thinkers and future leaders.',
+      },
+      {
+        title: 'Global Talent Acquisition',
+        description:
+          'Leveraging our network to connect businesses with top-tier talent matched to unique requirements.',
+      },
     ],
     image: '/images/service-recruitment.jpg',
     imageAlt: 'Executive recruitment consultation in a sunlit modern glass boardroom',
@@ -142,17 +289,54 @@ export const SERVICES: ServiceItem[] = [
   {
     id: 'talent-sourcing',
     number: '02',
-    slug: 'talent-sourcing',
+    slug: 'talent-sourcing-acquisition',
     eyebrow: 'SERVICE 02',
     title: 'Talent Sourcing & Acquisition',
-    headline: 'Exceptional Talent. Global Possibilities.',
+    headline: 'Where Exceptional Talent Meets Global Opportunities.',
     description:
-      'Proactive multi-channel talent sourcing connecting capable professionals from Nepal with reputable international employers. Combining our established candidate network, industry outreach, and structured evaluation methods.',
+      'Combining our maintained candidate database, multi-channel digital outreach, sub-agency networks across Nepal, and remote-area empowerment campaigns to source dedicated talent across 14 industries.',
     highlights: [
-      'Targeted multi-channel & digital sourcing outreach',
-      'Proactive candidate pool curation across 14 sectors',
-      'University, vocational & technical network reach',
-      'Transparent role matching and salary benchmarking',
+      'Existing DO data bank of vetted, loyal waiting candidates',
+      'Active LinkedIn, Twitter & Facebook targeted outreach campaigns',
+      'Industry job portals, university outreach & referral programs',
+      'Sub-agency partnerships & remote-area recruitment campaigns across Nepal',
+    ],
+    subItems: [
+      {
+        title: 'Existing Data Bank',
+        description:
+          'Extending opportunities first to qualified individuals maintained in our active candidate database.',
+      },
+      {
+        title: 'Leveraging Social Media',
+        description:
+          'Targeted campaigns and sponsored posts across LinkedIn, Twitter, and Facebook.',
+      },
+      {
+        title: 'Strategic Banner Advertising',
+        description:
+          'High-visibility placements across industry job portals, career websites, and online forums.',
+      },
+      {
+        title: 'University Outreach',
+        description:
+          'Strong ties with top universities for career fairs, campus drives, and internships.',
+      },
+      {
+        title: 'Assistance from Sub-Agencies',
+        description:
+          'Collaborating with trusted sub-agencies across Nepal to reach high-caliber candidates.',
+      },
+      {
+        title: 'Campaigns to Remote Areas',
+        description:
+          'Actively engaging remote communities to inform and empower candidates with global career options.',
+      },
+      {
+        title: 'Employee Referral Program',
+        description:
+          'Encouraging employees to refer exceptional talent from their trusted professional networks.',
+      },
     ],
     image: '/images/service-talent.jpg',
     imageAlt: 'Skilled international professionals across engineering, technical, and hospitality fields',
@@ -160,17 +344,44 @@ export const SERVICES: ServiceItem[] = [
   {
     id: 'training-hub',
     number: '03',
-    slug: 'training-hub',
+    slug: 'entry-to-training-hub',
     eyebrow: 'SERVICE 03',
     title: 'Entry to Training Hub',
-    headline: "Preparing People for Tomorrow's Opportunities.",
+    headline: 'Talent development is a continuous journey.',
     description:
-      'Recognizing that workforce readiness is a continuous journey, our training hub prepares candidates with practical orientation, technical readiness, workplace safety awareness, and cultural preparation for international assignments.',
+      'Our Training Hub nurtures and enhances candidate capabilities, equipping professionals with practical hands-on expertise, certifications, and workplace readiness required to excel in today’s dynamic global workforce.',
     highlights: [
-      'Practical trade & technical skill preparation',
-      'International workplace & safety orientation',
-      'Cross-cultural readiness & communication skills',
-      'Pre-departure guidance and post-placement support',
+      'Industry-tailored technical, soft skills & leadership programs',
+      'Preparation for recognized professional certifications',
+      'Customized corporate training aligned to client processes',
+      'Career guidance, mentorship & flexible blended learning',
+    ],
+    subItems: [
+      {
+        title: 'Comprehensive Skills Development',
+        description:
+          'Hands-on technical, soft skills, and leadership sessions tailored to specific industries and job roles.',
+      },
+      {
+        title: 'Professional Certification Courses',
+        description:
+          'Preparation with renowned certification bodies to boost candidate credibility and marketability.',
+      },
+      {
+        title: 'Customized Corporate Training',
+        description:
+          'Training designed jointly with employers to match unique business objectives and workflows.',
+      },
+      {
+        title: 'Career Guidance & Mentorship',
+        description:
+          'Personalized counseling helping candidates set clear goals and actionable development plans.',
+      },
+      {
+        title: 'Online & Blended Learning',
+        description:
+          'Flexible upskilling and reskilling options allowing candidates to progress at their own pace.',
+      },
     ],
     image: '/images/service-training.jpg',
     imageAlt: 'Technical instructor training skilled specialists in a clean modern training hub',
@@ -180,7 +391,7 @@ export const SERVICES: ServiceItem[] = [
 export const INDUSTRIES: IndustryItem[] = [
   {
     id: 'construction',
-    name: 'Construction & Contracting',
+    name: 'Construction and Contracting',
     category: 'Infrastructure',
     description: 'Civil, structural, finishing, and heavy infrastructure professionals for international projects.',
     image: '/images/ind-construction.jpg',
@@ -284,7 +495,7 @@ export const INDUSTRIES: IndustryItem[] = [
   },
   {
     id: 'other-industries',
-    name: 'Other Industries',
+    name: 'Others',
     category: 'Custom Staffing',
     description: 'Tailored cross-sector talent solutions shaped around specialized client requirements.',
     image: '/images/service-talent.jpg',
@@ -292,8 +503,6 @@ export const INDUSTRIES: IndustryItem[] = [
   },
 ];
 
-// Accurate ISO-3166-1 numeric codes matching world-atlas/countries-110m.json
-// and real-world [longitude, latitude] capital coordinates
 export const DESTINATIONS: DestinationItem[] = [
   {
     id: 'saudi-arabia',
@@ -302,11 +511,24 @@ export const DESTINATIONS: DestinationItem[] = [
     shortName: 'Saudi Arabia',
     capital: 'Riyadh',
     coordinates: [46.6753, 24.7136],
-    regionLabel: 'Gulf Cooperation Council',
+    regionLabel: 'Gulf Cooperation Council · 38+ Clients',
     description:
-      'Supporting major infrastructure, contracting, operation & maintenance, hospitality, and industrial developments across the Kingdom.',
-    keySectors: ['Construction & Contracting', 'Operation & Maintenance', 'Oil & Gas', 'Transport'],
+      'Our largest partner network across the Kingdom—spanning hospitality (Hilton, Crowne Plaza, InterContinental), food & retail, contracting, logistics, and industrial maintenance.',
+    keySectors: ['Construction & Contracting', 'Hospitality', 'FMCG', 'Operation & Maintenance'],
     image: '/images/dest-saudi.jpg',
+  },
+  {
+    id: 'bahrain',
+    isoNumeric: '048',
+    name: 'Bahrain',
+    shortName: 'Bahrain',
+    capital: 'Manama',
+    coordinates: [50.5577, 26.0667],
+    regionLabel: 'Gulf Cooperation Council · 7+ Clients',
+    description:
+      'Established partnerships with leading engineering, contracting, industrial, and security employers across Manama and Bahrain’s commercial corridors.',
+    keySectors: ['Construction & Contracting', 'Security Guards', 'Operation & Maintenance', 'Manufacturing'],
+    image: '/images/hero-airport.jpg',
   },
   {
     id: 'uae',
@@ -317,7 +539,7 @@ export const DESTINATIONS: DestinationItem[] = [
     coordinates: [54.3773, 24.4539],
     regionLabel: 'Gulf Cooperation Council',
     description:
-      'Connecting skilled professionals with leading employers in high-rise construction, luxury hospitality, security, transport, and facility management.',
+      'Connecting skilled professionals with reputable employers in construction, hospitality, food production, security, and facility management across the UAE.',
     keySectors: ['Hospitality', 'Construction & Contracting', 'Facility Management', 'Security Guards'],
     image: '/images/hero-skyline.jpg',
   },
@@ -330,35 +552,9 @@ export const DESTINATIONS: DestinationItem[] = [
     coordinates: [58.3829, 23.588],
     regionLabel: 'Gulf Cooperation Council',
     description:
-      'Providing reliable manpower solutions for coastal hospitality, energy projects, maritime shipping, and commercial operations.',
-    keySectors: ['Oil & Gas', 'Shipping', 'Hospitality', 'Operation & Maintenance'],
+      'Providing reliable manpower solutions for coastal hospitality, energy projects, maritime shipping, and commercial operations in Oman.',
+    keySectors: ['Hospitality', 'Oil & Gas', 'Shipping', 'Operation & Maintenance'],
     image: '/images/ind-shipping.jpg',
-  },
-  {
-    id: 'bahrain',
-    isoNumeric: '048',
-    name: 'Bahrain',
-    shortName: 'Bahrain',
-    capital: 'Manama',
-    coordinates: [50.5577, 26.0667],
-    regionLabel: 'Gulf Cooperation Council',
-    description:
-      'Partnering with organizations across industrial fabrication, corporate facility services, hospitality, and commercial security.',
-    keySectors: ['Manufacturing', 'Hospitality', 'Facility Management', 'Security Guards'],
-    image: '/images/hero-airport.jpg',
-  },
-  {
-    id: 'malaysia',
-    isoNumeric: '458',
-    name: 'Malaysia',
-    shortName: 'Malaysia',
-    capital: 'Kuala Lumpur',
-    coordinates: [101.6869, 3.139],
-    regionLabel: 'Southeast Asia',
-    description:
-      'Delivering disciplined workforce solutions for modern manufacturing plants, FMCG logistics, agriculture, and corporate security services.',
-    keySectors: ['Manufacturing', 'FMCG', 'Security Guards', 'Agriculture'],
-    image: '/images/hero-engineering.jpg',
   },
   {
     id: 'kuwait',
@@ -382,200 +578,400 @@ export const DESTINATIONS: DestinationItem[] = [
     coordinates: [51.531, 25.2854],
     regionLabel: 'Gulf Cooperation Council',
     description:
-      'Building dependable talent pipelines across civil contracting, energy operations, integrated facility management, and corporate security.',
+      'Building dependable talent pipelines supporting civil contracting, energy operations, integrated facility management, and corporate security.',
     keySectors: ['Construction & Contracting', 'Oil & Gas', 'Facility Management', 'Security Guards'],
     image: '/images/cta-skyline.jpg',
   },
+  {
+    id: 'malaysia',
+    isoNumeric: '458',
+    name: 'Malaysia',
+    shortName: 'Malaysia',
+    capital: 'Kuala Lumpur',
+    coordinates: [101.6869, 3.139],
+    regionLabel: 'Southeast Asia',
+    description:
+      'Supporting disciplined workforce needs across modern manufacturing plants, FMCG logistics, agriculture, and commercial security services.',
+    keySectors: ['Manufacturing', 'FMCG', 'Security Guards', 'Agriculture'],
+    image: '/images/hero-engineering.jpg',
+  },
 ];
 
+// Official 12-Step Recruitment Process verbatim from dikshyaoverseas.com/recruitment-process/
 export const RECRUITMENT_PROCESS: ProcessStage[] = [
   {
     step: '01',
-    title: 'Client Consultation',
-    subtitle: 'Requirement Analysis',
+    title: 'Client Approach',
+    subtitle: 'Initiation',
     description:
-      'Direct coordination with international employers to understand exact staffing needs, technical specifications, working terms, and mobilization timelines.',
+      'The client contacts Dikshya Overseas to initiate discussions regarding their requirements.',
   },
   {
     step: '02',
-    title: 'Talent Sourcing',
-    subtitle: 'Proactive Acquisition',
+    title: 'Set Up a Meeting',
+    subtitle: 'Consultation',
     description:
-      'Structured outreach across our candidate database, industry networks, digital platforms, and vocational channels to identify qualified applicants.',
+      'The DO team coordinates a meeting with the clients to meticulously discuss their requirements.',
   },
   {
     step: '03',
-    title: 'Screening & Shortlisting',
-    subtitle: 'Rigorous Evaluation',
+    title: 'Talent Search',
+    subtitle: 'Sourcing',
     description:
-      'Preliminary interviews, credential verification, and skill assessments evaluating both technical competency and readiness for overseas deployment.',
+      'We initially explore our existing database and subsequently launch advertisements to source top talents from various industries and sectors.',
   },
   {
     step: '04',
-    title: 'Interviews & Assessment',
-    subtitle: 'Employer Selection',
+    title: 'Screening',
+    subtitle: 'Evaluation',
     description:
-      'Facilitating direct in-person or virtual employer interviews and practical trade tests so partners select the strongest cultural and technical fit.',
+      'Screening the candidates’ applications for the next stage of the selection process.',
   },
   {
     step: '05',
-    title: 'Documentation & Preparation',
-    subtitle: 'Compliance & Orientation',
+    title: 'Interview Process',
+    subtitle: 'Selection',
     description:
-      'Coordinating documentation, medical clearances, visa procedures, and pre-departure orientation to ensure ethical, compliant mobilization.',
+      'The DO team organizes interviews, either online or in-person, which are conducted by the client.',
   },
   {
     step: '06',
-    title: 'Deployment & Support',
-    subtitle: 'Lasting Partnerships',
+    title: 'Trade Testing',
+    subtitle: 'Skill Check',
     description:
-      'Organized travel coordination from Kathmandu followed by ongoing post-placement communication supporting both employers and deployed personnel.',
+      'Practical trade tests are administered to interviewed candidates to evaluate their skills.',
+  },
+  {
+    step: '07',
+    title: 'Orientation Class',
+    subtitle: 'Preparation',
+    description:
+      'Our team organizes an orientation session covering the workplace, compensation, benefits, rules, and laws of the destination country.',
+  },
+  {
+    step: '08',
+    title: 'Medical Checkup & PCC',
+    subtitle: 'Clearance',
+    description:
+      'Candidates undergo a medical examination to ensure physical and mental fitness, followed by police clearance verification.',
+  },
+  {
+    step: '09',
+    title: 'Visa Stamp Process',
+    subtitle: 'Documentation',
+    description:
+      'Our team handles all documentation required to secure visas and work permits for jobs in the GCC.',
+  },
+  {
+    step: '10',
+    title: 'Labour Approval Process',
+    subtitle: 'Compliance',
+    description:
+      'The team compiles all necessary documentation and presents it to the Department of Labor to obtain departure approval.',
+  },
+  {
+    step: '11',
+    title: 'Departure of Candidates',
+    subtitle: 'Mobilization',
+    description:
+      'Once all procedures are completed, the candidate departs for employment in the GCC.',
+  },
+  {
+    step: '12',
+    title: 'Post Deployment Support',
+    subtitle: 'Ongoing Care',
+    description:
+      'We remain dedicated to our responsibility towards both candidates and clients even after deployment.',
   },
 ];
 
+// Official 10 "Why Dikshya Overseas?" pillars from dikshyaoverseas.com/why-us/
 export const WHY_PILLARS: PillarItem[] = [
   {
-    id: 'approach',
+    id: 'expertise',
     number: '01',
-    title: 'Professional Recruitment Approach',
+    title: 'Expertise & Experience',
     description:
-      'A disciplined, transparent end-to-end process built around clear communication, ethical standards, and zero hidden practices.',
+      'Driven by seasoned HR professionals with deep expertise and over a decade of cumulative recruitment sector experience.',
   },
   {
-    id: 'sourcing',
+    id: 'innovative',
     number: '02',
-    title: 'Talent Sourcing Expertise',
+    title: 'Innovative Solutions',
     description:
-      'Decade-plus cumulative team experience identifying, vetting, and matching capable Nepali talent to specialized international roles.',
+      'Modern, efficient recruitment workflows and digital sourcing methods tailored to evolving global labor demands.',
   },
   {
-    id: 'industry',
+    id: 'network',
     number: '03',
-    title: 'Cross-Industry Understanding',
+    title: 'Wide Network Throughout Nepal',
     description:
-      'Practical recruitment capability across 14 core sectors—from construction and oil & gas to healthcare, hospitality, and manufacturing.',
+      'Broad reach combining our central database, trusted sub-agencies, university outreach, and remote-area campaigns.',
   },
   {
-    id: 'global',
+    id: 'team',
     number: '04',
-    title: 'International Connections',
+    title: 'Professional Team',
     description:
-      'Active destination corridors connecting Kathmandu with employers across Saudi Arabia, UAE, Oman, Bahrain, Malaysia, Kuwait, and Qatar.',
+      'An extensively trained, dynamic team handling every phase from consultation and screening to compliance.',
   },
   {
-    id: 'preparation',
+    id: 'approach',
     number: '05',
-    title: 'Workforce Preparation',
+    title: 'Professional Client Approach',
     description:
-      'Our Entry to Training Hub equips candidates with practical orientation, safety awareness, and readiness before stepping into global workplaces.',
+      'Structured coordination and meticulous attention to every employer’s operational and cultural specifications.',
+  },
+  {
+    id: 'timely',
+    number: '06',
+    title: 'Timely Deployment',
+    description:
+      'Disciplined documentation, medical, visa, and departure coordination keeping project mobilization on schedule.',
+  },
+  {
+    id: 'troubleshooting',
+    number: '07',
+    title: 'Proactive Troubleshooting',
+    description:
+      'Dedicated problem-solving both during the hiring phase and throughout the post-deployment contract period.',
   },
   {
     id: 'commitment',
-    number: '06',
-    title: 'Commitment Beyond Placement',
+    number: '08',
+    title: 'Long-Term Commitment',
     description:
-      'Dedicated post-deployment communication maintaining accountability and long-term trust with both clients and deployed professionals.',
+      'Standing by our responsibilities to both partner organizations and deployed candidates well beyond departure.',
+  },
+  {
+    id: 'satisfaction',
+    number: '09',
+    title: '95% Client Satisfaction',
+    description:
+      'Achieving a remarkable 95% satisfaction rate among our clientele through consistent quality and communication.',
+  },
+  {
+    id: 'pricing',
+    number: '10',
+    title: 'Transparent Pricing — No Hidden Cost',
+    description:
+      'What you see is what you pay. Clear, ethical compliance and complete financial transparency across every engagement.',
   },
 ];
 
-// Strictly verified metrics sourced from the official Dikshya Overseas website.
+// Official counter values published on dikshyaoverseas.com homepage & /why-us/
 export const VERIFIED_STATS: VerifiedStat[] = [
   {
     id: 'satisfaction',
     value: 95,
     suffix: '%',
     label: 'Client Satisfaction Rate',
-    note: 'Reported on official platform through timely delivery and transparent communication',
-  },
-  {
-    id: 'deployed',
-    value: 1014,
-    suffix: '+',
-    label: 'Personnel Deployed',
-    note: 'Skilled professionals placed across international partner markets',
+    note: 'Published on official Why Us page',
   },
   {
     id: 'countries',
-    value: 7,
+    value: 6,
     suffix: '',
     label: 'Countries Served',
-    note: 'Saudi Arabia, UAE, Oman, Bahrain, Malaysia, Kuwait & Qatar',
+    note: 'Official homepage counter (GCC focus)',
   },
   {
-    id: 'industries',
-    value: 14,
+    id: 'offices',
+    value: 5,
     suffix: '',
-    label: 'Industry Sectors',
-    note: 'From infrastructure and energy to hospitality and healthcare',
+    label: 'Offices',
+    note: 'Official homepage counter',
   },
   {
-    id: 'experience',
-    qualitative: '10+ Years',
-    label: 'Team Experience',
-    note: 'Cumulative leadership and HR consulting experience in international recruitment',
+    id: 'team-strength',
+    value: 50,
+    suffix: '+',
+    label: 'Strength of Team',
+    note: 'Official homepage counter',
   },
   {
-    id: 'transparency',
-    qualitative: 'Clear & Ethical',
-    label: 'Pricing Model',
-    note: 'Transparent recruitment standards with a commitment to compliance',
+    id: 'clients',
+    value: 100,
+    suffix: '+',
+    label: 'Satisfied Clients',
+    note: 'Official homepage counter',
+  },
+  {
+    id: 'deployed',
+    value: 50000,
+    suffix: '+',
+    label: 'Personnel Deployed',
+    note: 'As listed on dikshyaoverseas.com homepage counter',
   },
 ];
 
-// Official partnership sector labels shown authentically until partner logo files are supplied
+export const CLIENT_LOGOS: ClientLogo[] = [
+  { name: 'UCC Holding', country: 'Bahrain', image: '/clients/ucc.png' },
+  { name: 'KAR Group', country: 'Bahrain', image: '/clients/kar-group.png' },
+  { name: 'EMCO', country: 'Bahrain', image: '/clients/emco.png' },
+  { name: 'COMSIP', country: 'Bahrain', image: '/clients/comsip.png' },
+  { name: 'Barsco Security', country: 'Bahrain', image: '/clients/barsco.jpg' },
+  { name: 'Al Enma', country: 'Bahrain', image: '/clients/al-enma.png' },
+  { name: 'Yaumi International Bakeries', country: 'UAE', image: '/clients/yaumi.jpg' },
+  { name: 'Ramee Group', country: 'Oman', image: '/clients/ramee.jpg' },
+  { name: 'Hilton Hotel KSA', country: 'Saudi Arabia', image: '/clients/hilton.jpg' },
+  { name: 'Crowne Plaza KSA', country: 'Saudi Arabia', image: '/clients/crowne-plaza.png' },
+  { name: 'InterContinental KSA', country: 'Saudi Arabia', image: '/clients/intercontinental.png' },
+  { name: 'Al-Rashed Food', country: 'Saudi Arabia', image: '/clients/al-rashed.jpg' },
+  { name: 'Gastronamica KSA', country: 'Saudi Arabia', image: '/clients/gastronamica.png' },
+  { name: 'Al-Jazera Supermarket', country: 'Saudi Arabia', image: '/clients/al-jazera.png' },
+  { name: 'Bahara Electric', country: 'Saudi Arabia', image: '/clients/bahara.jpg' },
+  { name: 'Gulf Union Food', country: 'Saudi Arabia', image: '/clients/gulf-union.png' },
+  { name: 'Dose Cafe', country: 'Saudi Arabia', image: '/clients/dose-cafe.jpg' },
+  { name: 'SMI Logistic', country: 'Saudi Arabia', image: '/clients/smi-logistic.png' },
+  { name: 'Esad KSA', country: 'Saudi Arabia', image: '/clients/esad.png' },
+  { name: 'Sabek Almasa', country: 'Saudi Arabia', image: '/clients/sabek-almasa.png' },
+  { name: 'Sanad Al-Arabia', country: 'Saudi Arabia', image: '/clients/sanad-al-arabia.jpg' },
+  { name: 'Al-Fakhra', country: 'Saudi Arabia', image: '/clients/al-fakhra.jpg' },
+  { name: 'ASateel', country: 'Saudi Arabia', image: '/clients/asateel.png' },
+  { name: 'AMC', country: 'Saudi Arabia', image: '/clients/amc.jpg' },
+];
+
 export const PARTNERSHIP_REGIONS = [
-  'Saudi Arabia Infrastructure Partners',
-  'UAE Hospitality & Facilities Groups',
-  'Oman Marine & Energy Contractors',
-  'Bahrain Industrial & Culinary Networks',
-  'Malaysia Manufacturing & Security Employers',
-  'Kuwait Energy & Healthcare Organizations',
-  'Qatar Contracting & Facilities Leaders',
+  'Saudi Arabia · 38+ Corporate Partners',
+  'Bahrain · Contracting & Security Leaders',
+  'United Arab Emirates · Hospitality & Retail',
+  'Oman · Hospitality & Industrial',
+  'Kuwait · Energy & Commercial Partners',
+  'Qatar · GCC Growth Corridors',
 ];
 
 export const NEWS_ARTICLES: NewsArticle[] = [
   {
     id: 'do-vision-2024',
-    slug: 'do-vision-creating-sustainable-growth',
-    category: 'Corporate Vision',
+    slug: 'do-vision-creating-sustainable-growth-and-opportunities-for-all',
+    category: 'Blog',
     date: 'May 27, 2024',
     title: 'DO Vision: Creating Sustainable Growth and Opportunities for All',
     excerpt:
-      'Exploring Dikshya Overseas’ commitment to transparent, innovative human resources solutions that foster lasting growth for international employers and Nepali professionals alike.',
+      'Exploring Vision 2030’s roadmap to economic diversification, innovation, social development, sustainability, and the growing demand for skilled international talent across the Kingdom.',
     body: [
-      'At Dikshya Overseas, growth is measured not only by placements completed, but by the strength and sustainability of the partnerships we build between employers and professionals.',
-      'Guided by our vision to be globally recognized as an impactful, efficient, and innovative Human Resources Consulting Partner, our team prioritizes ethical sourcing, thorough skill alignment, and transparent communication throughout every engagement.',
-      'By investing in structured preparation through our Entry to Training Hub and maintaining close coordination across seven destination nations, we help create meaningful international careers that uplift families while empowering client productivity.',
+      'In a bold and comprehensive move, Vision 2030 unveils a strategic roadmap designed to propel the Kingdom towards a vibrant and diversified economy, fostering innovation, empowering its citizens, and creating a thriving society. This ambitious initiative aims to reduce dependence on oil and pave the way for sustainable growth and prosperity.',
+      'Diversifying the Economic Landscape: At the core of Vision 2030 is broadening the economic base into non-oil industries such as manufacturing, tourism, technology, and renewable energy. Supported by the Public Investment Fund (PIF), with $620 billion in assets, investments are flowing rapidly into strategic infrastructure and sustainable development projects.',
+      'Fostering Innovation and Entrepreneurship: Through initiatives like Misk Innovation, startups, incubators, and investments in AI, IoT, and blockchain, the ecosystem is driving digital transformation across every major sector.',
+      'Empowering Citizens and Social Development: Vision 2030 expands workforce participation, healthcare, education, recreational facilities, and world-class sustainable urban infrastructure.',
+      'Embracing Sustainability: Renewable energy projects—solar and wind—alongside green construction, transportation, and smart city initiatives underscore a growing commitment to environmental responsibility.',
+      'Challenges and Opportunities: One of the primary requirements is building a skilled and adaptable workforce capable of driving diversified growth. Investing in vocational training, global talent partnerships, and international collaboration unlocks immense opportunity across the region.',
+      'Conclusion: By diversifying its economy, fostering innovation, and embracing sustainability, Vision 2030 paves the way for sustainable growth and prosperity—creating enduring opportunities for capable professionals and international partners.',
     ],
     image: '/images/about-story.jpg',
     featured: true,
+    sections: [
+      {
+        paragraphs: [
+          'In a bold and comprehensive move, it has unveiled the Vision 2030, a strategic roadmap designed to propel the Kingdom towards a vibrant and diversified economy, fostering innovation, empowering its citizens, and creating a thriving society. This ambitious initiative represents a pivotal shift in the nation’s trajectory, aiming to reduce its dependence on oil and pave the way for sustainable growth and prosperity.',
+        ],
+      },
+      {
+        heading: 'Diversifying the Economic Landscape',
+        paragraphs: [
+          'At the core of Vision 2030 lies the goal of diversifying the economy, which has historically been heavily reliant on the oil and gas sector. By broadening its economic base, the Kingdom seeks to unlock new avenues for growth, create employment opportunities, and enhance its global competitiveness.',
+          'One of the key pillars of this diversification strategy is the development of non-oil industries, such as manufacturing, tourism, technology, and renewable energy. The government has implemented various initiatives to attract foreign investment, promote entrepreneurship, and nurture homegrown talent in these sectors.',
+          'The establishment of the Public Investment Fund (PIF), a sovereign wealth fund with a staggering $620 billion in assets, plays a pivotal role in driving this economic transformation. The PIF is actively investing in strategic sectors, both domestically and internationally, with a focus on technology, infrastructure, and sustainable development projects.',
+        ],
+        bullets: [
+          'Reducing dependence on oil and gas sector',
+          'Developing non-oil industries: manufacturing, tourism, technology, renewable energy',
+          'Attracting foreign investment and nurturing local talent',
+          'Establishing Public Investment Fund (PIF) to drive economic transformation',
+        ],
+      },
+      {
+        heading: 'Fostering Innovation and Entrepreneurship',
+        paragraphs: [
+          'Innovation is a central theme in the Vision 2030, as the Kingdom recognizes the importance of nurturing a vibrant ecosystem that encourages creativity, technological advancements, and entrepreneurial spirit. The government has launched several initiatives to support startups, incubators, and accelerators, providing access to funding, mentorship, and networking opportunities.',
+          'One notable example is the Misk Innovation Initiative, a non-profit organization dedicated to empowering the youth and fostering a culture of innovation. Through various programs, such as the Misk Grand Challenges and the Misk Global Forum, the initiative aims to cultivate a new generation of innovative thinkers and problem-solvers.',
+          'Additionally, the Kingdom is investing heavily in developing its digital infrastructure, embracing emerging technologies like artificial intelligence, the Internet of Things, and blockchain. By leveraging these cutting-edge technologies, the main aim is to enhance its competitiveness, streamline processes, and drive digital transformation across various sectors.',
+        ],
+        bullets: [
+          'Nurturing a vibrant ecosystem for creativity and innovation',
+          'Supporting startups, incubators, and accelerators',
+          'Initiatives like Misk Innovation and Grand Challenges',
+          'Investing in digital infrastructure and emerging technologies',
+        ],
+      },
+      {
+        heading: 'Empowering Citizens and Promoting Social Development',
+        paragraphs: [
+          'Vision 2030 extends beyond economic objectives and places a strong emphasis on social development and the empowerment of citizens. The plan recognizes the importance of investing in human capital, promoting gender equality, and creating a vibrant and inclusive society.',
+          'One of the key initiatives in this realm is the expansion of women’s rights and opportunities. The Kingdom has taken significant strides in recent years, lifting the ban on women driving, allowing them to travel without a male guardian’s permission, and increasing their participation in the workforce.',
+          'Furthermore, Vision 2030 aims to enhance the quality of life for citizens by investing in healthcare, education, and recreational facilities. The development of world-class infrastructure, sustainable cities, and cultural attractions is a top priority, aiming to create a diverse and enriching environment for both citizens and visitors alike.',
+        ],
+        bullets: [
+          'Expanding women’s rights and workforce participation',
+          'Investing in healthcare, education, and recreational facilities',
+          'Developing world-class infrastructure and sustainable cities',
+          'Promoting a vibrant and inclusive society',
+        ],
+      },
+      {
+        heading: 'Embracing Sustainability and Environmental Responsibility',
+        paragraphs: [
+          'As the world grapples with the challenges of climate change and diminishing natural resources, Vision 2030 acknowledges the importance of embracing sustainability and environmental responsibility. The Kingdom is actively pursuing renewable energy projects, such as solar and wind power initiatives, to reduce its carbon footprint and diversify its energy mix.',
+          'Additionally, the government has launched initiatives to promote sustainable practices in various sectors, including construction, transportation, and waste management. The development of smart cities, featuring energy-efficient buildings, integrated public transportation systems, and sustainable waste management solutions, is a key focus area.',
+        ],
+        bullets: [
+          'Pursuing renewable energy projects (solar, wind)',
+          'Promoting sustainable practices across sectors',
+          'Developing smart cities with energy-efficient buildings and integrated transportation',
+        ],
+      },
+      {
+        heading: 'Challenges and Opportunities',
+        paragraphs: [
+          'While Vision 2030 presents numerous opportunities for growth and progress, it also faces several challenges that must be addressed to ensure its successful implementation.',
+          'One of the primary challenges is the need for a skilled and adaptable workforce capable of driving innovation and contributing to the diversified economy. To address this, the Kingdom is investing in education and vocational training programs, as well as attracting talent from around the globe.',
+          'Another challenge lies in the cultural shift required to embrace the changes brought about by Vision 2030. Overcoming deeply rooted societal norms and fostering an environment that encourages entrepreneurship, creativity, and social inclusivity will require sustained efforts and a gradual transformation.',
+          'Despite these challenges, the opportunities presented by Vision 2030 are immense. The Kingdom’s strategic location, vast resources, and ambitious plans have the potential to position it as a hub for innovation, trade, and cultural exchange in the region and beyond.',
+          'The implementation of Vision 2030 has already begun to attract foreign investment and partnerships, as global companies and investors recognize the immense potential of the market. Furthermore, the initiative has sparked a wave of entrepreneurship and innovation among the youth, who are eager to contribute to their nation’s growth and development.',
+        ],
+        bullets: [
+          'Building a skilled and adaptable workforce',
+          'Overcoming cultural barriers and fostering societal shift',
+          'Attracting foreign investment and global partnerships',
+          'Positioning as a regional hub for innovation and trade',
+        ],
+      },
+      {
+        heading: 'Conclusion',
+        paragraphs: [
+          'Vision 2030 represents a bold and transformative agenda that seeks to reshape the Kingdom’s economic, social, and environmental landscape. By diversifying its economy, fostering innovation, empowering its citizens, and embracing sustainability, it is paving the way for sustainable growth and prosperity.',
+          'While the journey ahead is not without challenges, the opportunities presented by Vision 2030 are vast and exciting. As the Kingdom embarks on this ambitious path, the world watches with keen interest, eager to witness the realization of a vibrant, prosperous, and inclusive society that contributes to the global community’s progress and well-being.',
+        ],
+      },
+    ],
   },
   {
     id: 'ethical-recruitment-framework',
     slug: 'transparent-pricing-and-compliance',
     category: 'Standards',
-    date: 'Corporate Update',
-    title: 'Building Trust Through Transparent Processes & Compliance',
+    date: 'Why Us',
+    title: 'Transparent Pricing: What You See Is What You Pay',
     excerpt:
-      'How structured client consultation, rigorous candidate screening, and clear communication underpin our 95% client satisfaction rate.',
+      'Backed by official Foreign Employment Business Licence No. 1691/080/081, Dikshya Overseas upholds complete compliance and zero hidden fees across every placement.',
     body: [
-      'International recruitment demands accountability at every step—from understanding an employer’s operational needs to supporting professionals after arrival.',
-      'Dikshya Overseas operates on a transparent pricing model focused on clear compliance with no hidden fees, ensuring both employers and candidates move forward with clarity and mutual confidence.',
-      'Our team remains engaged well beyond deployment, keeping open channels of communication to resolve challenges promptly and strengthen long-term cooperation.',
+      'Dikshya Overseas Pvt. Ltd. is registered under the Office of the Company Registrar (Reg. No. 334010/080/081), PAN 621114780, and holds Foreign Employment Business Licence No. 1691/080/081 issued by the Department of Foreign Employment, Nepal.',
+      'Our transparent pricing model eliminates hidden costs—giving employers and candidates clarity, confidence, and accountability from initial approach through post-deployment support.',
+      'This commitment to integrity, excellence, and open communication underpins our 95% client satisfaction rate.',
     ],
     image: '/images/service-recruitment.jpg',
   },
   {
     id: 'training-readiness-hub',
     slug: 'entry-to-training-hub-workforce-readiness',
-    category: 'Talent Development',
-    date: 'Insight',
+    category: 'Training Hub',
+    date: 'Services',
     title: 'Preparing Tomorrow’s Workforce With the Entry to Training Hub',
     excerpt:
-      'Why structured technical, safety, and cultural readiness transforms candidate performance from day one on international assignments.',
+      'Hands-on skills development, certification preparation, customized corporate training, career mentorship, and flexible blended learning.',
     body: [
-      'Matching a resume to a job description is only the beginning of successful overseas employment. True readiness encompasses technical proficiency, safety discipline, and cultural adaptability.',
-      'Through our Entry to Training Hub, Dikshya Overseas equips candidates with the orientation and foundational preparation required to integrate confidently into international workplaces across the GCC and Malaysia.',
+      'At Dikshya Overseas, we understand that talent development is a continuous journey. Our Training Hub equips candidates with industry-specific technical skills, soft skills, and leadership preparation.',
+      'Through professional certification preparation, customized corporate training, career guidance, and online/blended learning options, candidates arrive prepared to excel in demanding international environments from day one.',
     ],
     image: '/images/service-training.jpg',
   },

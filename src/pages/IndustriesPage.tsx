@@ -14,7 +14,7 @@ export default function IndustriesPage() {
         breadcrumb="Industries"
         backgroundImage="/images/ind-construction.jpg"
       />
-      <IndustriesSection />
+      <IndustriesSection showHeader={false} />
       <FinalCtaSection />
     </PageTransition>
   );

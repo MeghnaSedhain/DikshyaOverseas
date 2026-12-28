@@ -14,7 +14,6 @@ const NAV_LINKS = [
   { label: 'Clients', to: '/clients' },
   { label: 'Our Process', to: '/process' },
   { label: 'News & Media', to: '/news' },
-  { label: 'Contact', to: '/contact' },
 ];
 
 export default function Navbar() {
@@ -39,12 +38,11 @@ export default function Navbar() {
         return;
       }
 
-      const probeY = y + 64;
+      const probeY = 64;
       const sections = Array.from(document.querySelectorAll<HTMLElement>('section[data-nav-theme]'));
       for (const sec of sections) {
-        const top = sec.offsetTop;
-        const bottom = top + sec.offsetHeight;
-        if (probeY >= top && probeY < bottom) {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= probeY && rect.bottom > probeY) {
           setOnLightSection(sec.dataset.navTheme === 'light');
           break;
         }
@@ -72,9 +70,9 @@ export default function Navbar() {
   return (
     <>
       <motion.header
-        initial={{ opacity: 0, y: -14 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.65, ease: APPLE_EASE }}
+        initial={{ y: -8 }}
+        animate={{ y: 0 }}
+        transition={{ duration: 0.45, ease: APPLE_EASE }}
         className={`fixed top-0 left-0 right-0 z-[60] transition-all duration-500 ${
           !scrolled
             ? 'bg-gradient-to-b from-[#0D0C0C]/75 via-[#0D0C0C]/35 to-transparent py-4'

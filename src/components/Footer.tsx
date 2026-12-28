@@ -170,6 +170,9 @@ export default function Footer() {
         <div className="flex flex-col gap-5 pt-8 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-[#999592]">
             <span>© {new Date().getFullYear()} {COMPANY_INFO.legalName}. All rights reserved.</span>
+            <span>Licence No. {COMPANY_INFO.licenceNo}</span>
+            <span>Reg. No. {COMPANY_INFO.registrationNo}</span>
+            <span>PAN {COMPANY_INFO.panNo}</span>
             <button
               type="button"
               onClick={() => setPolicyModal('privacy')}

@@ -17,7 +17,7 @@ export default function DestinationsPage() {
         breadcrumb="Destinations"
         backgroundImage="/images/dest-saudi.jpg"
       />
-      <GlobalDestinationsMap />
+      <GlobalDestinationsMap showHeader={false} />
 
       {/* Clean White 7-Country Directory */}
       <section data-nav-theme="light" className="bg-white text-[#0D0C0C] py-24 sm:py-28">

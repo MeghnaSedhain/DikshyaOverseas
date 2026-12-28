@@ -14,7 +14,7 @@ export default function NewsPage() {
         breadcrumb="News & Media"
         backgroundImage="/images/about-story.jpg"
       />
-      <NewsSection />
+      <NewsSection showHeader={false} />
       <FinalCtaSection />
     </PageTransition>
   );
