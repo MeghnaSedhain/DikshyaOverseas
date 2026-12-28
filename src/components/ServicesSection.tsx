@@ -84,7 +84,8 @@ export default function ServicesSection({ showHeader = true }: { showHeader?: bo
             return (
               <div
                 key={service.id}
-                className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16 items-center py-16 sm:py-24"
+                id={service.id}
+                className="scroll-mt-24 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16 items-center py-16 sm:py-24"
               >
                 {/* Media Column (Apple 3D Rotating Perspective Stage + Parallax) */}
                 <div className={`lg:col-span-7 ${reversed ? 'lg:order-2' : ''}`}>

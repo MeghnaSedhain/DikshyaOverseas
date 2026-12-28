@@ -1,5 +1,4 @@
-import React, { useRef, useState } from 'react';
-import ReCAPTCHA from 'react-google-recaptcha';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   MapPin,
@@ -14,37 +13,26 @@ import {
   Loader2,
   X,
 } from 'lucide-react';
-import { COMPANY_INFO, DESTINATIONS, SERVICES } from '../data/siteData';
+import { COMPANY_INFO } from '../data/siteData';
 import { APPLE_EASE } from './MotionPrimitives';
-
-type InquiryType = 'employer' | 'candidate';
 
 interface FormState {
   fullName: string;
-  organization: string;
   email: string;
   phone: string;
-  interest: string;
-  destination: string;
   message: string;
+  acceptedTerms: boolean;
 }
 
 const INITIAL_FORM: FormState = {
   fullName: '',
-  organization: '',
   email: '',
   phone: '',
-  interest: SERVICES[0].title,
-  destination: DESTINATIONS[0].name,
   message: '',
+  acceptedTerms: false,
 };
 
-// Official Google reCAPTCHA v2 public test site key (always passes in development).
-// Set VITE_RECAPTCHA_SITE_KEY in .env for your production domain key.
-const GOOGLE_TEST_SITE_KEY = '6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI';
-const ENV_SITE_KEY = import.meta.env.VITE_RECAPTCHA_SITE_KEY?.trim();
-const RECAPTCHA_SITE_KEY = ENV_SITE_KEY || GOOGLE_TEST_SITE_KEY;
-const USING_TEST_KEY = !ENV_SITE_KEY;
+const RECAPTCHA_SITE_KEY = import.meta.env.VITE_RECAPTCHA_SITE_KEY?.trim() || '';
 
 // Formspree configuration: set VITE_FORMSPREE_FORM_ID (or full VITE_FORM_ENDPOINT) in .env
 const FORMSPREE_FORM_ID = import.meta.env.VITE_FORMSPREE_FORM_ID?.trim() || '';
@@ -52,16 +40,86 @@ const ENV_ENDPOINT = import.meta.env.VITE_FORM_ENDPOINT?.trim() || '';
 const FORM_ENDPOINT =
   ENV_ENDPOINT || (FORMSPREE_FORM_ID ? `https://formspree.io/f/${FORMSPREE_FORM_ID}` : '');
 
+interface RecaptchaV3 {
+  ready: (callback: () => void) => void;
+  execute: (siteKey: string, options: { action: string }) => Promise<string>;
+}
+
+declare global {
+  interface Window {
+    grecaptcha?: RecaptchaV3;
+  }
+}
+
+function getRecaptchaToken(siteKey: string): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const execute = () => {
+      const recaptcha = window.grecaptcha;
+      if (!recaptcha) {
+        reject(new Error('Google reCAPTCHA did not initialize. Please try again.'));
+        return;
+      }
+
+      recaptcha.ready(() => {
+        recaptcha
+          .execute(siteKey, { action: 'contact_submit' })
+          .then(resolve)
+          .catch((error: unknown) => {
+            const reason =
+              error instanceof Error && error.message
+                ? ` Google reported: ${error.message}`
+                : '';
+            reject(
+              new Error(
+                `Google reCAPTCHA could not verify this request.${reason} Check that the site key is v3 and the current domain is allowed.`
+              )
+            );
+          });
+      });
+    };
+
+    if (window.grecaptcha) {
+      execute();
+      return;
+    }
+
+    const script = document.createElement('script');
+    script.src = `https://www.google.com/recaptcha/api.js?render=${encodeURIComponent(siteKey)}`;
+    script.async = true;
+    script.defer = true;
+    script.onload = execute;
+    script.onerror = () =>
+      reject(new Error('Google reCAPTCHA could not load. Check your connection and try again.'));
+    document.head.appendChild(script);
+  });
+}
+
+function withTimeout<T>(promise: Promise<T>, milliseconds: number, message: string): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const timeoutId = window.setTimeout(() => reject(new Error(message)), milliseconds);
+    promise.then(
+      (value) => {
+        window.clearTimeout(timeoutId);
+        resolve(value);
+      },
+      (error: unknown) => {
+        window.clearTimeout(timeoutId);
+        reject(error);
+      }
+    );
+  });
+}
+
 export default function ContactSection() {
-  const recaptchaRef = useRef<ReCAPTCHA>(null);
-  const [inquiryType, setInquiryType] = useState<InquiryType>('employer');
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
   const [showCaptchaModal, setShowCaptchaModal] = useState(false);
+  const [policyModal, setPolicyModal] = useState<'privacy' | 'terms' | null>(null);
   const [captchaError, setCaptchaError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStage, setSubmitStage] = useState<'captcha' | 'formspree' | 'error' | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
-  const [submittedMode, setSubmittedMode] = useState<'endpoint' | 'local' | null>(null);
+  const [submissionSuccess, setSubmissionSuccess] = useState(false);
 
   const validateFields = () => {
     const nextErrors: Partial<Record<keyof FormState, string>> = {};
@@ -72,82 +130,109 @@ export default function ContactSection() {
     if (form.message.trim().length < 10) {
       nextErrors.message = 'Please include a brief message (at least 10 characters).';
     }
+    if (!form.acceptedTerms) {
+      nextErrors.acceptedTerms = 'Please accept the terms and privacy policy.';
+    }
     setErrors(nextErrors);
     return Object.keys(nextErrors).length === 0;
   };
 
-  const resetForm = () => {
-    setForm(INITIAL_FORM);
-    setErrors({});
-    setCaptchaError(null);
-    setSubmitError(null);
-    setSubmittedMode(null);
-    setShowCaptchaModal(false);
-    recaptchaRef.current?.reset();
-  };
-
-  // Step 1: Validate fields first, then reveal Google reCAPTCHA v2 verification modal
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitError(null);
     setCaptchaError(null);
+    setSubmissionSuccess(false);
     if (!validateFields()) return;
+    if (!FORM_ENDPOINT) {
+      setSubmitError('Formspree is not configured. Please add its form ID to the app environment.');
+      return;
+    }
+    if (!RECAPTCHA_SITE_KEY) {
+      setSubmitError('Google reCAPTCHA is not configured. Please add its v3 site key.');
+      return;
+    }
     setShowCaptchaModal(true);
+    void submitWithToken();
   };
 
-  // Step 2: Once user completes reCAPTCHA v2, submit automatically to Formspree
-  const submitWithToken = async (token: string | null) => {
-    if (!token) return;
+  const submitWithToken = async () => {
     setCaptchaError(null);
     setIsSubmitting(true);
+    setSubmitStage('captcha');
 
     try {
-      if (FORM_ENDPOINT) {
-        const res = await fetch(FORM_ENDPOINT, {
+      const token = await withTimeout(
+        getRecaptchaToken(RECAPTCHA_SITE_KEY),
+        15000,
+        'Google reCAPTCHA timed out. Check the v3 site key, allowed domain, and network or browser extensions.'
+      );
+
+      setSubmitStage('formspree');
+      const controller = new AbortController();
+      const timeoutId = window.setTimeout(() => controller.abort(), 20000);
+      let res: Response;
+      try {
+        res = await fetch(FORM_ENDPOINT, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
             Accept: 'application/json',
           },
           body: JSON.stringify({
-            _subject: `[Dikshya Overseas - ${
-              inquiryType === 'employer' ? 'Employer Partnership' : 'Candidate Inquiry'
-            }] ${form.fullName}`,
+            _subject: `[Dikshya Overseas Contact] ${form.fullName}`,
             _replyto: form.email,
-            inquiryType,
             fullName: form.fullName,
-            organization: form.organization,
             email: form.email,
             phone: form.phone,
-            service: form.interest,
-            destination: form.destination,
             message: form.message,
+            acceptedTerms: form.acceptedTerms,
             'g-recaptcha-response': token,
           }),
+          signal: controller.signal,
         });
-
-        const data = (await res.json().catch(() => null)) as {
-          ok?: boolean;
-          error?: string;
-          errors?: { message?: string }[];
-        } | null;
-
-        if (!res.ok) {
-          const formspreeMessage =
-            data?.errors?.map((item) => item.message).filter(Boolean).join(' ') || data?.error;
-          throw new Error(
-            formspreeMessage ||
-              `Submission failed (${res.status}). Please try again or email us directly.`
-          );
+      } catch (error) {
+        if (controller.signal.aborted) {
+          throw new Error('Formspree timed out. Please check your connection and try again.');
         }
-        setSubmittedMode('endpoint');
-      } else {
-        await new Promise((resolve) => setTimeout(resolve, 600));
-        setSubmittedMode('local');
+        throw error;
+      } finally {
+        window.clearTimeout(timeoutId);
       }
 
+      const data = (await res.json().catch(() => null)) as {
+        ok?: boolean;
+        error?: string;
+        errors?: { message?: string }[];
+        error_codes?: string[];
+        trace_id?: string;
+      } | null;
+
+      if (!res.ok) {
+        const formspreeMessage =
+          data?.errors?.map((item) => item.message).filter(Boolean).join(' ') || data?.error;
+        const invalidRecaptchaKeys =
+          data?.error_codes?.includes('invalid-keys') ||
+          /error_codes=\[invalid-keys\]/i.test(formspreeMessage || '');
+        if (invalidRecaptchaKeys) {
+          const traceId =
+            data?.trace_id || formspreeMessage?.match(/trace_id=([\w-]+)/i)?.[1];
+          const traceReference = traceId ? ` Reference: ${traceId}.` : '';
+          throw new Error(
+            `Formspree rejected the reCAPTCHA keys. Enter the matching Google v3 secret key in Formspree's Custom Key setting, not the public site key.${traceReference}`
+          );
+        }
+        throw new Error(
+          formspreeMessage ||
+            `Submission failed (${res.status}). Please try again or email us directly.`
+        );
+      }
+
+      setForm(INITIAL_FORM);
+      setErrors({});
+      setSubmitError(null);
+      setSubmissionSuccess(true);
       setShowCaptchaModal(false);
-      recaptchaRef.current?.reset();
+      setSubmitStage(null);
     } catch (err) {
       const msg =
         err instanceof Error
@@ -155,7 +240,7 @@ export default function ContactSection() {
           : 'Could not submit right now. Please try again or email us directly.';
       setSubmitError(msg);
       setCaptchaError(msg);
-      recaptchaRef.current?.reset();
+      setSubmitStage('error');
     } finally {
       setIsSubmitting(false);
     }
@@ -165,17 +250,6 @@ export default function ContactSection() {
     if (isSubmitting) return;
     setShowCaptchaModal(false);
     setCaptchaError(null);
-    recaptchaRef.current?.reset();
-  };
-
-  const handleMailtoFallback = () => {
-    const subject = encodeURIComponent(
-      `[${inquiryType === 'employer' ? 'Employer Partnership' : 'Candidate Inquiry'}] ${form.fullName}`
-    );
-    const body = encodeURIComponent(
-      `Name: ${form.fullName}\nOrganization/Role: ${form.organization || 'N/A'}\nEmail: ${form.email}\nPhone: ${form.phone || 'N/A'}\nService: ${form.interest}\nDestination: ${form.destination}\n\nMessage:\n${form.message}`
-    );
-    window.location.href = `mailto:${COMPANY_INFO.email}?subject=${subject}&body=${body}`;
   };
 
   return (
@@ -282,249 +356,110 @@ export default function ContactSection() {
             </div>
           </div>
 
-          {/* Right: Clean Uncluttered Form (reCAPTCHA v2 appears upon submit) */}
+          {/* One contact form; reCAPTCHA appears only after submission. */}
           <div className="lg:col-span-7">
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: APPLE_EASE }}
-              className="rounded-2xl border border-[#DFDFDC] bg-[#F8F8F7] p-6 sm:p-10 shadow-[0_24px_70px_-36px_rgba(13,12,12,0.16)]"
+              className="rounded-2xl bg-[#F0EFED] p-6 sm:p-10"
             >
-              {/* Inquiry Type Segmented Control with Framer Motion layoutId */}
-              <div className="mb-8 inline-flex rounded-full border border-[#DFDFDC] bg-white p-1">
-                {(['employer', 'candidate'] as InquiryType[]).map((type) => {
-                  const active = inquiryType === type;
-                  return (
-                    <button
-                      key={type}
-                      type="button"
-                      onClick={() => {
-                        setInquiryType(type);
-                        setSubmittedMode(null);
-                      }}
-                      className={`relative rounded-full px-5 py-2 text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
-                        active ? 'text-white' : 'text-[#54514F] hover:text-[#0D0C0C]'
-                      }`}
-                    >
-                      {active && (
-                        <motion.span
-                          layoutId="inquiry-type-pill"
-                          transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                          className="absolute inset-0 rounded-full bg-[#2B2A29]"
-                        />
-                      )}
-                      <span className="relative z-10">
-                        {type === 'employer' ? 'Employer / Partner' : 'Candidate Inquiry'}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              <AnimatePresence mode="wait">
-                {submittedMode ? (
+              <AnimatePresence>
+                {submissionSuccess && (
                   <motion.div
                     key="success"
-                    initial={{ opacity: 0, scale: 0.97 }}
-                    animate={{ opacity: 1, scale: 1 }}
+                    initial={{ opacity: 0, y: -8 }}
+                    animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
-                    transition={{ duration: 0.4, ease: APPLE_EASE }}
-                    className="py-10 text-center space-y-4"
+                    role="status"
+                    aria-live="polite"
+                    className="mb-6 flex items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800"
                   >
-                    <span className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#E31E24]/10 text-[#E31E24]">
-                      <CheckCircle2 className="h-7 w-7" />
-                    </span>
-                    <h3 className="font-display text-2xl font-bold text-[#0D0C0C]">
-                      {submittedMode === 'endpoint'
-                        ? 'Inquiry Submitted Successfully'
-                        : 'Verified & Ready to Send'}
-                    </h3>
-                    <p className="mx-auto max-w-md text-sm leading-relaxed text-[#54514F]">
-                      {submittedMode === 'endpoint' ? (
-                        <>
-                          Thank you, <strong className="text-[#0D0C0C]">{form.fullName}</strong>.
-                          Your reCAPTCHA-verified message has been sent to our team at{' '}
-                          <strong>{COMPANY_INFO.email}</strong>.
-                        </>
-                      ) : (
-                        <>
-                          Thank you, <strong className="text-[#0D0C0C]">{form.fullName}</strong>.
-                          reCAPTCHA verification passed. Click below to send this directly to{' '}
-                          <strong>{COMPANY_INFO.email}</strong> via your email client, or call us at{' '}
-                          <strong>{COMPANY_INFO.phone}</strong>.
-                        </>
-                      )}
-                    </p>
-                    <div className="flex flex-wrap justify-center gap-3 pt-3">
-                      {submittedMode === 'local' && (
-                        <button
-                          type="button"
-                          onClick={handleMailtoFallback}
-                          className="inline-flex items-center gap-2 rounded-full bg-[#E31E24] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#C2181E] cursor-pointer"
-                        >
-                          Send via Email Client
-                          <Send className="h-4 w-4" />
-                        </button>
-                      )}
-                      <button
-                        type="button"
-                        onClick={resetForm}
-                        className="inline-flex items-center gap-2 rounded-full border border-[#CECECA] bg-white px-6 py-3 text-sm font-semibold text-[#0D0C0C] hover:bg-[#ECECEB] cursor-pointer"
-                      >
-                        Send Another Inquiry
-                      </button>
-                    </div>
+                    <CheckCircle2 className="h-5 w-5 shrink-0" />
+                    <span>Your inquiry was submitted successfully. You can send another message below.</span>
                   </motion.div>
-                ) : (
-                  <motion.form
-                    key="form"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    onSubmit={handleFormSubmit}
-                    noValidate
-                    className="space-y-5"
-                  >
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                      <div>
-                        <label
-                          htmlFor="fullName"
-                          className="block text-xs font-semibold text-[#2B2A29] mb-1.5"
-                        >
-                          Full Name *
-                        </label>
-                        <input
-                          id="fullName"
-                          type="text"
-                          value={form.fullName}
-                          onChange={(e) => {
-                            setForm({ ...form, fullName: e.target.value });
-                            if (errors.fullName) setErrors({ ...errors, fullName: undefined });
-                          }}
-                          placeholder="Your name"
-                          className="w-full rounded-xl border border-[#D7D7D4] bg-white px-4 py-3 text-sm text-[#0D0C0C] outline-none transition-colors focus:border-[#E31E24] focus:ring-2 focus:ring-[#E31E24]/15"
-                        />
-                        {errors.fullName && (
-                          <p className="mt-1 text-xs text-[#C2181E]">{errors.fullName}</p>
-                        )}
-                      </div>
+                )}
+              </AnimatePresence>
 
-                      <div>
-                        <label
-                          htmlFor="organization"
-                          className="block text-xs font-semibold text-[#2B2A29] mb-1.5"
-                        >
-                          {inquiryType === 'employer'
-                            ? 'Company / Organization'
-                            : 'Current Role / Trade'}
-                        </label>
-                        <input
-                          id="organization"
-                          type="text"
-                          value={form.organization}
-                          onChange={(e) => setForm({ ...form, organization: e.target.value })}
-                          placeholder={
-                            inquiryType === 'employer'
-                              ? 'Company name'
-                              : 'e.g., Electrical Technician'
-                          }
-                          className="w-full rounded-xl border border-[#D7D7D4] bg-white px-4 py-3 text-sm text-[#0D0C0C] outline-none transition-colors focus:border-[#E31E24] focus:ring-2 focus:ring-[#E31E24]/15"
-                        />
-                      </div>
+              <motion.form
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                onSubmit={handleFormSubmit}
+                noValidate
+                className="space-y-5"
+              >
+                    <div className="mb-8">
+                      <h2 className="font-display text-3xl font-bold tracking-[-0.03em] text-[#222] sm:text-4xl">
+                        Ready To Get Started?
+                      </h2>
+                      <p className="mt-2 text-sm text-[#686563]">
+                        Your email address will not be published. Required fields are marked.
+                      </p>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                      <div>
-                        <label
-                          htmlFor="email"
-                          className="block text-xs font-semibold text-[#2B2A29] mb-1.5"
-                        >
-                          Email Address *
-                        </label>
-                        <input
-                          id="email"
-                          type="email"
-                          value={form.email}
-                          onChange={(e) => {
-                            setForm({ ...form, email: e.target.value });
-                            if (errors.email) setErrors({ ...errors, email: undefined });
-                          }}
-                          placeholder="name@company.com"
-                          className="w-full rounded-xl border border-[#D7D7D4] bg-white px-4 py-3 text-sm text-[#0D0C0C] outline-none transition-colors focus:border-[#E31E24] focus:ring-2 focus:ring-[#E31E24]/15"
-                        />
-                        {errors.email && (
-                          <p className="mt-1 text-xs text-[#C2181E]">{errors.email}</p>
-                        )}
-                      </div>
-
-                      <div>
-                        <label
-                          htmlFor="phone"
-                          className="block text-xs font-semibold text-[#2B2A29] mb-1.5"
-                        >
-                          Phone Number
-                        </label>
-                        <input
-                          id="phone"
-                          type="tel"
-                          value={form.phone}
-                          onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                          placeholder="+977 ..."
-                          className="w-full rounded-xl border border-[#D7D7D4] bg-white px-4 py-3 text-sm text-[#0D0C0C] outline-none transition-colors focus:border-[#E31E24] focus:ring-2 focus:ring-[#E31E24]/15"
-                        />
-                      </div>
+                    <div>
+                      <label htmlFor="fullName" className="sr-only">
+                        Your name *
+                      </label>
+                      <input
+                        id="fullName"
+                        type="text"
+                        value={form.fullName}
+                        onChange={(e) => {
+                          setForm({ ...form, fullName: e.target.value });
+                          if (errors.fullName) setErrors({ ...errors, fullName: undefined });
+                        }}
+                        placeholder="Your name"
+                        autoComplete="name"
+                        className="w-full rounded-xl border border-[#D7D6D2] bg-[#FCFBF8] px-5 py-5 text-base text-[#0D0C0C] outline-none transition-colors placeholder:text-[#8CA0BD] focus:border-[#E31E24] focus:ring-2 focus:ring-[#E31E24]/15"
+                      />
+                      {errors.fullName && (
+                        <p className="mt-1 text-xs text-[#C2181E]">{errors.fullName}</p>
+                      )}
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                      <div>
-                        <label
-                          htmlFor="interest"
-                          className="block text-xs font-semibold text-[#2B2A29] mb-1.5"
-                        >
-                          Service of Interest
-                        </label>
-                        <select
-                          id="interest"
-                          value={form.interest}
-                          onChange={(e) => setForm({ ...form, interest: e.target.value })}
-                          className="w-full rounded-xl border border-[#D7D7D4] bg-white px-4 py-3 text-sm text-[#0D0C0C] outline-none transition-colors focus:border-[#E31E24]"
-                        >
-                          {SERVICES.map((s) => (
-                            <option key={s.id} value={s.title}>
-                              {s.title}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
+                    <div>
+                      <label htmlFor="email" className="sr-only">
+                        Email *
+                      </label>
+                      <input
+                        id="email"
+                        type="email"
+                        value={form.email}
+                        onChange={(e) => {
+                          setForm({ ...form, email: e.target.value });
+                          if (errors.email) setErrors({ ...errors, email: undefined });
+                        }}
+                        placeholder="Email"
+                        autoComplete="email"
+                        className="w-full rounded-xl border border-[#D7D6D2] bg-[#FCFBF8] px-5 py-5 text-base text-[#0D0C0C] outline-none transition-colors placeholder:text-[#8CA0BD] focus:border-[#E31E24] focus:ring-2 focus:ring-[#E31E24]/15"
+                      />
+                      {errors.email && (
+                        <p className="mt-1 text-xs text-[#C2181E]">{errors.email}</p>
+                      )}
+                    </div>
 
-                      <div>
-                        <label
-                          htmlFor="destination"
-                          className="block text-xs font-semibold text-[#2B2A29] mb-1.5"
-                        >
-                          Target Destination
-                        </label>
-                        <select
-                          id="destination"
-                          value={form.destination}
-                          onChange={(e) => setForm({ ...form, destination: e.target.value })}
-                          className="w-full rounded-xl border border-[#D7D7D4] bg-white px-4 py-3 text-sm text-[#0D0C0C] outline-none transition-colors focus:border-[#E31E24]"
-                        >
-                          {DESTINATIONS.map((d) => (
-                            <option key={d.id} value={d.name}>
-                              {d.name}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
+                    <div>
+                      <label htmlFor="phone" className="sr-only">
+                        Phone number
+                      </label>
+                      <input
+                        id="phone"
+                        type="tel"
+                        value={form.phone}
+                        onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                        placeholder="Enter number"
+                        autoComplete="tel"
+                        className="w-full rounded-xl border border-[#D7D6D2] bg-[#FCFBF8] px-5 py-5 text-base text-[#0D0C0C] outline-none transition-colors placeholder:text-[#8CA0BD] focus:border-[#E31E24] focus:ring-2 focus:ring-[#E31E24]/15"
+                      />
                     </div>
 
                     <div>
                       <label
                         htmlFor="message"
-                        className="block text-xs font-semibold text-[#2B2A29] mb-1.5"
+                        className="sr-only"
                       >
-                        Message *
+                        Write a message *
                       </label>
                       <textarea
                         id="message"
@@ -534,15 +469,51 @@ export default function ContactSection() {
                           setForm({ ...form, message: e.target.value });
                           if (errors.message) setErrors({ ...errors, message: undefined });
                         }}
-                        placeholder={
-                          inquiryType === 'employer'
-                            ? 'Share your staffing requirements, roles, and target timeline...'
-                            : 'Share your qualifications, target role, and preferred destination...'
-                        }
-                        className="w-full rounded-xl border border-[#D7D7D4] bg-white px-4 py-3 text-sm text-[#0D0C0C] outline-none transition-colors focus:border-[#E31E24] focus:ring-2 focus:ring-[#E31E24]/15 resize-none"
+                        placeholder="Write a message..."
+                        className="w-full resize-none rounded-xl border border-[#D7D6D2] bg-[#FCFBF8] px-5 py-5 text-base text-[#0D0C0C] outline-none transition-colors placeholder:text-[#8CA0BD] focus:border-[#E31E24] focus:ring-2 focus:ring-[#E31E24]/15"
                       />
                       {errors.message && (
                         <p className="mt-1 text-xs text-[#C2181E]">{errors.message}</p>
+                      )}
+                    </div>
+
+                    <div>
+                      <div className="flex items-start gap-3 text-sm text-[#686563]">
+                        <input
+                          id="acceptedTerms"
+                          type="checkbox"
+                          checked={form.acceptedTerms}
+                          aria-label="Accept the terms and privacy policy"
+                          onChange={(e) => {
+                            setForm({ ...form, acceptedTerms: e.target.checked });
+                            if (errors.acceptedTerms) {
+                              setErrors({ ...errors, acceptedTerms: undefined });
+                            }
+                          }}
+                          className="mt-0.5 h-5 w-5 shrink-0 accent-[#2B2A29]"
+                        />
+                        <div>
+                          Accept{' '}
+                          <button
+                            type="button"
+                            onClick={() => setPolicyModal('terms')}
+                            className="text-[#2B2A29] underline underline-offset-2"
+                          >
+                            terms
+                          </button>{' '}
+                          and{' '}
+                          <button
+                            type="button"
+                            onClick={() => setPolicyModal('privacy')}
+                            className="text-[#2B2A29] underline underline-offset-2"
+                          >
+                            privacy policy
+                          </button>
+                          .
+                        </div>
+                      </div>
+                      {errors.acceptedTerms && (
+                        <p className="mt-1 text-xs text-[#C2181E]">{errors.acceptedTerms}</p>
                       )}
                     </div>
 
@@ -556,9 +527,9 @@ export default function ContactSection() {
                     <div className="pt-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                       <button
                         type="submit"
-                        className="group inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-full bg-[#E31E24] px-8 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#C2181E] cursor-pointer"
+                        className="group inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-full bg-[#2B2A29] px-8 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#171616] cursor-pointer"
                       >
-                        Submit Inquiry
+                        Send Message
                         <Send className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                       </button>
 
@@ -568,26 +539,56 @@ export default function ContactSection() {
                       </span>
                     </div>
 
-                    {!FORM_ENDPOINT && (
-                      <p className="text-[11px] text-[#736F6C]">
-                        Formspree ready — add{' '}
-                        <code className="rounded bg-[#ECECEB] px-1 py-0.5 text-[10.5px]">
-                          VITE_FORMSPREE_FORM_ID
-                        </code>{' '}
-                        in{' '}
-                        <code className="rounded bg-[#ECECEB] px-1 py-0.5 text-[10.5px]">.env</code>{' '}
-                        to send submissions directly to your inbox.
-                      </p>
-                    )}
-                  </motion.form>
-                )}
-              </AnimatePresence>
+              </motion.form>
             </motion.div>
           </div>
         </div>
       </div>
 
-      {/* Google reCAPTCHA v2 Verification Modal — appears only AFTER clicking Submit */}
+      <AnimatePresence>
+        {policyModal && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[90] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="contact-policy-title"
+            onClick={() => setPolicyModal(null)}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 8 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-lg rounded-2xl bg-[#181717] p-7 text-white shadow-2xl"
+            >
+              <button
+                type="button"
+                onClick={() => setPolicyModal(null)}
+                aria-label="Close policy"
+                className="absolute right-4 top-4 rounded-full p-2 text-white/70 hover:bg-white/10 hover:text-white"
+              >
+                <X className="h-4 w-4" />
+              </button>
+              <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D4D2CF]">
+                {COMPANY_INFO.legalName}
+              </p>
+              <h3 id="contact-policy-title" className="mb-4 font-display text-2xl font-bold">
+                {policyModal === 'privacy' ? 'Privacy Policy' : 'Terms & Conditions'}
+              </h3>
+              <p className="text-sm leading-relaxed text-[#D2CFCC]">
+                {policyModal === 'privacy'
+                  ? 'Information submitted through our inquiry forms is used strictly by Dikshya Overseas Pvt. Ltd. to respond to employer staffing requests, candidate inquiries, and official recruitment correspondence. We do not sell or distribute personal contact data to unauthorized third parties. For data inquiries, email info@dikshyaoverseas.com.'
+                  : 'Content on this website provides general corporate information regarding Dikshya Overseas Pvt. Ltd. services, sectors, and destination corridors. Specific employment roles, terms, and deployment conditions are governed solely by verified demand documents, official contracts, and applicable foreign employment regulations.'}
+              </p>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Google reCAPTCHA v3 verification progress */}
       <AnimatePresence>
         {showCaptchaModal && (
           <motion.div
@@ -626,33 +627,31 @@ export default function ContactSection() {
                 id="recaptcha-modal-title"
                 className="font-display text-xl font-bold text-[#0D0C0C]"
               >
-                Verify You&apos;re Human
+                {submitStage === 'error' ? 'Submission Needs Attention' : 'Securing Your Inquiry'}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-[#54514F]">
-                Complete the Google reCAPTCHA check below to finish submitting your inquiry.
+                {submitStage === 'error'
+                  ? 'Your inquiry could not be submitted. See the details below.'
+                  : submitStage === 'formspree'
+                  ? 'Verification complete. Sending your inquiry securely.'
+                  : 'Google reCAPTCHA is verifying your submission.'}
               </p>
 
               <div className="mt-6 flex justify-center">
                 {isSubmitting ? (
-                  <div className="flex items-center gap-2.5 py-6 text-sm font-medium text-[#2B2A29]">
+                  <div
+                    role="status"
+                    aria-live="polite"
+                    className="flex items-center gap-2.5 py-6 text-sm font-medium text-[#2B2A29]"
+                  >
                     <Loader2 className="h-5 w-5 animate-spin text-[#E31E24]" />
-                    <span>Sending verified inquiry...</span>
+                    <span>
+                      {submitStage === 'formspree'
+                        ? 'Sending inquiry...'
+                        : 'Verifying with Google...'}
+                    </span>
                   </div>
-                ) : (
-                  <ReCAPTCHA
-                    ref={recaptchaRef}
-                    sitekey={RECAPTCHA_SITE_KEY}
-                    onChange={(token) => submitWithToken(token)}
-                    onExpired={() =>
-                      setCaptchaError('Verification expired. Please check the box again.')
-                    }
-                    onErrored={() =>
-                      setCaptchaError(
-                        'reCAPTCHA failed to load. Please check your connection and try again.'
-                      )
-                    }
-                  />
-                )}
+                ) : null}
               </div>
 
               {captchaError && (
@@ -662,17 +661,6 @@ export default function ContactSection() {
                 </p>
               )}
 
-              {USING_TEST_KEY && (
-                <p className="mt-4 text-[11px] text-[#736F6C]">
-                  Test mode — set{' '}
-                  <code className="rounded bg-[#ECECEB] px-1 py-0.5 text-[10.5px]">
-                    VITE_RECAPTCHA_SITE_KEY
-                  </code>{' '}
-                  in{' '}
-                  <code className="rounded bg-[#ECECEB] px-1 py-0.5 text-[10.5px]">.env</code> for
-                  live verification.
-                </p>
-              )}
             </motion.div>
           </motion.div>
         )}

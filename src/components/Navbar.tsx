@@ -1,23 +1,48 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X, ArrowUpRight, ChevronDown } from 'lucide-react';
 import BrandLogo from './BrandLogo';
 import { APPLE_EASE } from './MotionPrimitives';
 
-const NAV_LINKS = [
+interface NavSubLink {
+  label: string;
+  to: string;
+}
+
+interface NavLink extends NavSubLink {
+  children?: NavSubLink[];
+}
+
+const NAV_LINKS: NavLink[] = [
   { label: 'Home', to: '/' },
-  { label: 'About Us', to: '/about' },
+  {
+    label: 'About Us',
+    to: '/about',
+    children: [
+      { label: 'The Company', to: '/about/company' },
+      { label: 'Leadership', to: '/about/leadership' },
+      { label: 'Team & Organization', to: '/about/team-organization' },
+    ],
+  },
   { label: 'Destinations', to: '/destinations' },
   { label: 'Industries', to: '/industries' },
-  { label: 'Services', to: '/services' },
+  {
+    label: 'Services',
+    to: '/services',
+    children: [
+      { label: 'Recruitment Services', to: '/services/recruitment' },
+      { label: 'Talent Sourcing & Acquisition', to: '/services/talent-sourcing' },
+      { label: 'Entry to Training Hub', to: '/services/training-hub' },
+    ],
+  },
   { label: 'Clients', to: '/clients' },
   { label: 'Our Process', to: '/process' },
   { label: 'News & Media', to: '/news' },
 ];
 
 export default function Navbar() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [onLightSection, setOnLightSection] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -66,6 +91,10 @@ export default function Navbar() {
   }, [mobileOpen]);
 
   const useLightBar = scrolled && onLightSection;
+  const isSubLinkActive = (to: string) => {
+    const [targetPath, targetHash = ''] = to.split('#');
+    return pathname === targetPath && hash === (targetHash ? `#${targetHash}` : '');
+  };
 
   return (
     <>
@@ -94,7 +123,55 @@ export default function Navbar() {
           {/* Desktop Navigation */}
           <nav className="hidden xl:flex items-center gap-0.5" aria-label="Primary navigation">
             {NAV_LINKS.map((link) => {
-              const isActive = pathname === link.to;
+              const isActive =
+                pathname === link.to || (link.to !== '/' && pathname.startsWith(`${link.to}/`));
+              if (link.children) {
+                return (
+                  <div key={link.to} className="group relative">
+                    <div className="flex items-center">
+                      <Link
+                        to={link.to}
+                        className={`relative px-2.5 py-1.5 text-[12.5px] font-medium tracking-[0.01em] transition-colors duration-200 whitespace-nowrap ${
+                          useLightBar
+                            ? isActive
+                              ? 'text-[#0D0C0C]'
+                              : 'text-[#54514F] hover:text-[#0D0C0C]'
+                            : isActive
+                              ? 'text-white'
+                              : 'text-white/75 hover:text-white'
+                        }`}
+                      >
+                        {link.label}
+                      </Link>
+                      <ChevronDown
+                        aria-hidden="true"
+                        className={`mr-1 h-3.5 w-3.5 transition-transform group-hover:rotate-180 group-focus-within:rotate-180 ${
+                          useLightBar ? 'text-[#54514F]' : 'text-white/75'
+                        }`}
+                      />
+                    </div>
+
+                    <div className="invisible absolute left-0 top-full z-[70] min-w-56 translate-y-1 pt-2 opacity-0 transition-all group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+                      <div className="overflow-hidden rounded-xl border border-[#E5E5E3] bg-white py-2 shadow-xl">
+                        {link.children.map((child) => (
+                          <Link
+                            key={child.to}
+                            to={child.to}
+                            className={`block px-4 py-2.5 text-sm transition-colors ${
+                              isSubLinkActive(child.to)
+                                ? 'bg-[#F8F8F7] font-semibold text-[#E31E24]'
+                                : 'text-[#2B2A29] hover:bg-[#F8F8F7] hover:text-[#E31E24]'
+                            }`}
+                          >
+                            {child.label}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                );
+              }
+
               return (
                 <Link
                   key={link.to}
@@ -176,12 +253,35 @@ export default function Navbar() {
                     to={link.to}
                     onClick={() => setMobileOpen(false)}
                     className={`flex items-center justify-between border-b border-white/10 py-3.5 text-xl font-medium tracking-tight transition-colors ${
-                      pathname === link.to ? 'text-[#E31E24]' : 'text-white/90 hover:text-white'
+                      pathname === link.to || (link.to !== '/' && pathname.startsWith(`${link.to}/`))
+                        ? 'text-[#E31E24]'
+                        : 'text-white/90 hover:text-white'
                     }`}
                   >
                     <span>{link.label}</span>
                     <ArrowUpRight className="h-4 w-4 opacity-50" />
                   </Link>
+                  {link.children && (
+                    <div
+                      className="ml-4 border-l border-white/15 py-1 pl-4"
+                      aria-label={`${link.label} submenu`}
+                    >
+                      {link.children.map((child) => (
+                        <Link
+                          key={child.to}
+                          to={child.to}
+                          onClick={() => setMobileOpen(false)}
+                          className={`block py-2.5 text-base transition-colors ${
+                            isSubLinkActive(child.to)
+                              ? 'font-semibold text-[#E31E24]'
+                              : 'text-white/70 hover:text-white'
+                          }`}
+                        >
+                          {child.label}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
                 </motion.div>
               ))}
             </nav>

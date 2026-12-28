@@ -89,7 +89,7 @@ export default function Footer() {
                 {SERVICES.map((service) => (
                   <li key={service.id}>
                     <Link
-                      to="/services"
+                      to={`/services/${service.id}`}
                       className="text-[#ADAAA6] transition-colors hover:text-white"
                     >
                       {service.title}

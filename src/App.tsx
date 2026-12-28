@@ -7,19 +7,21 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
+import AboutDetailPage from './pages/AboutDetailPage';
 import DestinationsPage from './pages/DestinationsPage';
 import IndustriesPage from './pages/IndustriesPage';
 import ServicesPage from './pages/ServicesPage';
+import ServiceDetailPage from './pages/ServiceDetailPage';
 import ClientsPage from './pages/ClientsPage';
 import ProcessPage from './pages/ProcessPage';
 import NewsPage from './pages/NewsPage';
 import ContactPage from './pages/ContactPage';
 
 function ScrollManager() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   useEffect(() => {
-    scrollToTopInstant();
-  }, [pathname]);
+    if (!hash) scrollToTopInstant();
+  }, [pathname, hash]);
   return null;
 }
 
@@ -30,9 +32,27 @@ function AnimatedRoutes() {
       <Routes location={location} key={location.pathname}>
         <Route path="/" element={<HomePage />} />
         <Route path="/about" element={<AboutPage />} />
+        <Route path="/about/company" element={<AboutDetailPage section="company" />} />
+        <Route path="/about/leadership" element={<AboutDetailPage section="leadership" />} />
+        <Route
+          path="/about/team-organization"
+          element={<AboutDetailPage section="team-organization" />}
+        />
         <Route path="/destinations" element={<DestinationsPage />} />
         <Route path="/industries" element={<IndustriesPage />} />
         <Route path="/services" element={<ServicesPage />} />
+        <Route
+          path="/services/recruitment"
+          element={<ServiceDetailPage serviceId="recruitment" />}
+        />
+        <Route
+          path="/services/talent-sourcing"
+          element={<ServiceDetailPage serviceId="talent-sourcing" />}
+        />
+        <Route
+          path="/services/training-hub"
+          element={<ServiceDetailPage serviceId="training-hub" />}
+        />
         <Route path="/clients" element={<ClientsPage />} />
         <Route path="/process" element={<ProcessPage />} />
         <Route path="/news" element={<NewsPage />} />

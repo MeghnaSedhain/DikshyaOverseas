@@ -51,7 +51,7 @@ export function scrollToTopInstant() {
   }
 }
 
-export function scrollToSection(id: string) {
+export function scrollToSection(id: string, offset = -20) {
   const el = document.querySelector(id);
   if (!el) {
     scrollToTopInstant();
@@ -59,7 +59,12 @@ export function scrollToSection(id: string) {
   }
   const lenis = (window as unknown as { __lenis?: Lenis }).__lenis;
   if (lenis) {
-    lenis.scrollTo(el as HTMLElement, { offset: -20, duration: 1.05 });
+    lenis.scrollTo(el as HTMLElement, { offset, duration: 1.05 });
+  } else if (offset !== -20) {
+    window.scrollTo({
+      top: window.scrollY + el.getBoundingClientRect().top + offset,
+      behavior: 'smooth',
+    });
   } else {
     el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }

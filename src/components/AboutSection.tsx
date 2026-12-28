@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, Compass, Users, Building2, ShieldCheck, ExternalLink, X } from 'lucide-react';
 import {
@@ -21,8 +21,14 @@ const STORY_TABS: { id: StoryTab; label: string; icon: React.ComponentType<{ cla
 
 export default function AboutSection({ showHeader = true }: { showHeader?: boolean }) {
   const navigate = useNavigate();
+  const { hash } = useLocation();
   const [activeTab, setActiveTab] = useState<StoryTab>('company');
   const [activeCert, setActiveCert] = useState<OfficialCertificate | null>(null);
+
+  useEffect(() => {
+    if (hash === '#company') setActiveTab('company');
+    if (hash === '#leadership') setActiveTab('leadership');
+  }, [hash]);
 
   return (
     <section
@@ -36,7 +42,7 @@ export default function AboutSection({ showHeader = true }: { showHeader?: boole
         {/* Main Editorial Split */}
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16 items-center">
           {/* Left: Official Company Typography */}
-          <div className="lg:col-span-6">
+          <div id="company" className="scroll-mt-24 lg:col-span-6">
             {showHeader && (
               <>
                 <SectionFade>
@@ -133,6 +139,7 @@ export default function AboutSection({ showHeader = true }: { showHeader?: boole
                 return (
                   <button
                     key={tab.id}
+                    id={tab.id === 'leadership' ? 'leadership' : undefined}
                     type="button"
                     role="tab"
                     aria-selected={isActive}

@@ -1,11 +1,21 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import PageTransition from '../components/PageTransition';
 import PageHero from '../components/PageHero';
 import ServicesSection from '../components/ServicesSection';
 import ClientsAndStatsSection from '../components/ClientsAndStatsSection';
 import FinalCtaSection from '../components/FinalCtaSection';
+import { scrollToSection } from '../components/SmoothScroll';
 
 export default function ServicesPage() {
+  const { hash } = useLocation();
+
+  useEffect(() => {
+    if (!hash) return;
+    const frame = window.requestAnimationFrame(() => scrollToSection(hash, -96));
+    return () => window.cancelAnimationFrame(frame);
+  }, [hash]);
+
   return (
     <PageTransition>
       <PageHero
