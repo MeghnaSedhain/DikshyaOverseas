@@ -1,10 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ExternalLink, X } from 'lucide-react';
+import { ExternalLink, ZoomIn } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
 import PageHero from '../components/PageHero';
 import TeamOrganizationSection from '../components/TeamOrganizationSection';
+import CertificateLightbox from '../components/CertificateLightbox';
 import {
   COMPANY_INFO,
   LEADERSHIP_TEAM,
@@ -37,14 +37,6 @@ const PAGE_CONTENT: Record<AboutSection, { eyebrow: string; title: string; subti
 
 function CompanyContent() {
   const [activeCert, setActiveCert] = useState<OfficialCertificate | null>(null);
-
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setActiveCert(null);
-    };
-    if (activeCert) window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activeCert]);
 
   return (
     <section data-nav-theme="light" className="bg-white py-16 text-[#0D0C0C] sm:py-24">
@@ -130,13 +122,19 @@ function CompanyContent() {
                 onClick={() => setActiveCert(cert)}
                 className="group overflow-hidden rounded-2xl border border-[#E5E5E3] bg-[#F8F8F7] text-left transition-all duration-300 hover:border-[#E31E24] hover:shadow-lg cursor-pointer"
               >
-                <div className="aspect-[4/3] w-full overflow-hidden bg-white p-3">
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-white p-3">
                   <img
                     src={cert.image}
                     alt={cert.title}
                     loading="lazy"
                     className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
                   />
+                  <span
+                    aria-hidden="true"
+                    className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#0D0C0C] opacity-0 shadow-sm ring-1 ring-black/10 transition-all duration-300 group-hover:opacity-100 group-hover:text-[#E31E24]"
+                  >
+                    <ZoomIn className="h-4 w-4" />
+                  </span>
                 </div>
                 <div className="border-t border-[#E5E5E3] p-5">
                   <p className="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#E31E24]">
@@ -154,51 +152,11 @@ function CompanyContent() {
       </div>
 
       {/* Certificate Lightbox Preview */}
-      <AnimatePresence>
-        {activeCert && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            data-lenis-prevent
-            onClick={() => setActiveCert(null)}
-            className="fixed inset-0 z-[90] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
-            role="dialog"
-            aria-modal="true"
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-2xl overflow-hidden rounded-2xl bg-white p-6 text-[#0D0C0C] shadow-2xl"
-            >
-              <button
-                type="button"
-                onClick={() => setActiveCert(null)}
-                aria-label="Close certificate preview"
-                className="absolute right-4 top-4 rounded-full bg-[#ECECEB] p-2 text-[#0D0C0C] hover:bg-[#E31E24] hover:text-white cursor-pointer"
-              >
-                <X className="h-4 w-4" />
-              </button>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#E31E24]">
-                {activeCert.numberLabel} {activeCert.number}
-              </p>
-              <h4 className="mt-1 font-display text-xl font-medium">{activeCert.title}</h4>
-              <p className="mt-1 mb-4 text-xs text-[#63605E]">
-                {activeCert.authority} · Issued {activeCert.issuedDate}
-              </p>
-              <div className="max-h-[70vh] overflow-auto rounded-xl border border-[#E5E5E3] bg-[#F8F8F7] p-2">
-                <img
-                  src={activeCert.image}
-                  alt={activeCert.title}
-                  className="mx-auto max-h-[65vh] w-auto object-contain"
-                />
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <CertificateLightbox
+        certificates={OFFICIAL_CERTIFICATES}
+        activeCert={activeCert}
+        onSelect={setActiveCert}
+      />
     </section>
   );
 }
@@ -306,9 +264,11 @@ function LeadershipContent() {
           </div>
         )}
 
-        {/* Executive Leadership Cards */}
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {LEADERSHIP_TEAM.map((member) => (
+        {/* Remaining Executive Leadership Cards (avoids repeating featured leaders above) */}
+        <div className="mx-auto grid max-w-3xl gap-5 sm:grid-cols-2">
+          {LEADERSHIP_TEAM.filter(
+            (m) => m.id !== chairperson?.id && m.id !== operationHead?.id
+          ).map((member) => (
             <article
               key={member.id}
               className="group overflow-hidden rounded-2xl border border-[#E5E5E3] bg-[#F8F8F7]"

@@ -1,11 +1,10 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Check, X } from 'lucide-react';
-import { SERVICES, type ServiceItem } from '../data/siteData';
-import { WordReveal, APPLE_EASE } from './MotionPrimitives';
+import { Check } from 'lucide-react';
+import { SERVICES } from '../data/siteData';
+import { WordReveal } from './MotionPrimitives';
 import Scroll3DStage from './Scroll3DStage';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -15,9 +14,7 @@ gsap.registerPlugin(ScrollTrigger);
  * Whisper-smooth GSAP ScrollTrigger parallax framing across all 3 core services.
  */
 export default function ServicesSection({ showHeader = true }: { showHeader?: boolean }) {
-  const navigate = useNavigate();
   const sectionRef = useRef<HTMLElement>(null);
-  const [selectedService, setSelectedService] = useState<ServiceItem | null>(null);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -131,13 +128,12 @@ export default function ServicesSection({ showHeader = true }: { showHeader?: bo
                   </ul>
 
                   <div className="mt-8">
-                    <button
-                      type="button"
-                      onClick={() => setSelectedService(service)}
-                      className="group inline-flex items-center gap-2 rounded-full bg-[#0D0C0C] px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#E31E24] cursor-pointer"
+                    <Link
+                      to={`/services/${service.id}`}
+                      className="group inline-flex items-center gap-2 rounded-full bg-[#0D0C0C] px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#E31E24]"
                     >
                       Explore Service
-                    </button>
+                    </Link>
                   </div>
                 </div>
               </div>
@@ -145,95 +141,6 @@ export default function ServicesSection({ showHeader = true }: { showHeader?: bo
           })}
         </div>
       </div>
-
-      {/* Service Detail Modal */}
-      <AnimatePresence>
-        {selectedService && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[80] flex items-center justify-center bg-black/70 p-4 backdrop-blur-md"
-            role="dialog"
-            aria-modal="true"
-            onClick={() => setSelectedService(null)}
-          >
-            <motion.div
-              initial={{ opacity: 0, y: 18, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 10, scale: 0.98 }}
-              transition={{ duration: 0.35, ease: APPLE_EASE }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-2xl overflow-hidden rounded-2xl bg-white text-[#0D0C0C] shadow-2xl"
-            >
-              <div className="relative h-52 sm:h-60 overflow-hidden">
-                <img
-                  src={selectedService.image}
-                  alt={selectedService.imageAlt}
-                  className="h-full w-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0D0C0C]/80 via-[#0D0C0C]/20 to-transparent" />
-                <button
-                  type="button"
-                  onClick={() => setSelectedService(null)}
-                  aria-label="Close service details"
-                  className="absolute right-4 top-4 rounded-full bg-[#0D0C0C]/80 p-2 text-white transition-colors hover:bg-[#E31E24] cursor-pointer"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-                <div className="absolute bottom-4 left-6">
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#F3F2F0]">
-                    {selectedService.eyebrow} · {selectedService.title}
-                  </span>
-                </div>
-              </div>
-
-              <div className="p-6 sm:p-8 space-y-5">
-                <h4 className="font-display text-2xl sm:text-3xl font-medium leading-tight text-[#0D0C0C]">
-                  {selectedService.headline}
-                </h4>
-                <p className="text-sm sm:text-[15px] leading-relaxed text-[#54514F]">
-                  {selectedService.description}
-                </p>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 max-h-60 overflow-y-auto pr-1">
-                  {selectedService.subItems.map((sub) => (
-                    <div
-                      key={sub.title}
-                      className="rounded-xl border border-[#E5E5E3] bg-[#F8F8F7] p-3.5"
-                    >
-                      <div className="flex items-start gap-2">
-                        <Check className="h-4 w-4 text-[#E31E24] shrink-0 mt-0.5" />
-                        <div>
-                          <p className="text-xs sm:text-sm font-semibold text-[#0D0C0C]">
-                            {sub.title}
-                          </p>
-                          <p className="mt-1 text-xs leading-relaxed text-[#54514F]">
-                            {sub.description}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="pt-4">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSelectedService(null);
-                      navigate('/contact');
-                    }}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#E31E24] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#C2181E] cursor-pointer"
-                  >
-                    Inquire About {selectedService.title}
-                  </button>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </section>
   );
 }

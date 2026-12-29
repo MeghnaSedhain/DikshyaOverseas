@@ -16,7 +16,7 @@ export default function HomePage() {
       <HeroSection />
 
       {/* White Chapter: Brand Introduction with 3D Rotating Photography */}
-      <AboutSection showTabs={false} />
+      <AboutSection />
 
       {/* Dark Chapters: Pinned 3D Scroll-Rotating Globe & Industries */}
       <AppleGlobeShowcase />

@@ -109,13 +109,18 @@ export default function Footer() {
             </ul>
 
             <div className="mt-3 overflow-hidden rounded-xl border border-white/15 bg-[#1A1918]">
-              <iframe
-                title="Dikshya Overseas Pvt. Ltd. — Exact Location Map"
-                src={COMPANY_INFO.mapsEmbedUrl}
-                className="h-36 w-full border-0"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
+              <div className="relative h-52 sm:h-36 w-full">
+                <iframe
+                  title="Dikshya Overseas Pvt. Ltd. — Exact Location Map"
+                  src={COMPANY_INFO.mapsEmbedUrl}
+                  width="100%"
+                  height="100%"
+                  allowFullScreen
+                  style={{ border: 0 }}
+                  className="absolute inset-0 block h-full w-full border-0"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              </div>
               <a
                 href={COMPANY_INFO.mapsUrl}
                 target="_blank"

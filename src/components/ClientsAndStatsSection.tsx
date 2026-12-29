@@ -154,7 +154,8 @@ export default function ClientsAndStatsSection({ showHeader = true }: { showHead
         </div>
       )}
 
-      {/* Official Company Counter Benchmarks from dikshyaoverseas.com */}
+      {/* Official Company Counter Benchmarks (Homepage only to avoid duplicating on /clients) */}
+      {showHeader && (
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-10 mt-20 sm:mt-24">
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10 border-b border-[#E5E5E3] pb-6">
           <div>
@@ -187,6 +188,7 @@ export default function ClientsAndStatsSection({ showHeader = true }: { showHead
           ))}
         </div>
       </div>
+      )}
     </section>
   );
 }

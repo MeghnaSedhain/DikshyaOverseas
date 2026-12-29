@@ -281,7 +281,7 @@ export default function GlobalDestinationsMap({ showHeader = true }: { showHeade
                             fill="#FFFFFF"
                             fontSize={10}
                             fontWeight={600}
-                            fontFamily="'Manrope', sans-serif"
+                            fontFamily="var(--font-sans)"
                           >
                             {dest.shortName}
                           </text>
@@ -315,7 +315,7 @@ export default function GlobalDestinationsMap({ showHeader = true }: { showHeade
                     fill="#F3F2F0"
                     fontSize={10.5}
                     fontWeight={700}
-                    fontFamily="'Manrope', sans-serif"
+                    fontFamily="var(--font-sans)"
                   >
                     NEPAL (HQ)
                   </text>

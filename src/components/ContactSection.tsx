@@ -540,12 +540,15 @@ export default function ContactSection() {
             <ExternalLink className="h-3 w-3" />
           </a>
         </div>
-        <div className="w-full overflow-hidden border-y border-[#DFDFDC] bg-[#ECECEB]">
+        <div className="relative h-[320px] sm:h-[440px] w-full overflow-hidden border-y border-[#DFDFDC] bg-[#ECECEB]">
           <iframe
             title="Dikshya Overseas Location — Tilganga Marg, Kathmandu"
             src={COMPANY_INFO.mapsEmbedUrl}
-            className="block h-[360px] sm:h-[440px] w-full border-0"
-            loading="lazy"
+            width="100%"
+            height="100%"
+            allowFullScreen
+            style={{ border: 0 }}
+            className="absolute inset-0 block h-full w-full border-0"
             referrerPolicy="no-referrer-when-downgrade"
           />
         </div>

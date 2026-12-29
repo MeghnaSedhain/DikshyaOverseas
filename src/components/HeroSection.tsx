@@ -103,7 +103,7 @@ export default function HeroSection() {
       >
         <div className="flex flex-col gap-9 lg:flex-row lg:items-end lg:justify-between">
           {/* Left: Sculptural Headline + Supporting Copy + CTAs */}
-          <div className="max-w-5xl">
+          <div className="max-w-5xl w-full text-center sm:text-left">
             <h1 className="font-hero text-[clamp(2rem,4.1vw,3.75rem)] font-medium leading-[1.08] tracking-[-0.025em] text-white">
               <span className="block">
                 {line1Words.map((word, idx) => (
@@ -152,7 +152,7 @@ export default function HeroSection() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.78, delay: 0.66, ease: APPLE_EASE }}
-              className="mt-5 max-w-xl text-[15.5px] sm:text-[17px] font-normal leading-[1.68] tracking-[0.005em] text-white/85 [text-shadow:0_2px_18px_rgba(0,0,0,0.6)]"
+              className="mt-5 mx-auto sm:mx-0 max-w-xl text-center sm:text-left text-[15.5px] sm:text-[17px] font-normal leading-[1.68] tracking-[0.005em] text-white/85 [text-shadow:0_2px_18px_rgba(0,0,0,0.6)]"
             >
               Connecting skilled professionals from Nepal with trusted international employers across the GCC and Malaysia.
             </motion.p>
@@ -162,7 +162,7 @@ export default function HeroSection() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.78, delay: 0.8, ease: APPLE_EASE }}
-              className="mt-7 flex flex-wrap items-center gap-3"
+              className="mt-7 flex flex-col sm:flex-row sm:flex-wrap items-center justify-center sm:justify-start gap-3"
             >
               <button
                 type="button"

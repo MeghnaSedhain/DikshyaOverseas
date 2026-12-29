@@ -183,16 +183,6 @@ export default function OrbitalBrand3D({
             </div>
           </motion.div>
         </div>
-
-        {/* Crisp Orbital Metadata Tag */}
-        <div
-          style={{ transform: 'translateZ(30px)' }}
-          className={`pointer-events-none absolute -bottom-1 right-2 rounded-full border border-white/15 bg-[#141313]/90 font-semibold uppercase tracking-[0.2em] text-[#D4D2CF] backdrop-blur-md ${
-            isLarge ? 'px-3.5 py-1.5 text-[11px]' : 'px-3 py-1 text-[10px]'
-          }`}
-        >
-          KTM · 7 Nations
-        </div>
       </motion.div>
     </div>
   );

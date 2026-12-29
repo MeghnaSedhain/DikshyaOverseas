@@ -1,9 +1,22 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: 'Minion 3 Caption';
+  src:
+    local('Minion 3 Caption Regular'),
+    local('Minion 3 Caption'),
+    local('Minion3Caption-Regular'),
+    local('Minion3Caption');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
-  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-display: 'Unbounded', 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-hero: 'Unbounded', 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Minion 3 Caption', 'minion-3-caption', 'Minion 3', 'Minion Pro', 'Source Serif 4', Georgia, serif;
+  --font-display: 'Minion 3 Caption', 'minion-3-caption', 'Minion 3', 'Minion Pro', 'Source Serif 4', Georgia, serif;
+  --font-hero: 'Minion 3 Caption', 'minion-3-caption', 'Minion 3', 'Minion Pro', 'Source Serif 4', Georgia, serif;
+  --font-serif: 'Minion 3 Caption', 'minion-3-caption', 'Minion 3', 'Minion Pro', 'Source Serif 4', Georgia, serif;
 }
 
 @layer base {
@@ -25,7 +38,7 @@
   html {
     background-color: #0d0c0c;
     color: #1e1d1c;
-    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-family: var(--font-sans);
     font-weight: 400;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -36,33 +49,27 @@
     overflow-x: hidden;
     background-color: #0d0c0c;
     color: #1e1d1c;
-    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-family: var(--font-sans);
     font-weight: 400;
   }
 
   h1, h2, .font-display, .font-hero {
-    font-family: 'Unbounded', 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    font-weight: 500;
+    font-family: var(--font-display);
+    font-weight: 400;
   }
 
   h3, h4, h5, h6,
   h3.font-display, h4.font-display, h5.font-display, h6.font-display {
-    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    font-weight: 600;
+    font-family: var(--font-sans);
+    font-weight: 400;
   }
 
   button, input, textarea, select {
-    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-family: var(--font-sans);
   }
 
   p:not(.uppercase) {
-    text-align: left;
-  }
-
-  @media (min-width: 768px) {
-    p:not(.uppercase) {
-      text-align: justify;
-    }
+    text-align: justify;
   }
 }
 
