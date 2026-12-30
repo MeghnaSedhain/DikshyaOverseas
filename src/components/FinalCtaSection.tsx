@@ -39,7 +39,7 @@ export default function FinalCtaSection() {
 
       <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-8 py-20 sm:py-28 text-center">
         <SectionFade>
-          <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.26em] text-[#D4D2CF]">
+          <p className="mb-5 w-full text-center text-[11px] font-semibold uppercase tracking-[0.26em] text-[#D4D2CF]">
             Your Future. Our Global Connection.
           </p>
         </SectionFade>

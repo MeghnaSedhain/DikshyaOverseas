@@ -23,7 +23,7 @@ export default function AboutSection({ showHeader = true }: { showHeader?: boole
               <>
                 <SectionFade>
                   <div className="mb-5">
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#E31E24]">
+                    <span className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#E31E24]">
                       Who We Are
                     </span>
                   </div>

@@ -51,7 +51,7 @@ export default function IndustriesSection({
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between mb-14">
             <div className="max-w-2xl">
               <div className="mb-5">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#D4D2CF]">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#E31E24]">
                   Industries We Serve
                 </span>
               </div>

@@ -246,7 +246,7 @@ export default function AppleGlobeShowcase() {
           {/* Left / Bottom on very compact screens: Dynamic Callout Story synced to Globe Rotation */}
           <div className="order-2 lg:order-1 lg:col-span-5">
             <div className="mb-2 sm:mb-4">
-              <span className="text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.24em] text-[#F05A5F]">
+              <span className="text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.24em] text-[#F05A5F]">
                 Global Reach
               </span>
             </div>

@@ -43,7 +43,7 @@ function CompanyContent() {
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-10">
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#E31E24]">
+          <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#E31E24]">
             Who We Are
           </p>
           <h2 className="mt-4 font-display text-3xl font-bold leading-tight tracking-[-0.03em] sm:text-4xl">
@@ -308,30 +308,6 @@ function LeadershipContent() {
 export default function AboutDetailPage({ section }: { section: AboutSection }) {
   const page = PAGE_CONTENT[section];
 
-  const teamAside =
-    section === 'team-organization' ? (
-      <div className="flex flex-col items-start lg:items-end gap-4 rounded-2xl border border-white/12 bg-white/[0.04] p-5 sm:p-6 backdrop-blur-md">
-        <div className="flex -space-x-3">
-          {LEADERSHIP_TEAM.map((member) => (
-            <img
-              key={member.id}
-              src={member.image}
-              alt={member.name}
-              className="h-12 w-12 rounded-full object-cover object-top ring-2 ring-[#0D0C0C]"
-            />
-          ))}
-        </div>
-        <div className="text-left lg:text-right">
-          <div className="font-display text-xl sm:text-2xl font-medium text-white">
-            52+ Specialists
-          </div>
-          <p className="mt-0.5 text-xs uppercase tracking-[0.18em] text-[#BDBAB6]">
-            One Unified Kathmandu Team
-          </p>
-        </div>
-      </div>
-    ) : undefined;
-
   return (
     <PageTransition>
       <PageHero
@@ -340,7 +316,6 @@ export default function AboutDetailPage({ section }: { section: AboutSection }) 
         subtitle={page.subtitle}
         breadcrumb={page.title}
         backgroundImage="/images/about-story.jpg"
-        aside={teamAside}
       />
       {section === 'company' && <CompanyContent />}
       {section === 'leadership' && <LeadershipContent />}
