@@ -9,7 +9,7 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Get in Touch"
         title="Let's Build Your Global Workforce Together."
-        subtitle="Connect directly with our Kathmandu team for employer partnerships, international staffing requests, or candidate inquiries—protected by Google reCAPTCHA."
+        subtitle="Connect directly with our Kathmandu team for employer partnerships, international staffing requests, or candidate inquiries, protected by Google reCAPTCHA."
         breadcrumb="Contact"
         backgroundImage="/images/cta-skyline.jpg"
       />

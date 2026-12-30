@@ -25,7 +25,7 @@ const PAGE_CONTENT: Record<AboutSection, { eyebrow: string; title: string; subti
     eyebrow: 'Our People',
     title: 'Leadership',
     subtitle:
-      'Meet the leaders bringing recruitment experience, operational expertise, and a people-first approach to every partnership.',
+      'Meet the leaders bringing recruitment experience, operational expertise, and a people first approach to every partnership.',
   },
   'team-organization': {
     eyebrow: 'Our People',
@@ -43,7 +43,7 @@ function CompanyContent() {
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-10">
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#E31E24]">
+          <p className="text-[13px] sm:text-[14px] font-bold uppercase tracking-[0.24em] text-[#E31E24]">
             Who We Are
           </p>
           <h2 className="mt-4 font-display text-3xl font-bold leading-tight tracking-[-0.03em] sm:text-4xl">
@@ -108,7 +108,7 @@ function CompanyContent() {
         {/* Official Licences & Certificates */}
         <div className="mt-20 border-t border-[#E5E5E3] pt-16">
           <div className="mb-10">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#E31E24]">
+            <p className="text-[13px] sm:text-[14px] font-semibold uppercase tracking-[0.24em] text-[#E31E24]">
               Verified Compliance
             </p>
             <h2 className="mt-3 font-display text-2xl font-medium tracking-[-0.03em] text-[#0D0C0C] sm:text-3xl">
@@ -174,7 +174,7 @@ function LeadershipContent() {
         <p className="mx-auto max-w-4xl text-base sm:text-lg leading-[1.8] text-[#2B2A29]">
           Dikshya Overseas’ leadership team comprises seasoned HR professionals dedicated to
           excellence. With vast industry experience and deep expertise, we uphold our core values,
-          fostering a collaborative and growth-oriented environment. Our determining commitment
+          fostering a collaborative and growth oriented environment. Our determining commitment
           ensures that our employees, partners, and clients flourish across the global labor market.
         </p>
 
@@ -192,7 +192,7 @@ function LeadershipContent() {
             </div>
           )}
           <div className="md:col-span-8 lg:col-span-9 space-y-4">
-            <span className="block text-[11px] font-semibold uppercase tracking-[0.22em] text-[#E31E24]">
+            <span className="block text-[12.5px] sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-[#E31E24]">
               Chairperson&apos;s Note
             </span>
             <p className="text-[15px] leading-[1.78] text-[#474543]">
@@ -201,7 +201,7 @@ function LeadershipContent() {
               believe that recruitment is more than connecting people with jobs; it is about
               creating opportunities, building trust, and shaping better futures. Our commitment is
               to bridge the gap between talented individuals and global employment opportunities
-              through ethical practices, professional guidance, and a people-first approach. With a
+              through ethical practices, professional guidance, and a people first approach. With a
               vision for excellence and a dedication to continuous growth, we strive to build
               lasting relationships with our candidates, clients, and international partners. Every
               journey we facilitate reflects our responsibility to deliver transparency,
@@ -233,7 +233,7 @@ function LeadershipContent() {
               </div>
             </div>
             <div className="md:col-span-8 lg:col-span-9 md:order-1 space-y-4">
-              <span className="block text-[11px] font-semibold uppercase tracking-[0.22em] text-[#E31E24]">
+              <span className="block text-[12.5px] sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-[#E31E24]">
                 Head of Operations&apos; Note
               </span>
               <p className="text-[15px] leading-[1.78] text-[#474543]">

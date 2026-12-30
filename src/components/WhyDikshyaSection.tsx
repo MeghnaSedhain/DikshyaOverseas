@@ -36,7 +36,7 @@ export default function WhyDikshyaSection() {
           <div ref={leftPanelRef} className="lg:sticky lg:top-0">
             <SectionFade>
               <div className="mb-5">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#E31E24]">
+                <span className="text-[13px] sm:text-[14px] font-semibold uppercase tracking-[0.24em] text-[#E31E24]">
                   Why Dikshya Overseas
                 </span>
               </div>
@@ -51,7 +51,7 @@ export default function WhyDikshyaSection() {
             <SectionFade delay={0.12}>
               <p className="mt-5 text-[16px] leading-[1.7] text-[#54514F]">
                 Every successful international placement rests on clarity, thorough preparation, and
-                accountability—for employers scaling critical teams and professionals building
+                accountability, for employers scaling critical teams and professionals building
                 global careers.
               </p>
             </SectionFade>

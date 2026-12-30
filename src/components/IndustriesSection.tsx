@@ -51,7 +51,7 @@ export default function IndustriesSection({
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between mb-14">
             <div className="max-w-2xl">
               <div className="mb-5">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#E31E24]">
+                <span className="text-[13px] sm:text-[14px] font-semibold uppercase tracking-[0.24em] text-[#E31E24]">
                   Industries We Serve
                 </span>
               </div>
@@ -63,7 +63,7 @@ export default function IndustriesSection({
             </div>
 
             <p className="max-w-md text-[15px] leading-relaxed text-[#ADAAA6]">
-              Specialized recruitment spanning 14 essential global sectors—from major infrastructure
+              Specialized recruitment spanning 14 essential global sectors, from major infrastructure
               and energy projects to hospitality, healthcare, and modern manufacturing.
             </p>
           </div>
@@ -166,7 +166,7 @@ export default function IndustriesSection({
           <div>
             <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#F05A5F] mb-3">
+                <p className="text-[13px] sm:text-[14px] font-semibold uppercase tracking-[0.24em] text-[#F05A5F] mb-3">
                   Complete Sector Coverage
                 </p>
                 <h2 className="font-display text-2xl sm:text-3xl lg:text-[2.1rem] font-medium tracking-[-0.03em] text-white leading-tight">

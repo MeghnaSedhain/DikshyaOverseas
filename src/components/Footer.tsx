@@ -22,13 +22,13 @@ export default function Footer() {
     <footer className="relative bg-[#070707] text-white border-t border-white/10">
       <div className="mx-auto max-w-[1400px] px-4 sm:px-8 lg:px-10 pt-14 sm:pt-20 pb-10">
         {/* Top Grid */}
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10 pb-12 sm:pb-14 border-b border-white/10">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8 pb-12 sm:pb-14 border-b border-white/10">
           {/* Brand Column */}
-          <div className="sm:col-span-2 lg:col-span-3 space-y-5">
+          <div className="sm:col-span-2 lg:col-span-4 space-y-5">
             <Link to="/" className="inline-block">
               <BrandLogo variant="on-dark" />
             </Link>
-            <p className="text-sm leading-relaxed text-[#ADAAA6] max-w-md lg:max-w-sm">
+            <p className="text-justify [text-align-last:left] [text-justify:inter-word] text-[13.5px] leading-[1.72] tracking-[-0.005em] text-[#ADAAA6] max-w-md lg:max-w-[380px]">
               {COMPANY_INFO.secondaryTagline} Delivering ethical, transparent international
               recruitment, talent sourcing, and workforce preparation connecting Nepal with trusted
               global employers.
@@ -51,8 +51,8 @@ export default function Footer() {
           </div>
 
           {/* Quick Links + Our Services (2-col side-by-side on mobile/tablet, separate columns on desktop) */}
-          <div className="grid grid-cols-2 gap-6 sm:col-span-2 lg:col-span-5">
-            <div className="pl-8 pr-4 sm:pl-10 sm:pr-6">
+          <div className="grid grid-cols-2 gap-6 sm:col-span-2 lg:col-span-4 lg:px-2">
+            <div>
               <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white mb-4 sm:mb-5">
                 Quick Links
               </h3>

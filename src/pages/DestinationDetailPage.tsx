@@ -60,7 +60,7 @@ export default function DestinationDetailPage() {
             <span className="text-[#E6E4E1] break-words">{destination.name}</span>
           </nav>
 
-          <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#F05A5F] mb-4">
+          <p className="text-[13px] sm:text-[14px] font-semibold uppercase tracking-[0.24em] text-[#F05A5F] mb-4">
             {destination.regionLabel}
           </p>
           <h1 className="font-display text-[clamp(2.5rem,5.5vw,4.5rem)] font-medium leading-[1.03] tracking-[-0.035em] text-white">
@@ -88,7 +88,7 @@ export default function DestinationDetailPage() {
         <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             <div className="lg:col-span-6 space-y-6">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#E31E24]">
+              <p className="text-[13px] sm:text-[14px] font-semibold uppercase tracking-[0.24em] text-[#E31E24]">
                 Recruitment Corridor
               </p>
               <h2 className="font-display text-3xl sm:text-4xl font-medium leading-tight tracking-[-0.03em]">
@@ -96,7 +96,7 @@ export default function DestinationDetailPage() {
               </h2>
               <p className="text-[15.5px] leading-[1.75] text-[#54514F]">
                 From requirement analysis and trade testing in Kathmandu to medical clearance,
-                documentation, visa stamping, and post-deployment follow-up,{' '}
+                documentation, visa stamping, and post deployment follow up,{' '}
                 {COMPANY_INFO.legalName} manages every step for partner organizations across{' '}
                 {destination.name}.
               </p>
@@ -163,7 +163,7 @@ export default function DestinationDetailPage() {
         <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-10">
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#E31E24] mb-2">
+              <p className="text-[12.5px] sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-[#E31E24] mb-2">
                 Trusted Employers
               </p>
               <h2 className="font-display text-2xl sm:text-3xl font-medium tracking-[-0.025em] text-[#0D0C0C]">
@@ -223,7 +223,7 @@ export default function DestinationDetailPage() {
               <Building2 className="h-5 w-5 text-[#E31E24] shrink-0 mt-0.5" />
               <div>
                 <p className="text-sm font-semibold text-[#0D0C0C]">
-                  Active Recruitment Corridor — {destination.name}
+                  Active Recruitment Corridor: {destination.name}
                 </p>
                 <p className="mt-1 text-sm leading-relaxed text-[#54514F]">
                   Contact our Kathmandu team to request client references, current sector

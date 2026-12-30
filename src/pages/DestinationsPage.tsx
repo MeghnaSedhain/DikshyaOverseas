@@ -22,7 +22,7 @@ export default function DestinationsPage() {
       <section data-nav-theme="light" className="bg-white text-[#0D0C0C] py-20 sm:py-24">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-10">
           <div className="max-w-2xl mb-12">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#E31E24] mb-3">
+            <p className="text-[12.5px] sm:text-[13.5px] font-semibold uppercase tracking-[0.22em] text-[#E31E24] mb-3">
               Dedicated Country Pages
             </p>
             <h2 className="font-display text-3xl sm:text-4xl font-medium tracking-[-0.03em] text-[#0D0C0C]">

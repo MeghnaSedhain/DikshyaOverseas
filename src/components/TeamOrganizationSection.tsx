@@ -14,7 +14,7 @@ const ORGANIZATION_GROUPS = [
   {
     number: '02',
     title: 'Recruitment Operations',
-    description: 'End-to-end demand execution, trade testing, and seamless mobilization.',
+    description: 'End to end demand execution, trade testing, and seamless mobilization.',
     icon: Briefcase,
     roles: ['Operation Head'],
   },
@@ -38,7 +38,7 @@ export default function TeamOrganizationSection({ showHeader = true }: { showHea
         {showHeader && (
           <div className="max-w-3xl">
             <div className="mb-5">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#E31E24]">
+              <span className="text-[13px] sm:text-[14px] font-semibold uppercase tracking-[0.24em] text-[#E31E24]">
                 Our People
               </span>
             </div>
@@ -61,7 +61,7 @@ export default function TeamOrganizationSection({ showHeader = true }: { showHea
               className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(227,30,36,0.2)_0%,transparent_70%)] blur-2xl"
             />
             <div className="relative z-10">
-              <span className="inline-flex items-center rounded-full border border-[#E31E24]/40 bg-[#E31E24]/12 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#F05A5F]">
+              <span className="inline-flex items-center rounded-full border border-[#E31E24]/40 bg-[#E31E24]/12 px-3.5 py-1 text-[12px] sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-[#F05A5F]">
                 Our Team
               </span>
               <h3 className="mt-5 font-display text-2xl sm:text-[1.95rem] font-medium leading-[1.2] tracking-[-0.02em] text-white">
@@ -97,8 +97,8 @@ export default function TeamOrganizationSection({ showHeader = true }: { showHea
                 <div className="mt-1 text-xs text-[#A8A4A0]">Collective Experience</div>
               </div>
               <div className="col-span-2 sm:col-span-1">
-                <div className="font-display text-2xl sm:text-3xl font-medium text-white">End-to-End</div>
-                <div className="mt-1 text-xs text-[#A8A4A0]">Post-Placement Care</div>
+                <div className="font-display text-2xl sm:text-3xl font-medium text-white">End to End</div>
+                <div className="mt-1 text-xs text-[#A8A4A0]">Post Placement Care</div>
               </div>
             </div>
           </article>
@@ -119,7 +119,7 @@ export default function TeamOrganizationSection({ showHeader = true }: { showHea
             </div>
 
             <article className="flex-1 rounded-3xl border border-[#E5E5E3] bg-white p-7 sm:p-8 text-[#0D0C0C] shadow-[0_20px_50px_-30px_rgba(13,12,12,0.12)] flex flex-col justify-center">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#E31E24]">
+              <span className="text-[12.5px] sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-[#E31E24]">
                 Organization
               </span>
               <p className="mt-4 text-[15px] leading-[1.8] text-[#474543]">
@@ -140,7 +140,7 @@ export default function TeamOrganizationSection({ showHeader = true }: { showHea
         <div className="space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#E5E5E3] pb-6">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#E31E24] mb-2">
+              <p className="text-[13px] sm:text-[14px] font-semibold uppercase tracking-[0.24em] text-[#E31E24] mb-2">
                 Structure
               </p>
               <h2 className="font-display text-2xl sm:text-3xl font-medium tracking-[-0.025em] text-[#0D0C0C]">

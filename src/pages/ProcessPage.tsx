@@ -10,7 +10,7 @@ export default function ProcessPage() {
       <PageHero
         eyebrow="How We Work"
         title="From Opportunity to Achievement."
-        subtitle="A structured, transparent six-stage recruitment workflow from initial client consultation through post-deployment support."
+        subtitle="A structured, transparent six stage recruitment workflow from initial client consultation through post deployment support."
         breadcrumb="Our Process"
         backgroundImage="/images/service-training.jpg"
         aside={<OrbitalBrand3D size="lg" />}

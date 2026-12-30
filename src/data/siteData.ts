@@ -102,9 +102,9 @@ export const COMPANY_INFO = {
   heroSupport:
     'Connecting skilled professionals from Nepal with trusted international employers across the GCC and Malaysia.',
   companyIntro:
-    'As a premier Manpower Solutions Company, Dikshya Overseas specializes in sourcing and deploying highly skilled professionals to clients worldwide. With a rich legacy of industry experience and flawless service execution, we prioritize building long-term relationships by consistently meeting our service commitments.',
+    'As a premier Manpower Solutions Company, Dikshya Overseas specializes in sourcing and deploying highly skilled professionals to clients worldwide. With a rich legacy of industry experience and flawless service execution, we prioritize building long term relationships by consistently meeting our service commitments.',
   companyDetail:
-    'Our success is driven by accurate planning and execution, thorough market analysis, a dedicated team effort, state-of-the-art infrastructure, and highly skilled personnel. We are dedicated to exceeding client expectations through our unwavering commitment to quality and excellence in manpower services.',
+    'Our success is driven by accurate planning and execution, thorough market analysis, a dedicated team effort, state of the art infrastructure, and highly skilled personnel. We are dedicated to exceeding client expectations through our unwavering commitment to quality and excellence in manpower services.',
   whyClosing:
     'Choose Dikshya Overseas for reliable, efficient, and innovative manpower solutions that drive success.',
   address: 'Next to Yeti Airlines, Tilganga Marg, Airport, Kathmandu 44600, Nepal',
@@ -214,11 +214,11 @@ export const HERO_FRAMES = [
   {
     src: '/images/hero-airport.jpg',
     alt: 'Modern international airport terminal at dawn with professionals departing',
-    caption: 'Seamless Cross-Border Mobilization',
+    caption: 'Seamless Cross Border Mobilization',
   },
   {
     src: '/images/hero-engineering.jpg',
-    alt: 'Skilled engineers overseeing monumental high-rise construction at blue hour',
+    alt: 'Skilled engineers overseeing monumental high rise construction at blue hour',
     caption: 'Infrastructure & Industrial Excellence',
   },
 ];
@@ -232,7 +232,7 @@ export const SERVICES: ServiceItem[] = [
     title: 'Recruitment Services',
     headline: 'This is where Dikshya Overseas steps in as your ideal recruitment partner.',
     description:
-      'Our services aren’t just solutions; they’re transformations. We deliver tailored end-to-end recruitment that streamlines hiring, aligns hard and soft skills, and empowers businesses worldwide to lead their industries.',
+      'Our services aren’t just solutions; they’re transformations. We deliver tailored end to end recruitment that streamlines hiring, aligns hard and soft skills, and empowers businesses worldwide to lead their industries.',
     highlights: [
       'Efficient requisition management & tailored job description crafting',
       'Strategic management of digital recruitment platforms & career fairs',
@@ -248,7 +248,7 @@ export const SERVICES: ServiceItem[] = [
       {
         title: 'Contract Staffing',
         description:
-          'Skilled professionals on a contractual basis to scale your workforce efficiently for project-specific demands.',
+          'Skilled professionals on a contractual basis to scale your workforce efficiently for project specific demands.',
       },
       {
         title: 'Talent Consulting',
@@ -268,7 +268,7 @@ export const SERVICES: ServiceItem[] = [
       {
         title: 'Global Talent Acquisition',
         description:
-          'Leveraging our network to connect businesses with top-tier talent matched to unique requirements.',
+          'Leveraging our network to connect businesses with top tier talent matched to unique requirements.',
       },
     ],
     image: '/images/service-recruitment.jpg',
@@ -282,12 +282,12 @@ export const SERVICES: ServiceItem[] = [
     title: 'Talent Sourcing & Acquisition',
     headline: 'Where Exceptional Talent Meets Global Opportunities.',
     description:
-      'Combining our maintained candidate database, multi-channel digital outreach, sub-agency networks across Nepal, and remote-area empowerment campaigns to source dedicated talent across 14 industries.',
+      'Combining our maintained candidate database, multi channel digital outreach, sub agency networks across Nepal, and remote area empowerment campaigns to source dedicated talent across 14 industries.',
     highlights: [
       'Existing DO data bank of vetted, loyal waiting candidates',
       'Active LinkedIn, Twitter & Facebook targeted outreach campaigns',
       'Industry job portals, university outreach & referral programs',
-      'Sub-agency partnerships & remote-area recruitment campaigns across Nepal',
+      'Sub agency partnerships & remote area recruitment campaigns across Nepal',
     ],
     subItems: [
       {
@@ -303,7 +303,7 @@ export const SERVICES: ServiceItem[] = [
       {
         title: 'Strategic Banner Advertising',
         description:
-          'High-visibility placements across industry job portals, career websites, and online forums.',
+          'High visibility placements across industry job portals, career websites, and online forums.',
       },
       {
         title: 'University Outreach',
@@ -311,9 +311,9 @@ export const SERVICES: ServiceItem[] = [
           'Strong ties with top universities for career fairs, campus drives, and internships.',
       },
       {
-        title: 'Assistance from Sub-Agencies',
+        title: 'Assistance from Sub Agencies',
         description:
-          'Collaborating with trusted sub-agencies across Nepal to reach high-caliber candidates.',
+          'Collaborating with trusted sub agencies across Nepal to reach high caliber candidates.',
       },
       {
         title: 'Campaigns to Remote Areas',
@@ -337,9 +337,9 @@ export const SERVICES: ServiceItem[] = [
     title: 'Entry to Training Hub',
     headline: 'Talent development is a continuous journey.',
     description:
-      'Our Training Hub nurtures and enhances candidate capabilities, equipping professionals with practical hands-on expertise, certifications, and workplace readiness required to excel in today’s dynamic global workforce.',
+      'Our Training Hub nurtures and enhances candidate capabilities, equipping professionals with practical hands on expertise, certifications, and workplace readiness required to excel in today’s dynamic global workforce.',
     highlights: [
-      'Industry-tailored technical, soft skills & leadership programs',
+      'Industry tailored technical, soft skills & leadership programs',
       'Preparation for recognized professional certifications',
       'Customized corporate training aligned to client processes',
       'Career guidance, mentorship & flexible blended learning',
@@ -348,7 +348,7 @@ export const SERVICES: ServiceItem[] = [
       {
         title: 'Comprehensive Skills Development',
         description:
-          'Hands-on technical, soft skills, and leadership sessions tailored to specific industries and job roles.',
+          'Hands on technical, soft skills, and leadership sessions tailored to specific industries and job roles.',
       },
       {
         title: 'Professional Certification Courses',
@@ -383,7 +383,7 @@ export const INDUSTRIES: IndustryItem[] = [
     category: 'Infrastructure',
     description: 'Civil, structural, finishing, and heavy infrastructure professionals for international projects.',
     overview:
-      'Dikshya Overseas supplies dependable civil, structural, MEP, and finishing teams for commercial towers, transport corridors, industrial plants, and urban infrastructure projects across the GCC. From site mobilization planning to practical trade testing in Kathmandu, every candidate is screened for hands-on project capability, blueprint reading, and safe site conduct before departure.',
+      'Dikshya Overseas supplies dependable civil, structural, MEP, and finishing teams for commercial towers, transport corridors, industrial plants, and urban infrastructure projects across the GCC. From site mobilization planning to practical trade testing in Kathmandu, every candidate is screened for hands on project capability, blueprint reading, and safe site conduct before departure.',
     keyRoles: [
       'Civil & Site Engineers',
       'Masons & Tile Fixers',
@@ -395,9 +395,9 @@ export const INDUSTRIES: IndustryItem[] = [
       'Safety Officers (HSE)',
     ],
     readinessPoints: [
-      'Hands-on practical trade testing tailored to employer BOQ and site standards.',
-      'Verification of prior GCC or large-scale commercial construction experience.',
-      'Pre-departure occupational safety and working-at-heights orientation.',
+      'Hands on practical trade testing tailored to employer BOQ and site standards.',
+      'Verification of prior GCC or large scale commercial construction experience.',
+      'Pre departure occupational safety and working at heights orientation.',
       'Medical fitness examination, police clearance, and labour documentation.',
     ],
     marketIds: ['saudi-arabia', 'uae', 'qatar', 'bahrain', 'kuwait'],
@@ -410,7 +410,7 @@ export const INDUSTRIES: IndustryItem[] = [
     category: 'Energy',
     description: 'Specialized technical personnel supporting refinery, petrochemical, and energy operations.',
     overview:
-      'Energy, refinery, and petrochemical operations demand disciplined technicians who respect strict permit-to-work systems and industrial safety protocols. We recruit skilled mechanical, piping, electrical, instrumentation, and shutdown crews prepared to support upstream, midstream, and downstream facilities reliably under demanding project timelines.',
+      'Energy, refinery, and petrochemical operations demand disciplined technicians who respect strict permit to work systems and industrial safety protocols. We recruit skilled mechanical, piping, electrical, instrumentation, and shutdown crews prepared to support upstream, midstream, and downstream facilities reliably under demanding project timelines.',
     keyRoles: [
       'Pipe Fitters & Fabricators',
       '6G & TIG/MIG Welders',
@@ -437,7 +437,7 @@ export const INDUSTRIES: IndustryItem[] = [
     category: 'Mobility',
     description: 'Licensed commercial drivers, fleet coordinators, and transport logistics teams.',
     overview:
-      'Reliable ground mobility keeps ports, construction sites, retail networks, and passenger services running on schedule. We recruit disciplined commercial drivers, heavy-vehicle operators, dispatchers, and workshop mechanics with verified driving records, route awareness, and defensive driving mindset for international fleets.',
+      'Reliable ground mobility keeps ports, construction sites, retail networks, and passenger services running on schedule. We recruit disciplined commercial drivers, heavy vehicle operators, dispatchers, and workshop mechanics with verified driving records, route awareness, and defensive driving mindset for international fleets.',
     keyRoles: [
       'Heavy Trailer & Truck Drivers',
       'Light Vehicle & Delivery Drivers',
@@ -450,9 +450,9 @@ export const INDUSTRIES: IndustryItem[] = [
     ],
     readinessPoints: [
       'License category verification and prior commercial/GCC driving record review.',
-      'Defensive driving, traffic law, and road safety pre-departure briefing.',
+      'Defensive driving, traffic law, and road safety pre departure briefing.',
       'Vision, reaction, and occupational medical fitness assessments.',
-      'Documentation coordination for host-country license conversion readiness.',
+      'Documentation coordination for host country license conversion readiness.',
     ],
     marketIds: ['saudi-arabia', 'uae', 'kuwait', 'qatar', 'oman'],
     image: '/images/ind-transport.jpg',
@@ -478,7 +478,7 @@ export const INDUSTRIES: IndustryItem[] = [
     readinessPoints: [
       'Experience verification in container terminals, cargo yards, or port logistics.',
       'Safety orientation covering heavy lifting, crane zones, and dock protocols.',
-      'Shift-readiness screening for continuous 24/7 port operations.',
+      'Shift readiness screening for continuous 24/7 port operations.',
       'Complete medical fitness, police clearance, and deployment documentation.',
     ],
     marketIds: ['bahrain', 'oman', 'uae', 'saudi-arabia', 'qatar'],
@@ -491,7 +491,7 @@ export const INDUSTRIES: IndustryItem[] = [
     category: 'Healthcare',
     description: 'Support staff and care professionals serving modern hospitals and medical centers.',
     overview:
-      'Hospitals, specialty clinics, and healthcare facilities require compassionate, hygienic, and detail-oriented personnel who uphold patient comfort and infection-control standards. We recruit allied care workers, hospital support teams, patient-transport aides, and clinical housekeeping professionals thoroughly vetted for reliability and service ethics.',
+      'Hospitals, specialty clinics, and healthcare facilities require compassionate, hygienic, and detail oriented personnel who uphold patient comfort and infection control standards. We recruit allied care workers, hospital support teams, patient transport aides, and clinical housekeeping professionals thoroughly vetted for reliability and service ethics.',
     keyRoles: [
       'Patient Care Assistants',
       'Hospital Ward Attendants',
@@ -504,7 +504,7 @@ export const INDUSTRIES: IndustryItem[] = [
     ],
     readinessPoints: [
       'Credential, reference, and prior hospital or clinical setting verification.',
-      'Orientation on patient privacy, hygiene, and infection-prevention practices.',
+      'Orientation on patient privacy, hygiene, and infection prevention practices.',
       'Comprehensive medical screening tailored to healthcare facility requirements.',
       'Communication and empathy assessment for multicultural patient environments.',
     ],
@@ -518,7 +518,7 @@ export const INDUSTRIES: IndustryItem[] = [
     category: 'Engineering',
     description: 'HVAC, electrical, mechanical, and preventive plant maintenance specialists.',
     overview:
-      'Sustaining uptime across power plants, commercial complexes, airports, hospitals, and industrial estates requires proactive preventive and corrective maintenance teams. Our recruitment process identifies practical multi-skilled technicians experienced in troubleshooting, CMMS reporting, and day-to-day asset care.',
+      'Sustaining uptime across power plants, commercial complexes, airports, hospitals, and industrial estates requires proactive preventive and corrective maintenance teams. Our recruitment process identifies practical multi skilled technicians experienced in troubleshooting, CMMS reporting, and day to day asset care.',
     keyRoles: [
       'HVAC & Chiller Technicians',
       'Industrial & Building Electricians',
@@ -526,14 +526,14 @@ export const INDUSTRIES: IndustryItem[] = [
       'Plumbers & BMS Operators',
       'Generator & Pump Technicians',
       'ELV & Fire Alarm Technicians',
-      'Multi-Trade Handymen',
+      'Multi Trade Handymen',
       'O&M Supervisors & Planners',
     ],
     readinessPoints: [
       'Practical troubleshooting checks for electrical, HVAC, and mechanical systems.',
-      'Review of preventive maintenance schedules and tool-handling familiarity.',
+      'Review of preventive maintenance schedules and tool handling familiarity.',
       'Safety orientation covering electrical isolation and PPE compliance.',
-      'Pre-departure documentation, medical clearance, and employer onboarding alignment.',
+      'Pre departure documentation, medical clearance, and employer onboarding alignment.',
     ],
     marketIds: ['saudi-arabia', 'bahrain', 'oman', 'kuwait', 'qatar'],
     image: '/images/service-training.jpg',
@@ -545,7 +545,7 @@ export const INDUSTRIES: IndustryItem[] = [
     category: 'Services',
     description: 'Guest relations, culinary, housekeeping, and food & beverage teams for luxury brands.',
     overview:
-      'Trusted by international hotel brands and food & beverage groups, Dikshya Overseas sources polished, service-driven professionals who represent guest-facing standards with warmth and professionalism. Every candidate is evaluated for grooming, communication, teamwork, and brand-service aptitude across front-of-house and back-of-house departments.',
+      'Trusted by international hotel brands and food & beverage groups, Dikshya Overseas sources polished, service driven professionals who represent guest facing standards with warmth and professionalism. Every candidate is evaluated for grooming, communication, teamwork, and brand service aptitude across front of house and back of house departments.',
     keyRoles: [
       'Front Office & Guest Relations',
       'Waiters, Waitresses & Baristas',
@@ -572,7 +572,7 @@ export const INDUSTRIES: IndustryItem[] = [
     category: 'Industrial',
     description: 'Production operators, quality inspectors, and technical assembly specialists.',
     overview:
-      'Industrial factories, fabrication workshops, and automated production lines rely on accurate, safety-minded operators who sustain output quality across shifts. We supply production workers, CNC machinists, quality inspectors, and maintenance crews trained to follow standard operating procedures efficiently.',
+      'Industrial factories, fabrication workshops, and automated production lines rely on accurate, safety minded operators who sustain output quality across shifts. We supply production workers, CNC machinists, quality inspectors, and maintenance crews trained to follow standard operating procedures efficiently.',
     keyRoles: [
       'CNC & Machine Operators',
       'Assembly Line Technicians',
@@ -585,7 +585,7 @@ export const INDUSTRIES: IndustryItem[] = [
     ],
     readinessPoints: [
       'Manual dexterity, technical reading, and SOP adherence assessment.',
-      'Quality control awareness and shift-work adaptability screening.',
+      'Quality control awareness and shift work adaptability screening.',
       'Factory safety induction covering machinery guards and PPE discipline.',
       'Complete medical fitness, police verification, and labour approval handling.',
     ],
@@ -599,7 +599,7 @@ export const INDUSTRIES: IndustryItem[] = [
     category: 'Protection',
     description: 'Disciplined, vetted security personnel for commercial, residential, and corporate sites.',
     overview:
-      'Protecting commercial towers, residential communities, industrial plants, airports, and hospitality venues starts with trustworthy, alert, and well-trained personnel. Dikshya Overseas conducts strict background screening, physical fitness checks, and communication evaluations to deliver disciplined security teams ready for licensing and site induction.',
+      'Protecting commercial towers, residential communities, industrial plants, airports, and hospitality venues starts with trustworthy, alert, and well trained personnel. Dikshya Overseas conducts strict background screening, physical fitness checks, and communication evaluations to deliver disciplined security teams ready for licensing and site induction.',
     keyRoles: [
       'Commercial Site Security Guards',
       'Corporate Lobby Officers',
@@ -613,8 +613,8 @@ export const INDUSTRIES: IndustryItem[] = [
     readinessPoints: [
       'Strict police clearance, character reference, and identity background checks.',
       'Physical fitness, height/grooming, and alertness screening per client specs.',
-      'English communication and incident-reporting evaluation.',
-      'Orientation on visitor access control, emergency response, and de-escalation.',
+      'English communication and incident reporting evaluation.',
+      'Orientation on visitor access control, emergency response, and de escalation.',
     ],
     marketIds: ['qatar', 'uae', 'bahrain', 'saudi-arabia', 'kuwait'],
     image: '/images/ind-security.jpg',
@@ -626,19 +626,19 @@ export const INDUSTRIES: IndustryItem[] = [
     category: 'Built Environment',
     description: 'Integrated building upkeep, technical upkeep, and corporate environment teams.',
     overview:
-      'Modern towers, campuses, malls, and residential districts require coordinated soft-services and hard-services teams to preserve asset value and occupant comfort. We supply reliable cleaners, landscape crews, janitors, and building technicians trained in organized service schedules and client-facing professionalism.',
+      'Modern towers, campuses, malls, and residential districts require coordinated soft services and hard services teams to preserve asset value and occupant comfort. We supply reliable cleaners, landscape crews, janitors, and building technicians trained in organized service schedules and client facing professionalism.',
     keyRoles: [
-      'Hard-Services MEP Technicians',
+      'Hard Services MEP Technicians',
       'Commercial & Office Cleaners',
-      'Facade & High-Rise Cleaners',
+      'Facade & High Rise Cleaners',
       'Pest Control Technicians',
       'Gardeners & Landscape Crews',
       'Housekeeping Supervisors',
       'Waste & Recycling Handlers',
-      'Helpdesk & Soft-Service Coordinators',
+      'Helpdesk & Soft Service Coordinators',
     ],
     readinessPoints: [
-      'Service-quality screening across both hard technical and soft cleaning services.',
+      'Service quality screening across both hard technical and soft cleaning services.',
       'Safe chemical handling, equipment care, and housekeeping workflow briefing.',
       'Grooming and workplace etiquette alignment for corporate/residential sites.',
       'Full medical clearance and timely visa/labour processing.',
@@ -651,9 +651,9 @@ export const INDUSTRIES: IndustryItem[] = [
     id: 'mining',
     name: 'Mining',
     category: 'Resources',
-    description: 'Skilled operators and safety-conscious crews for resource extraction operations.',
+    description: 'Skilled operators and safety conscious crews for resource extraction operations.',
     overview:
-      'Quarrying, aggregate processing, and resource extraction environments require resilient crews who operate heavy machinery and maintain uncompromising field safety standards. We recruit experienced operators, drillers, mechanics, and pit-support workers prepared for remote site life and disciplined shift rotations.',
+      'Quarrying, aggregate processing, and resource extraction environments require resilient crews who operate heavy machinery and maintain uncompromising field safety standards. We recruit experienced operators, drillers, mechanics, and pit support workers prepared for remote site life and disciplined shift rotations.',
     keyRoles: [
       'Haul Truck & Dumper Operators',
       'Excavator & Loader Operators',
@@ -677,10 +677,10 @@ export const INDUSTRIES: IndustryItem[] = [
   {
     id: 'agriculture',
     name: 'Agriculture',
-    category: 'Agri-Tech',
+    category: 'Agri Tech',
     description: 'Modern greenhouse, cultivation, and commercial agricultural workforce support.',
     overview:
-      'Commercial farms, hydroponic greenhouses, and food-security enterprises rely on patient, hardworking agricultural teams familiar with crop cycles, irrigation, and post-harvest handling. We recruit dedicated farm workers, greenhouse technicians, and landscape specialists prepared to maintain high yields sustainably.',
+      'Commercial farms, hydroponic greenhouses, and food security enterprises rely on patient, hardworking agricultural teams familiar with crop cycles, irrigation, and post harvest handling. We recruit dedicated farm workers, greenhouse technicians, and landscape specialists prepared to maintain high yields sustainably.',
     keyRoles: [
       'Greenhouse & Hydroponic Crew',
       'Crop Cultivation Workers',
@@ -688,12 +688,12 @@ export const INDUSTRIES: IndustryItem[] = [
       'Harvesting & Grading Staff',
       'Nursery & Landscaping Workers',
       'Dairy & Livestock Farm Hands',
-      'Cold-Storage & Packing Crew',
+      'Cold Storage & Packing Crew',
       'Farm Equipment Assistants',
     ],
     readinessPoints: [
       'Practical background screening for farming, greenhouse, or nursery work.',
-      'Orientation on irrigation care, crop hygiene, and heat-safety practices.',
+      'Orientation on irrigation care, crop hygiene, and heat safety practices.',
       'Physical readiness checks for active outdoor and greenhouse environments.',
       'Complete documentation, medical clearance, and travel coordination.',
     ],
@@ -705,24 +705,24 @@ export const INDUSTRIES: IndustryItem[] = [
     id: 'fmcg',
     name: 'FMCG',
     category: 'Consumer Goods',
-    description: 'Supply chain, warehousing, packaging, and fast-moving consumer goods teams.',
+    description: 'Supply chain, warehousing, packaging, and fast moving consumer goods teams.',
     overview:
-      'Supermarkets, food processors, bakeries, and consumer-goods distributors depend on fast, accurate teams to keep shelves stocked and quality consistent. Dikshya Overseas serves major retail and food-production groups with warehouse pickers, merchandisers, packaging crews, bakery assistants, and distribution staff.',
+      'Supermarkets, food processors, bakeries, and consumer goods distributors depend on fast, accurate teams to keep shelves stocked and quality consistent. Dikshya Overseas serves major retail and food production groups with warehouse pickers, merchandisers, packaging crews, bakery assistants, and distribution staff.',
     keyRoles: [
       'Warehouse Pickers & Packers',
       'Retail Store Assistants & Cashiers',
       'Merchandisers & Stockers',
       'Food Production & Bakery Crew',
-      'Cold-Chain Logistics Staff',
+      'Cold Chain Logistics Staff',
       'Forklift & Pallet Jack Operators',
       'Inventory & Dispatch Clerks',
       'Delivery Helpers & Van Sales',
     ],
     readinessPoints: [
-      'Food-handling hygiene and warehouse safety screening prior to selection.',
-      'Accuracy, counting, and fast-paced order-fulfillment evaluation.',
+      'Food handling hygiene and warehouse safety screening prior to selection.',
+      'Accuracy, counting, and fast paced order fulfillment evaluation.',
       'Experience checks across supermarkets, food plants, or distribution hubs.',
-      'Pre-departure medical clearance and seamless deployment scheduling.',
+      'Pre departure medical clearance and seamless deployment scheduling.',
     ],
     marketIds: ['saudi-arabia', 'uae', 'malaysia', 'bahrain', 'kuwait'],
     image: '/images/ind-fmcg.jpg',
@@ -732,9 +732,9 @@ export const INDUSTRIES: IndustryItem[] = [
     id: 'other-industries',
     name: 'Others',
     category: 'Custom Staffing',
-    description: 'Tailored cross-sector talent solutions shaped around specialized client requirements.',
+    description: 'Tailored cross sector talent solutions shaped around specialized client requirements.',
     overview:
-      'Not every recruitment mandate fits neatly into a single category. When clients need niche technicians, seasonal project teams, administrative support, aviation ground staff, or emerging-sector roles, Dikshya Overseas builds a customized sourcing, screening, and deployment campaign tailored strictly to the employer’s job descriptions and timelines.',
+      'Not every recruitment mandate fits neatly into a single category. When clients need niche technicians, seasonal project teams, administrative support, aviation ground staff, or emerging sector roles, Dikshya Overseas builds a customized sourcing, screening, and deployment campaign tailored strictly to the employer’s job descriptions and timelines.',
     keyRoles: [
       'Administrative & Office Support',
       'Sales & Customer Service Teams',
@@ -743,13 +743,13 @@ export const INDUSTRIES: IndustryItem[] = [
       'Cleaning & Support Services',
       'Textile & Garment Operators',
       'Automotive Service Technicians',
-      'Custom Project-Based Roles',
+      'Custom Project Based Roles',
     ],
     readinessPoints: [
-      'Dedicated role-profiling consultation to define exact candidate criteria.',
-      'Targeted multi-channel sourcing from our active database and new outreach.',
-      'Client-led online or in-person interviews scheduled from Kathmandu.',
-      'End-to-end compliance, orientation, visa stamping, and post-deployment care.',
+      'Dedicated role profiling consultation to define exact candidate criteria.',
+      'Targeted multi channel sourcing from our active database and new outreach.',
+      'Client led online or in person interviews scheduled from Kathmandu.',
+      'End to end compliance, orientation, visa stamping, and post deployment care.',
     ],
     marketIds: ['saudi-arabia', 'uae', 'qatar', 'oman', 'bahrain', 'kuwait', 'malaysia'],
     image: '/images/service-talent.jpg',
@@ -767,7 +767,7 @@ export const DESTINATIONS: DestinationItem[] = [
     coordinates: [46.6753, 24.7136],
     regionLabel: 'Gulf Cooperation Council · 38+ Clients',
     description:
-      'Our largest partner network across the Kingdom—spanning hospitality (Hilton, Crowne Plaza, InterContinental), food & retail, contracting, logistics, and industrial maintenance.',
+      'Our largest partner network across the Kingdom, spanning hospitality (Hilton, Crowne Plaza, InterContinental), food & retail, contracting, logistics, and industrial maintenance.',
     keySectors: ['Construction & Contracting', 'Hospitality', 'FMCG', 'Operation & Maintenance'],
     image: '/images/dest-saudi.jpg',
   },
@@ -872,14 +872,14 @@ export const RECRUITMENT_PROCESS: ProcessStage[] = [
     subtitle: 'Selection',
     title: 'Interview & Skill Assessment',
     description:
-      'Shortlisted candidates participate in client interviews and practical trade tests to evaluate their qualifications, experience and job-specific skills.',
+      'Shortlisted candidates participate in client interviews and practical trade tests to evaluate their qualifications, experience and job specific skills.',
   },
   {
     step: '04',
     subtitle: 'Preparation',
     title: 'Orientation & Medical Clearance',
     description:
-      'Selected candidates receive pre-departure orientation covering workplace expectations, compensation, benefits and destination-country regulations, followed by medical examinations and police clearance.',
+      'Selected candidates receive pre departure orientation covering workplace expectations, compensation, benefits and destination country regulations, followed by medical examinations and police clearance.',
   },
   {
     step: '05',
@@ -891,7 +891,7 @@ export const RECRUITMENT_PROCESS: ProcessStage[] = [
   {
     step: '06',
     subtitle: 'Deployment & Support',
-    title: 'Departure & Post-Deployment Support',
+    title: 'Departure & Post Deployment Support',
     description:
       'Once all procedures are completed, candidates depart for their overseas employment. We continue providing support and coordination to both clients and candidates after deployment.',
   },
@@ -918,7 +918,7 @@ export const WHY_PILLARS: PillarItem[] = [
     number: '03',
     title: 'Wide Network Throughout Nepal',
     description:
-      'Broad reach combining our central database, trusted sub-agencies, university outreach, and remote-area campaigns.',
+      'Broad reach combining our central database, trusted sub agencies, university outreach, and remote area campaigns.',
   },
   {
     id: 'team',
@@ -946,12 +946,12 @@ export const WHY_PILLARS: PillarItem[] = [
     number: '07',
     title: 'Proactive Troubleshooting',
     description:
-      'Dedicated problem-solving both during the hiring phase and throughout the post-deployment contract period.',
+      'Dedicated problem solving both during the hiring phase and throughout the post deployment contract period.',
   },
   {
     id: 'commitment',
     number: '08',
-    title: 'Long-Term Commitment',
+    title: 'Long Term Commitment',
     description:
       'Standing by our responsibilities to both partner organizations and deployed candidates well beyond departure.',
   },
@@ -965,7 +965,7 @@ export const WHY_PILLARS: PillarItem[] = [
   {
     id: 'pricing',
     number: '10',
-    title: 'Transparent Pricing — No Hidden Cost',
+    title: 'Transparent Pricing: No Hidden Cost',
     description:
       'What you see is what you pay. Clear, ethical compliance and complete financial transparency across every engagement.',
   },

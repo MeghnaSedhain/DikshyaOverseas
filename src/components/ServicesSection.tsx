@@ -57,7 +57,7 @@ export default function ServicesSection({ showHeader = true }: { showHeader?: bo
         {showHeader && (
           <div className="max-w-3xl pb-16 sm:pb-24 border-b border-[#E5E5E3]">
             <div className="mb-5">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#E31E24]">
+              <span className="text-[13px] sm:text-[14px] font-semibold uppercase tracking-[0.24em] text-[#E31E24]">
                 Our Services
               </span>
             </div>

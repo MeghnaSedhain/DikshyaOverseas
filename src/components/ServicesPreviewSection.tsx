@@ -24,7 +24,7 @@ export default function ServicesPreviewSection() {
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-10">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between mb-14">
           <div className="max-w-2xl">
-            <span className="block mb-4 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#E31E24]">
+            <span className="block mb-4 text-[13px] sm:text-[14px] font-semibold uppercase tracking-[0.24em] text-[#E31E24]">
               Our Services
             </span>
             <WordReveal

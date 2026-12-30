@@ -257,7 +257,7 @@ export default function ContactSection() {
           <div className="lg:col-span-5 space-y-6 sm:space-y-8 min-w-0">
             <div>
               <div className="mb-4 sm:mb-5">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#E31E24]">
+                <span className="text-[13px] sm:text-[14px] font-semibold uppercase tracking-[0.24em] text-[#E31E24]">
                   Direct Channels
                 </span>
               </div>

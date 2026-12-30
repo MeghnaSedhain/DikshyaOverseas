@@ -67,7 +67,7 @@ export default function ProcessTimelineSection({ showHeader = true }: { showHead
               <div className="lg:col-span-7 max-w-2xl">
                 <SectionFade>
                   <div className="mb-5">
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#F05A5F]">
+                    <span className="text-[13px] sm:text-[14px] font-semibold uppercase tracking-[0.24em] text-[#F05A5F]">
                       Our Process
                     </span>
                   </div>
@@ -79,8 +79,8 @@ export default function ProcessTimelineSection({ showHeader = true }: { showHead
                 />
                 <SectionFade delay={0.12}>
                   <p className="mt-5 text-base sm:text-lg leading-relaxed text-[#ADAAA6]">
-                    A structured, transparent six-stage journey from initial client consultation
-                    through post-deployment support.
+                    A structured, transparent six stage journey from initial client consultation
+                    through post deployment support.
                   </p>
                 </SectionFade>
               </div>

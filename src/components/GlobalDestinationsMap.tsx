@@ -87,7 +87,7 @@ export default function GlobalDestinationsMap({ showHeader = true }: { showHeade
           <div className="max-w-3xl mb-10 sm:mb-16">
             <SectionFade>
               <div className="mb-5">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#F05A5F]">
+                <span className="text-[13px] sm:text-[14px] font-semibold uppercase tracking-[0.24em] text-[#F05A5F]">
                   Global Destinations
                 </span>
               </div>

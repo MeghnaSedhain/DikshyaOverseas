@@ -25,7 +25,7 @@ export default function ClientsAndStatsSection({ showHeader = true }: { showHead
           <div className="text-center max-w-3xl mx-auto mb-14">
             <SectionFade>
               <div className="mb-5">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#E31E24]">
+                <span className="text-[13px] sm:text-[14px] font-semibold uppercase tracking-[0.24em] text-[#E31E24]">
                   Clientele & Partnerships
                 </span>
               </div>
@@ -152,7 +152,7 @@ export default function ClientsAndStatsSection({ showHeader = true }: { showHead
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-10 mt-20 sm:mt-24">
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10 border-b border-[#E5E5E3] pb-6">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#E31E24] mb-2">
+            <p className="text-[12.5px] sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-[#E31E24] mb-2">
               Our Track Record
             </p>
             <h2 className="font-display text-2xl sm:text-3xl font-medium tracking-[-0.025em] text-[#0D0C0C]">

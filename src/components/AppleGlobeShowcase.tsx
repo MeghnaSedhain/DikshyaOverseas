@@ -29,7 +29,7 @@ const GLOBE_STOPS: GlobeStop[] = [
     label: 'Origin · Kathmandu HQ',
     title: 'Precision Talent Begins in Nepal.',
     description:
-      'Licensed under Foreign Employment Licence No. 1691/080/081, our Tilganga Marg headquarters recruits nationwide, conducts practical trade tests, and completes medical, visa, labour approval, and pre-departure orientation before every deployment.',
+      'Licensed under Foreign Employment Licence No. 1691/080/081, our Tilganga Marg headquarters recruits nationwide, conducts practical trade tests, and completes medical, visa, labour approval, and pre departure orientation before every deployment.',
     rotation: [-85.3, -24, 0],
     activeIsos: ['524'],
     coords: COMPANY_INFO.headquartersCoords,
@@ -62,7 +62,7 @@ const GLOBE_STOPS: GlobeStop[] = [
     label: 'Southeast Asia',
     title: 'Malaysia Industrial Hubs.',
     description:
-      'Connecting dependable, pre-screened workers from Nepal with Malaysian employers across modern manufacturing plants, FMCG packaging and warehousing, commercial agriculture, and commercial security services.',
+      'Connecting dependable, pre screened workers from Nepal with Malaysian employers across modern manufacturing plants, FMCG packaging and warehousing, commercial agriculture, and commercial security services.',
     rotation: [-101.7, -8, 0],
     activeIsos: ['458'],
     coords: [101.6869, 3.139],
@@ -246,7 +246,7 @@ export default function AppleGlobeShowcase() {
           {/* Left / Bottom on very compact screens: Dynamic Callout Story synced to Globe Rotation */}
           <div className="order-2 lg:order-1 lg:col-span-5">
             <div className="mb-2 sm:mb-4">
-              <span className="text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.24em] text-[#F05A5F]">
+              <span className="text-[12.5px] sm:text-[14px] font-bold uppercase tracking-[0.24em] text-[#F05A5F]">
                 Global Reach
               </span>
             </div>

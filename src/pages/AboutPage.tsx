@@ -38,7 +38,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About Dikshya Overseas"
         title="Built on Purpose. Guided by People."
-        subtitle="Founded in Kathmandu with a commitment to ethical, transparent international recruitment and long-term global partnerships."
+        subtitle="Founded in Kathmandu with a commitment to ethical, transparent international recruitment and long term global partnerships."
         breadcrumb="About Us"
         backgroundImage="/images/about-story.jpg"
       />

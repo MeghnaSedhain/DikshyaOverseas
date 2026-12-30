@@ -152,7 +152,7 @@ export default function HeroSection() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.78, delay: 0.66, ease: APPLE_EASE }}
-              className="mt-5 mx-auto sm:mx-0 max-w-xl text-center sm:text-left text-[15.5px] sm:text-[17px] font-normal leading-[1.68] tracking-[0.005em] text-white/85 [text-shadow:0_2px_18px_rgba(0,0,0,0.6)]"
+              className="mt-5 mx-auto sm:mx-0 max-w-xl text-justify [text-align-last:left] [text-justify:inter-word] text-[15.5px] sm:text-[17px] font-normal leading-[1.68] tracking-[0.005em] text-white/85 [text-shadow:0_2px_18px_rgba(0,0,0,0.6)]"
             >
               Connecting skilled professionals from Nepal with trusted international employers across the GCC and Malaysia.
             </motion.p>

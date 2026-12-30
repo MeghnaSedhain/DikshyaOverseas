@@ -19,7 +19,7 @@ export default function ServicesPage() {
       <PageHero
         eyebrow="What We Do"
         title="Recruitment, Sourcing & Training Under One Roof."
-        subtitle="End-to-end human resources solutions designed to streamline international hiring and prepare professionals for tomorrow's opportunities."
+        subtitle="End to end human resources solutions designed to streamline international hiring and prepare professionals for tomorrow's opportunities."
         breadcrumb="Services"
         backgroundImage="/images/service-recruitment.jpg"
       />

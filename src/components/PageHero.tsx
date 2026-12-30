@@ -70,7 +70,7 @@ export default function PageHero({
             className="max-w-3xl"
           >
             <div className="mb-4">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#F05A5F]">
+              <span className="text-[13px] sm:text-[14px] font-semibold uppercase tracking-[0.24em] text-[#F05A5F]">
                 {eyebrow}
               </span>
             </div>

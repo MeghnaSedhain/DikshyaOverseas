@@ -49,7 +49,7 @@ export default function IndustryDetailPage() {
             <span className="text-[#E6E4E1] break-words">{industry.name}</span>
           </nav>
 
-          <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#F05A5F] mb-4">
+          <p className="text-[13px] sm:text-[14px] font-semibold uppercase tracking-[0.24em] text-[#F05A5F] mb-4">
             Sector {sectorNumber} · {industry.category}
           </p>
           <h1 className="font-display text-[clamp(2.4rem,5.2vw,4.35rem)] font-medium leading-[1.03] tracking-[-0.035em] text-white">
@@ -66,7 +66,7 @@ export default function IndustryDetailPage() {
         <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-10 space-y-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             <div className="lg:col-span-6 space-y-6">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#E31E24]">
+              <p className="text-[13px] sm:text-[14px] font-semibold uppercase tracking-[0.24em] text-[#E31E24]">
                 Sector Overview
               </p>
               <h2 className="font-display text-3xl sm:text-4xl font-medium leading-tight tracking-[-0.03em]">
@@ -76,7 +76,7 @@ export default function IndustryDetailPage() {
                 {industry.overview}
               </p>
               <p className="text-sm leading-[1.7] text-[#63605E]">
-                Every deployment is managed end-to-end by {COMPANY_INFO.legalName} from Kathmandu
+                Every deployment is managed end to end by {COMPANY_INFO.legalName} from Kathmandu
                 under Department of Foreign Employment Licence No. {COMPANY_INFO.licenceNo}.
               </p>
 
@@ -120,7 +120,7 @@ export default function IndustryDetailPage() {
 
           {/* Key Roles Recruited */}
           <div className="border-t border-[#E5E5E3] pt-14">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#E31E24] mb-3">
+            <p className="text-[13px] sm:text-[14px] font-semibold uppercase tracking-[0.24em] text-[#E31E24] mb-3">
               Talent Profiles
             </p>
             <h2 className="font-display text-2xl sm:text-3xl font-medium tracking-[-0.025em] text-[#0D0C0C] mb-8">
@@ -148,11 +148,11 @@ export default function IndustryDetailPage() {
         <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-7 space-y-6">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#E31E24]">
+              <p className="text-[13px] sm:text-[14px] font-semibold uppercase tracking-[0.24em] text-[#E31E24]">
                 Quality & Readiness
               </p>
               <h2 className="font-display text-2xl sm:text-3xl font-medium tracking-[-0.025em] text-[#0D0C0C]">
-                Screening & Pre-Departure Standards
+                Screening & Pre Departure Standards
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                 {industry.readinessPoints.map((point) => (
@@ -170,7 +170,7 @@ export default function IndustryDetailPage() {
             </div>
 
             <div className="lg:col-span-5 space-y-6">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#E31E24]">
+              <p className="text-[13px] sm:text-[14px] font-semibold uppercase tracking-[0.24em] text-[#E31E24]">
                 Active Corridors
               </p>
               <h2 className="font-display text-2xl sm:text-3xl font-medium tracking-[-0.025em] text-[#0D0C0C]">

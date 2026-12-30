@@ -30,6 +30,9 @@
     font-weight: 400;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    -webkit-hyphens: none;
+    hyphens: none;
+    word-break: normal;
     scroll-behavior: auto;
     overflow-x: clip;
   }
@@ -40,6 +43,9 @@
     color: #1e1d1c;
     font-family: var(--font-sans);
     font-weight: 400;
+    -webkit-hyphens: none;
+    hyphens: none;
+    word-break: normal;
   }
 
   h1, h2, .font-display, .font-hero {
@@ -59,8 +65,11 @@
 
   p {
     text-align: justify;
-    -webkit-hyphens: auto;
-    hyphens: auto;
+    text-align-last: left;
+    text-justify: inter-word;
+    -webkit-hyphens: none;
+    hyphens: none;
+    word-break: normal;
   }
 }
 
