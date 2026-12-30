@@ -6,7 +6,6 @@ import { feature } from 'topojson-client';
 import type { Topology, GeometryCollection } from 'topojson-specification';
 import type { Feature, Geometry } from 'geojson';
 import worldAtlas from 'world-atlas/countries-110m.json';
-import { Rotate3D } from 'lucide-react';
 import { COMPANY_INFO, DESTINATIONS } from '../data/siteData';
 import { APPLE_EASE } from './MotionPrimitives';
 
@@ -77,7 +76,8 @@ function lerp(a: number, b: number, t: number) {
 /**
  * Apple AirPods-style pinned 3D scroll-rotating Orthographic Globe.
  * Scrolling smoothly rotates the real Earth across Nepal, GCC, and Malaysia,
- * revealing every destination angle and callout. Also supports direct drag-to-spin!
+ * revealing every destination angle and callout. Supports drag-to-spin without
+ * trapping vertical touch scrolling on mobile screens.
  */
 export default function AppleGlobeShowcase() {
   const navigate = useNavigate();
@@ -85,7 +85,13 @@ export default function AppleGlobeShowcase() {
   const [scrollProg, setScrollProg] = useState(0);
   const [dragOffset, setDragOffset] = useState<[number, number]>([0, 0]);
   const [isDragging, setIsDragging] = useState(false);
-  const dragStartRef = useRef<{ x: number; y: number; base: [number, number] } | null>(null);
+  const dragStartRef = useRef<{
+    x: number;
+    y: number;
+    base: [number, number];
+    lockedAxis: 'x' | 'y' | null;
+    pointerType: string;
+  } | null>(null);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -96,7 +102,7 @@ export default function AppleGlobeShowcase() {
     setScrollProg(latest);
   });
 
-  // Reset subtle drag offset when user scrolls to a new major stop
+  // Reset subtle drag offset when user finishes interacting
   useEffect(() => {
     if (!isDragging && (dragOffset[0] !== 0 || dragOffset[1] !== 0)) {
       const timer = window.setTimeout(() => {
@@ -111,7 +117,6 @@ export default function AppleGlobeShowcase() {
   const scaled = Math.max(0, Math.min(maxIdx, scrollProg * maxIdx));
   const segIdx = Math.min(Math.floor(scaled), maxIdx - 1);
   const segT = scaled - segIdx;
-  // Smoothstep easing for silky rotational inertia
   const easedT = segT * segT * (3 - 2 * segT);
 
   const baseLon = lerp(GLOBE_STOPS[segIdx].rotation[0], GLOBE_STOPS[segIdx + 1].rotation[0], easedT);
@@ -120,6 +125,20 @@ export default function AppleGlobeShowcase() {
 
   const activeStopIndex = Math.round(scaled);
   const activeStop = GLOBE_STOPS[activeStopIndex];
+
+  const jumpToStop = (index: number) => {
+    if (!sectionRef.current) return;
+    const rect = sectionRef.current.getBoundingClientRect();
+    const sectionTop = window.scrollY + rect.top;
+    const scrollableDistance = Math.max(0, sectionRef.current.offsetHeight - window.innerHeight);
+    const targetY = sectionTop + (index / maxIdx) * scrollableDistance;
+    const lenis = (window as unknown as { __lenis?: { scrollTo?: (y: number) => void } }).__lenis;
+    if (lenis?.scrollTo) {
+      lenis.scrollTo(targetY);
+    } else {
+      window.scrollTo({ top: targetY, behavior: 'smooth' });
+    }
+  };
 
   const countries = useMemo(() => {
     const topo = worldAtlas as unknown as Topology<{ countries: GeometryCollection }>;
@@ -143,7 +162,6 @@ export default function AppleGlobeShowcase() {
   const spherePath = pathGen({ type: 'Sphere' }) ?? '';
   const graticulePath = pathGen(graticule) ?? '';
 
-  // Compute arc paths on the visible front hemisphere
   const arcs = useMemo(() => {
     return DESTINATIONS.map((dest) => {
       const line: Geometry = {
@@ -156,18 +174,51 @@ export default function AppleGlobeShowcase() {
   }, [pathGen, activeStop.activeIsos]);
 
   const handlePointerDown = (e: React.PointerEvent<SVGSVGElement>) => {
-    e.currentTarget.setPointerCapture(e.pointerId);
-    setIsDragging(true);
-    dragStartRef.current = { x: e.clientX, y: e.clientY, base: dragOffset };
+    if (e.pointerType === 'mouse') {
+      e.currentTarget.setPointerCapture(e.pointerId);
+      setIsDragging(true);
+    }
+    dragStartRef.current = {
+      x: e.clientX,
+      y: e.clientY,
+      base: dragOffset,
+      lockedAxis: e.pointerType === 'mouse' ? 'x' : null,
+      pointerType: e.pointerType,
+    };
   };
 
   const handlePointerMove = (e: React.PointerEvent<SVGSVGElement>) => {
-    if (!isDragging || !dragStartRef.current) return;
-    const dx = (e.clientX - dragStartRef.current.x) * 0.35;
-    const dy = -(e.clientY - dragStartRef.current.y) * 0.35;
+    const start = dragStartRef.current;
+    if (!start) return;
+
+    const rawDx = e.clientX - start.x;
+    const rawDy = e.clientY - start.y;
+
+    // On touch pointers, allow vertical page scrolling unless the gesture is clearly horizontal
+    if (start.pointerType !== 'mouse' && start.lockedAxis === null) {
+      if (Math.abs(rawDx) < 8 && Math.abs(rawDy) < 8) return;
+      if (Math.abs(rawDy) > Math.abs(rawDx)) {
+        start.lockedAxis = 'y';
+        dragStartRef.current = null;
+        setIsDragging(false);
+        return;
+      }
+      start.lockedAxis = 'x';
+      try {
+        e.currentTarget.setPointerCapture(e.pointerId);
+      } catch {
+        // ignore if pointer already released
+      }
+      setIsDragging(true);
+    }
+
+    if (start.lockedAxis !== 'x') return;
+
+    const dx = rawDx * 0.35;
+    const dy = -rawDy * 0.35;
     setDragOffset([
-      Math.max(-180, Math.min(180, dragStartRef.current.base[0] + dx)),
-      Math.max(-45, Math.min(45, dragStartRef.current.base[1] + dy)),
+      Math.max(-180, Math.min(180, start.base[0] + dx)),
+      Math.max(-45, Math.min(45, start.base[1] + dy)),
     ]);
   };
 
@@ -181,22 +232,21 @@ export default function AppleGlobeShowcase() {
       id="destinations"
       ref={sectionRef}
       data-nav-theme="dark"
-      className="relative bg-[#0D0C0C] text-white"
-      style={{ height: '270vh' }}
+      className="relative bg-[#0D0C0C] text-white h-[230vh] sm:h-[260vh] lg:h-[270vh]"
     >
       {/* Pinned Sticky Apple-Style 3D Stage */}
-      <div className="sticky top-0 flex h-screen w-full items-center overflow-hidden">
+      <div className="sticky top-0 flex h-[100svh] w-full items-center overflow-hidden">
         {/* Subtle crimson atmosphere */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_68%_50%,rgba(227,30,36,0.13),transparent_55%)]"
         />
 
-        <div className="relative z-10 mx-auto grid w-full max-w-[1400px] grid-cols-1 items-center gap-8 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:px-10 pt-16">
-          {/* Left: Dynamic Callout Story synced to Globe Rotation */}
-          <div className="lg:col-span-5">
-            <div className="mb-4">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#F05A5F]">
+        <div className="relative z-10 mx-auto grid w-full max-w-[1400px] grid-cols-1 items-center gap-4 sm:gap-7 px-4 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:px-10 pt-16 pb-3 sm:pt-20">
+          {/* Left / Bottom on very compact screens: Dynamic Callout Story synced to Globe Rotation */}
+          <div className="order-2 lg:order-1 lg:col-span-5">
+            <div className="mb-2 sm:mb-4">
+              <span className="text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.24em] text-[#F05A5F]">
                 Global Reach
               </span>
             </div>
@@ -204,61 +254,68 @@ export default function AppleGlobeShowcase() {
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeStop.id}
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -12 }}
-                transition={{ duration: 0.38, ease: APPLE_EASE }}
-                className="min-h-[240px] sm:min-h-[250px]"
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.34, ease: APPLE_EASE }}
+                className="min-h-[148px] sm:min-h-[210px] lg:min-h-[245px]"
               >
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D4D2CF] mb-2">
+                <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-[#D4D2CF] mb-1.5 sm:mb-2">
                   {activeStop.step} / 0{GLOBE_STOPS.length} · {activeStop.label}
                 </p>
-                <h2 className="font-display text-[clamp(2rem,4vw,3.4rem)] font-medium leading-[1.06] tracking-[-0.03em] text-white">
+                <h2 className="font-display text-[clamp(1.5rem,4.2vw,3.4rem)] font-medium leading-[1.08] tracking-[-0.03em] text-white">
                   {activeStop.title}
                 </h2>
-                <p className="mt-4 text-[15.5px] leading-[1.68] text-[#ADAAA6] max-w-lg">
+                <p className="mt-2.5 sm:mt-4 text-[13.5px] sm:text-[15.5px] leading-[1.6] sm:leading-[1.68] text-[#ADAAA6] max-w-lg">
                   {activeStop.description}
                 </p>
               </motion.div>
             </AnimatePresence>
 
-            {/* Progress Dots / Steps */}
-            <div className="mt-6 flex items-center gap-2.5">
+            {/* Interactive Step Selector Dots / Buttons */}
+            <div className="mt-3 sm:mt-6 flex items-center gap-2" role="tablist" aria-label="Globe corridors">
               {GLOBE_STOPS.map((stop, idx) => (
-                <div
+                <button
                   key={stop.id}
-                  className={`h-1 rounded-full transition-all duration-400 ${
-                    idx === activeStopIndex ? 'w-10 bg-[#E31E24]' : 'w-4 bg-white/20'
-                  }`}
-                />
+                  type="button"
+                  onClick={() => jumpToStop(idx)}
+                  aria-label={`View corridor ${stop.step}: ${stop.title}`}
+                  aria-selected={idx === activeStopIndex}
+                  role="tab"
+                  className="group py-2 cursor-pointer"
+                >
+                  <span
+                    className={`block h-1.5 rounded-full transition-all duration-300 ${
+                      idx === activeStopIndex
+                        ? 'w-9 sm:w-10 bg-[#E31E24]'
+                        : 'w-4 sm:w-5 bg-white/25 group-hover:bg-white/45'
+                    }`}
+                  />
+                </button>
               ))}
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="mt-3.5 sm:mt-7 flex flex-wrap items-center gap-3 sm:gap-4">
               <button
                 type="button"
                 onClick={() => navigate('/destinations')}
-                className="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#0D0C0C] transition-all hover:bg-[#E31E24] hover:text-white cursor-pointer"
+                className="group inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 sm:px-6 sm:py-3 text-xs sm:text-sm font-semibold text-[#0D0C0C] transition-all hover:bg-[#E31E24] hover:text-white cursor-pointer"
               >
                 Explore All 7 Countries
               </button>
-              <span className="inline-flex items-center gap-1.5 text-xs text-[#999592]">
-                <Rotate3D className="h-4 w-4 text-[#E31E24]" />
-                Scroll or drag globe to spin
-              </span>
             </div>
           </div>
 
-          {/* Right: Interactive 3D Rotating Orthographic Globe */}
-          <div className="lg:col-span-7 flex items-center justify-center">
-            <div className="relative w-full max-w-[420px] sm:max-w-[500px] lg:max-w-[560px] aspect-square">
+          {/* Right / Top on mobile: Interactive 3D Rotating Orthographic Globe */}
+          <div className="order-1 lg:order-2 lg:col-span-7 flex items-center justify-center">
+            <div className="relative w-full max-w-[215px] min-[380px]:max-w-[245px] min-[430px]:max-w-[275px] sm:max-w-[360px] lg:max-w-[540px] xl:max-w-[560px] aspect-square">
               <svg
                 viewBox={`0 0 ${GLOBE_SIZE} ${GLOBE_SIZE}`}
                 onPointerDown={handlePointerDown}
                 onPointerMove={handlePointerMove}
                 onPointerUp={handlePointerUp}
                 onPointerCancel={handlePointerUp}
-                className={`h-full w-full select-none touch-none ${
+                className={`h-full w-full select-none touch-pan-y ${
                   isDragging ? 'cursor-grabbing' : 'cursor-grab'
                 }`}
                 role="img"

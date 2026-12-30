@@ -82,25 +82,6 @@ export interface ClientLogo {
   website?: string;
 }
 
-export interface NewsSectionBlock {
-  heading?: string;
-  paragraphs?: string[];
-  bullets?: string[];
-}
-
-export interface NewsArticle {
-  id: string;
-  slug: string;
-  category: string;
-  date: string;
-  title: string;
-  excerpt: string;
-  body: string[];
-  sections?: NewsSectionBlock[];
-  image: string;
-  featured?: boolean;
-}
-
 export interface VerifiedStat {
   id: string;
   value?: number;
@@ -138,7 +119,7 @@ export const COMPANY_INFO = {
   mapsUrl:
     'https://www.google.com/maps/search/?api=1&query=Dikshya+Overseas+Pvt.+Ltd.,+Tilganga+Marg,+Kathmandu&query_place_id=ChIJ_6R9XgAZ6zkRSzVCHLOKXDo',
   mapsEmbedUrl:
-    'https://maps.google.com/maps?q=27.7055678,85.3511611+(Dikshya+Overseas+Pvt.+Ltd.)&t=&z=17&ie=UTF8&iwloc=B&output=embed',
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1766.22!2d85.3511611!3d27.7055678!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb19005e7da4ff%3A0x3a5c8ab31c42354b!2sDikshya%20Overseas%20Pvt.%20Ltd.!5e0!3m2!1sen!2snp!4v1735450000000!5m2!1sen!2snp',
   registrationNo: '334010/080/081',
   panNo: '621114780',
   licenceNo: '1691/080/081',
@@ -1068,140 +1049,4 @@ export const PARTNERSHIP_REGIONS = [
   'Oman · Hospitality & Industrial',
   'Kuwait · Energy & Commercial Partners',
   'Qatar · GCC Growth Corridors',
-];
-
-export const NEWS_ARTICLES: NewsArticle[] = [
-  {
-    id: 'do-vision-2024',
-    slug: 'do-vision-creating-sustainable-growth-and-opportunities-for-all',
-    category: 'Blog',
-    date: 'May 27, 2024',
-    title: 'DO Vision: Creating Sustainable Growth and Opportunities for All',
-    excerpt:
-      'Exploring Vision 2030’s roadmap to economic diversification, innovation, social development, sustainability, and the growing demand for skilled international talent across the Kingdom.',
-    body: [
-      'In a bold and comprehensive move, Vision 2030 unveils a strategic roadmap designed to propel the Kingdom towards a vibrant and diversified economy, fostering innovation, empowering its citizens, and creating a thriving society. This ambitious initiative aims to reduce dependence on oil and pave the way for sustainable growth and prosperity.',
-      'Diversifying the Economic Landscape: At the core of Vision 2030 is broadening the economic base into non-oil industries such as manufacturing, tourism, technology, and renewable energy. Supported by the Public Investment Fund (PIF), with $620 billion in assets, investments are flowing rapidly into strategic infrastructure and sustainable development projects.',
-      'Fostering Innovation and Entrepreneurship: Through initiatives like Misk Innovation, startups, incubators, and investments in AI, IoT, and blockchain, the ecosystem is driving digital transformation across every major sector.',
-      'Empowering Citizens and Social Development: Vision 2030 expands workforce participation, healthcare, education, recreational facilities, and world-class sustainable urban infrastructure.',
-      'Embracing Sustainability: Renewable energy projects—solar and wind—alongside green construction, transportation, and smart city initiatives underscore a growing commitment to environmental responsibility.',
-      'Challenges and Opportunities: One of the primary requirements is building a skilled and adaptable workforce capable of driving diversified growth. Investing in vocational training, global talent partnerships, and international collaboration unlocks immense opportunity across the region.',
-      'Conclusion: By diversifying its economy, fostering innovation, and embracing sustainability, Vision 2030 paves the way for sustainable growth and prosperity—creating enduring opportunities for capable professionals and international partners.',
-    ],
-    image: '/images/about-story.jpg',
-    featured: true,
-    sections: [
-      {
-        paragraphs: [
-          'In a bold and comprehensive move, it has unveiled the Vision 2030, a strategic roadmap designed to propel the Kingdom towards a vibrant and diversified economy, fostering innovation, empowering its citizens, and creating a thriving society. This ambitious initiative represents a pivotal shift in the nation’s trajectory, aiming to reduce its dependence on oil and pave the way for sustainable growth and prosperity.',
-        ],
-      },
-      {
-        heading: 'Diversifying the Economic Landscape',
-        paragraphs: [
-          'At the core of Vision 2030 lies the goal of diversifying the economy, which has historically been heavily reliant on the oil and gas sector. By broadening its economic base, the Kingdom seeks to unlock new avenues for growth, create employment opportunities, and enhance its global competitiveness.',
-          'One of the key pillars of this diversification strategy is the development of non-oil industries, such as manufacturing, tourism, technology, and renewable energy. The government has implemented various initiatives to attract foreign investment, promote entrepreneurship, and nurture homegrown talent in these sectors.',
-          'The establishment of the Public Investment Fund (PIF), a sovereign wealth fund with a staggering $620 billion in assets, plays a pivotal role in driving this economic transformation. The PIF is actively investing in strategic sectors, both domestically and internationally, with a focus on technology, infrastructure, and sustainable development projects.',
-        ],
-        bullets: [
-          'Reducing dependence on oil and gas sector',
-          'Developing non-oil industries: manufacturing, tourism, technology, renewable energy',
-          'Attracting foreign investment and nurturing local talent',
-          'Establishing Public Investment Fund (PIF) to drive economic transformation',
-        ],
-      },
-      {
-        heading: 'Fostering Innovation and Entrepreneurship',
-        paragraphs: [
-          'Innovation is a central theme in the Vision 2030, as the Kingdom recognizes the importance of nurturing a vibrant ecosystem that encourages creativity, technological advancements, and entrepreneurial spirit. The government has launched several initiatives to support startups, incubators, and accelerators, providing access to funding, mentorship, and networking opportunities.',
-          'One notable example is the Misk Innovation Initiative, a non-profit organization dedicated to empowering the youth and fostering a culture of innovation. Through various programs, such as the Misk Grand Challenges and the Misk Global Forum, the initiative aims to cultivate a new generation of innovative thinkers and problem-solvers.',
-          'Additionally, the Kingdom is investing heavily in developing its digital infrastructure, embracing emerging technologies like artificial intelligence, the Internet of Things, and blockchain. By leveraging these cutting-edge technologies, the main aim is to enhance its competitiveness, streamline processes, and drive digital transformation across various sectors.',
-        ],
-        bullets: [
-          'Nurturing a vibrant ecosystem for creativity and innovation',
-          'Supporting startups, incubators, and accelerators',
-          'Initiatives like Misk Innovation and Grand Challenges',
-          'Investing in digital infrastructure and emerging technologies',
-        ],
-      },
-      {
-        heading: 'Empowering Citizens and Promoting Social Development',
-        paragraphs: [
-          'Vision 2030 extends beyond economic objectives and places a strong emphasis on social development and the empowerment of citizens. The plan recognizes the importance of investing in human capital, promoting gender equality, and creating a vibrant and inclusive society.',
-          'One of the key initiatives in this realm is the expansion of women’s rights and opportunities. The Kingdom has taken significant strides in recent years, lifting the ban on women driving, allowing them to travel without a male guardian’s permission, and increasing their participation in the workforce.',
-          'Furthermore, Vision 2030 aims to enhance the quality of life for citizens by investing in healthcare, education, and recreational facilities. The development of world-class infrastructure, sustainable cities, and cultural attractions is a top priority, aiming to create a diverse and enriching environment for both citizens and visitors alike.',
-        ],
-        bullets: [
-          'Expanding women’s rights and workforce participation',
-          'Investing in healthcare, education, and recreational facilities',
-          'Developing world-class infrastructure and sustainable cities',
-          'Promoting a vibrant and inclusive society',
-        ],
-      },
-      {
-        heading: 'Embracing Sustainability and Environmental Responsibility',
-        paragraphs: [
-          'As the world grapples with the challenges of climate change and diminishing natural resources, Vision 2030 acknowledges the importance of embracing sustainability and environmental responsibility. The Kingdom is actively pursuing renewable energy projects, such as solar and wind power initiatives, to reduce its carbon footprint and diversify its energy mix.',
-          'Additionally, the government has launched initiatives to promote sustainable practices in various sectors, including construction, transportation, and waste management. The development of smart cities, featuring energy-efficient buildings, integrated public transportation systems, and sustainable waste management solutions, is a key focus area.',
-        ],
-        bullets: [
-          'Pursuing renewable energy projects (solar, wind)',
-          'Promoting sustainable practices across sectors',
-          'Developing smart cities with energy-efficient buildings and integrated transportation',
-        ],
-      },
-      {
-        heading: 'Challenges and Opportunities',
-        paragraphs: [
-          'While Vision 2030 presents numerous opportunities for growth and progress, it also faces several challenges that must be addressed to ensure its successful implementation.',
-          'One of the primary challenges is the need for a skilled and adaptable workforce capable of driving innovation and contributing to the diversified economy. To address this, the Kingdom is investing in education and vocational training programs, as well as attracting talent from around the globe.',
-          'Another challenge lies in the cultural shift required to embrace the changes brought about by Vision 2030. Overcoming deeply rooted societal norms and fostering an environment that encourages entrepreneurship, creativity, and social inclusivity will require sustained efforts and a gradual transformation.',
-          'Despite these challenges, the opportunities presented by Vision 2030 are immense. The Kingdom’s strategic location, vast resources, and ambitious plans have the potential to position it as a hub for innovation, trade, and cultural exchange in the region and beyond.',
-          'The implementation of Vision 2030 has already begun to attract foreign investment and partnerships, as global companies and investors recognize the immense potential of the market. Furthermore, the initiative has sparked a wave of entrepreneurship and innovation among the youth, who are eager to contribute to their nation’s growth and development.',
-        ],
-        bullets: [
-          'Building a skilled and adaptable workforce',
-          'Overcoming cultural barriers and fostering societal shift',
-          'Attracting foreign investment and global partnerships',
-          'Positioning as a regional hub for innovation and trade',
-        ],
-      },
-      {
-        heading: 'Conclusion',
-        paragraphs: [
-          'Vision 2030 represents a bold and transformative agenda that seeks to reshape the Kingdom’s economic, social, and environmental landscape. By diversifying its economy, fostering innovation, empowering its citizens, and embracing sustainability, it is paving the way for sustainable growth and prosperity.',
-          'While the journey ahead is not without challenges, the opportunities presented by Vision 2030 are vast and exciting. As the Kingdom embarks on this ambitious path, the world watches with keen interest, eager to witness the realization of a vibrant, prosperous, and inclusive society that contributes to the global community’s progress and well-being.',
-        ],
-      },
-    ],
-  },
-  {
-    id: 'ethical-recruitment-framework',
-    slug: 'transparent-pricing-and-compliance',
-    category: 'Standards',
-    date: 'Why Us',
-    title: 'Transparent Pricing: What You See Is What You Pay',
-    excerpt:
-      'Backed by official Foreign Employment Business Licence No. 1691/080/081, Dikshya Overseas upholds complete compliance and zero hidden fees across every placement.',
-    body: [
-      'Dikshya Overseas Pvt. Ltd. is registered under the Office of the Company Registrar (Reg. No. 334010/080/081), PAN 621114780, and holds Foreign Employment Business Licence No. 1691/080/081 issued by the Department of Foreign Employment, Nepal.',
-      'Our transparent pricing model eliminates hidden costs—giving employers and candidates clarity, confidence, and accountability from initial approach through post-deployment support.',
-      'This commitment to integrity, excellence, and open communication underpins our 95% client satisfaction rate.',
-    ],
-    image: '/images/service-recruitment.jpg',
-  },
-  {
-    id: 'training-readiness-hub',
-    slug: 'entry-to-training-hub-workforce-readiness',
-    category: 'Training Hub',
-    date: 'Services',
-    title: 'Preparing Tomorrow’s Workforce With the Entry to Training Hub',
-    excerpt:
-      'Hands-on skills development, certification preparation, customized corporate training, career mentorship, and flexible blended learning.',
-    body: [
-      'At Dikshya Overseas, we understand that talent development is a continuous journey. Our Training Hub equips candidates with industry-specific technical skills, soft skills, and leadership preparation.',
-      'Through professional certification preparation, customized corporate training, career guidance, and online/blended learning options, candidates arrive prepared to excel in demanding international environments from day one.',
-    ],
-    image: '/images/service-training.jpg',
-  },
 ];

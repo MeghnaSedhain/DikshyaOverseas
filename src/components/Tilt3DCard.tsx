@@ -43,8 +43,12 @@ export default function Tilt3DCard({
       `radial-gradient(circle at ${x}% ${y}%, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.03) 36%, transparent 68%)`
   );
 
+  const canHoverPointer = () =>
+    typeof window !== 'undefined' &&
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
   const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (prefersReduced || !ref.current) return;
+    if (prefersReduced || !canHoverPointer() || !ref.current) return;
     const rect = ref.current.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width;
     const py = (e.clientY - rect.top) / rect.height;
@@ -55,7 +59,7 @@ export default function Tilt3DCard({
   };
 
   const handleEnter = () => {
-    if (!prefersReduced) setHovering(true);
+    if (!prefersReduced && canHoverPointer()) setHovering(true);
   };
 
   const handleLeave = () => {
@@ -64,8 +68,10 @@ export default function Tilt3DCard({
     rawY.set(0);
   };
 
+  const wrapperClassName = `relative h-full w-full min-w-0 min-h-0 overflow-hidden ${className}`;
+
   if (prefersReduced) {
-    return <div className={className}>{children}</div>;
+    return <div className={wrapperClassName}>{children}</div>;
   }
 
   return (
@@ -75,7 +81,7 @@ export default function Tilt3DCard({
       onMouseEnter={handleEnter}
       onMouseLeave={handleLeave}
       style={{ perspective: 1100 }}
-      className={className}
+      className={wrapperClassName}
     >
       <motion.div
         style={{
@@ -83,7 +89,7 @@ export default function Tilt3DCard({
           rotateY,
           transformStyle: 'preserve-3d',
         }}
-        className="relative h-full w-full will-change-transform"
+        className="relative h-full w-full min-w-0 min-h-0 will-change-transform"
       >
         {children}
 

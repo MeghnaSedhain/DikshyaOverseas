@@ -17,7 +17,7 @@ export default function FinalCtaSection() {
     <section
       ref={ref}
       data-nav-theme="dark"
-      className="relative min-h-[78vh] flex items-center justify-center overflow-hidden bg-[#0D0C0C] text-white"
+      className="relative min-h-[68svh] sm:min-h-[78vh] flex items-center justify-center overflow-hidden bg-[#0D0C0C] text-white"
     >
       {/* Cinematic Background */}
       <motion.div
@@ -37,7 +37,7 @@ export default function FinalCtaSection() {
       <div className="absolute inset-0 bg-gradient-to-b from-[#0D0C0C]/82 via-[#0D0C0C]/58 to-[#0D0C0C]/95" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(227,30,36,0.14),transparent_65%)]" />
 
-      <div className="relative z-10 mx-auto max-w-4xl px-5 sm:px-8 py-28 text-center">
+      <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-8 py-20 sm:py-28 text-center">
         <SectionFade>
           <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.26em] text-[#D4D2CF]">
             Your Future. Our Global Connection.
@@ -47,22 +47,22 @@ export default function FinalCtaSection() {
         <WordReveal
           text="THE NEXT OPPORTUNITY STARTS WITH A CONNECTION."
           as="h2"
-          className="font-display text-[clamp(2.2rem,5.2vw,4.5rem)] font-medium leading-[1.03] tracking-[-0.035em] text-hero-silver"
+          className="font-display text-[clamp(1.9rem,5.2vw,4.5rem)] font-medium leading-[1.06] tracking-[-0.035em] text-hero-silver"
         />
 
         <SectionFade delay={0.28}>
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-9 sm:mt-10 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 sm:gap-4">
             <button
               type="button"
               onClick={() => navigate('/contact')}
-              className="group inline-flex items-center gap-2.5 rounded-full bg-[#E31E24] px-8 py-4 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#C2181E] hover:shadow-[0_14px_36px_-8px_rgba(227,30,36,0.7)] cursor-pointer"
+              className="group inline-flex w-full max-w-[280px] sm:w-auto items-center justify-center gap-2.5 rounded-full bg-[#E31E24] px-8 py-4 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#C2181E] hover:shadow-[0_14px_36px_-8px_rgba(227,30,36,0.7)] cursor-pointer"
             >
               Contact Our Team
             </button>
             <button
               type="button"
               onClick={() => navigate('/services')}
-              className="inline-flex items-center gap-2.5 rounded-full border border-white/30 bg-white/[0.06] px-8 py-4 text-sm font-semibold text-white backdrop-blur-md transition-all duration-300 hover:bg-white hover:text-[#0D0C0C] cursor-pointer"
+              className="inline-flex w-full max-w-[280px] sm:w-auto items-center justify-center gap-2.5 rounded-full border border-white/30 bg-white/[0.06] px-8 py-4 text-sm font-semibold text-white backdrop-blur-md transition-all duration-300 hover:bg-white hover:text-[#0D0C0C] cursor-pointer"
             >
               Explore Our Services
             </button>

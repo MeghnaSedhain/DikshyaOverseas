@@ -24,7 +24,7 @@ export default function PageHero({
   return (
     <section
       data-nav-theme="dark"
-      className="relative overflow-hidden bg-[#0D0C0C] text-white pt-32 pb-20 sm:pt-40 sm:pb-24 border-b border-white/10"
+      className="relative overflow-hidden bg-[#0D0C0C] text-white pt-28 pb-14 sm:pt-36 sm:pb-20 lg:pt-40 lg:pb-24 border-b border-white/10"
     >
       {backgroundImage && (
         <>
@@ -46,14 +46,14 @@ export default function PageHero({
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(227,30,36,0.12),transparent_55%)]"
       />
 
-      <div className="relative z-10 mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-10">
+      <div className="relative z-10 mx-auto max-w-[1400px] px-4 sm:px-8 lg:px-10">
         {/* Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs text-[#999592]">
+        <nav aria-label="Breadcrumb" className="mb-5 sm:mb-6 flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs text-[#999592]">
           <Link to="/" className="hover:text-white transition-colors">
             Home
           </Link>
-          <ChevronRight className="h-3.5 w-3.5 opacity-60" />
-          <span className="text-[#E6E4E1]">{breadcrumb}</span>
+          <ChevronRight className="h-3.5 w-3.5 shrink-0 opacity-60" />
+          <span className="text-[#E6E4E1] break-words">{breadcrumb}</span>
         </nav>
 
         <div
@@ -75,7 +75,7 @@ export default function PageHero({
               </span>
             </div>
 
-            <h1 className="font-display text-[clamp(2.4rem,5.2vw,4.35rem)] font-medium leading-[1.03] tracking-[-0.035em] text-white">
+            <h1 className="font-display text-[clamp(2rem,5.2vw,4.35rem)] font-medium leading-[1.06] tracking-[-0.035em] text-white">
               {title}
             </h1>
 

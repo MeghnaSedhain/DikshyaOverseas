@@ -37,7 +37,7 @@ export default function IndustriesSection({
       id="industries"
       data-nav-theme="dark"
       className={`relative bg-[#0A0909] text-white ${
-        showHeader ? 'py-24 sm:py-32 border-t border-white/[0.06]' : 'py-16 sm:py-24'
+        showHeader ? 'py-16 sm:py-28 lg:py-32 border-t border-white/[0.06]' : 'py-14 sm:py-24'
       } overflow-hidden`}
     >
       {/* Subtle overhead ambient vignette */}
@@ -134,7 +134,9 @@ export default function IndustriesSection({
 
                     <p
                       className={`mt-2 text-xs sm:text-[13px] leading-relaxed text-[#E6E4E1] transition-all duration-400 overflow-hidden ${
-                        isHovered ? 'max-h-20 opacity-100' : 'max-h-0 opacity-0 sm:max-h-12 sm:opacity-75'
+                        isHovered
+                          ? 'max-h-20 opacity-100'
+                          : 'max-h-14 opacity-85 sm:max-h-12 sm:opacity-75'
                       }`}
                     >
                       {industry.description}

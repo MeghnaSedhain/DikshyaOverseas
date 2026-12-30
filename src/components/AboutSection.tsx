@@ -12,11 +12,11 @@ export default function AboutSection({ showHeader = true }: { showHeader?: boole
       id="about"
       data-nav-theme="light"
       className={`relative bg-white text-[#0D0C0C] ${
-        showHeader ? 'py-24 sm:py-32 lg:py-36' : 'py-16 sm:py-24'
+        showHeader ? 'py-16 sm:py-28 lg:py-36' : 'py-14 sm:py-24'
       } overflow-hidden`}
     >
-      <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-10">
-        <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16 items-center">
+      <div className="mx-auto max-w-[1400px] px-4 sm:px-8 lg:px-10">
+        <div className="grid grid-cols-1 gap-10 sm:gap-14 lg:grid-cols-12 lg:gap-16 items-center">
           {/* Left: Concise Brand Introduction */}
           <div id="company" className="scroll-mt-24 lg:col-span-6">
             {showHeader && (
@@ -48,7 +48,7 @@ export default function AboutSection({ showHeader = true }: { showHeader?: boole
             </SectionFade>
 
             <SectionFade delay={0.22}>
-              <div className="mt-9 flex flex-wrap items-center gap-4">
+              <div className="mt-8 sm:mt-9 flex flex-col min-[430px]:flex-row flex-wrap items-stretch min-[430px]:items-center gap-3 sm:gap-4">
                 <button
                   type="button"
                   onClick={() => navigate('/about/company')}

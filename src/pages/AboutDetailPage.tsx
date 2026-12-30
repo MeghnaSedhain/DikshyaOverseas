@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ExternalLink, ZoomIn } from 'lucide-react';
+import { ZoomIn } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
 import PageHero from '../components/PageHero';
 import TeamOrganizationSection from '../components/TeamOrganizationSection';
@@ -46,13 +46,13 @@ function CompanyContent() {
           <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#E31E24]">
             Who We Are
           </p>
-          <h2 className="mt-4 font-display text-3xl font-medium leading-tight tracking-[-0.03em] sm:text-4xl">
+          <h2 className="mt-4 font-display text-3xl font-bold leading-tight tracking-[-0.03em] sm:text-4xl">
             Connecting talent with opportunity across borders.
           </h2>
-          <p className="mt-6 text-lg leading-relaxed text-[#474543]">
+          <p className="mt-6 text-[15px] leading-[1.7] text-[#474543]">
             {COMPANY_INFO.companyIntro}
           </p>
-          <p className="mt-4 text-[15px] leading-[1.7] text-[#63605E]">
+          <p className="mt-4 text-[15px] leading-[1.7] text-[#474543]">
             {COMPANY_INFO.companyDetail}
           </p>
           <div className="mt-7 flex flex-wrap gap-2">
@@ -84,7 +84,9 @@ function CompanyContent() {
               <h3 className="text-xs font-medium uppercase tracking-[0.18em] text-[#E31E24]">
                 Our Mission
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-[#2B2A29]">{COMPANY_INFO.mission}</p>
+              <p className="mt-3 text-sm leading-relaxed text-[#2B2A29]">
+                {COMPANY_INFO.mission}
+              </p>
             </article>
             <article className="rounded-2xl border border-[#E5E5E3] bg-[#F8F8F7] p-5">
               <h3 className="text-xs font-medium uppercase tracking-[0.18em] text-[#736F6C]">
@@ -131,7 +133,7 @@ function CompanyContent() {
                   />
                   <span
                     aria-hidden="true"
-                    className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#0D0C0C] opacity-0 shadow-sm ring-1 ring-black/10 transition-all duration-300 group-hover:opacity-100 group-hover:text-[#E31E24]"
+                    className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#0D0C0C] opacity-100 sm:opacity-0 shadow-sm ring-1 ring-black/10 transition-all duration-300 sm:group-hover:opacity-100 group-hover:text-[#E31E24]"
                   >
                     <ZoomIn className="h-4 w-4" />
                   </span>
@@ -291,7 +293,7 @@ function LeadershipContent() {
                     rel="noreferrer"
                     className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#E31E24] hover:underline"
                   >
-                    LinkedIn <ExternalLink className="h-3 w-3" />
+                    LinkedIn
                   </a>
                 )}
               </div>

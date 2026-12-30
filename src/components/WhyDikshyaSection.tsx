@@ -1,8 +1,29 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { WHY_PILLARS } from '../data/siteData';
 import { WordReveal, SectionFade, MaskImageReveal } from './MotionPrimitives';
 
 export default function WhyDikshyaSection() {
+  const leftPanelRef = useRef<HTMLDivElement>(null);
+  const [leftPanelHeight, setLeftPanelHeight] = useState<number | null>(null);
+
+  useEffect(() => {
+    const leftPanel = leftPanelRef.current;
+    if (!leftPanel) return;
+
+    const observer = new ResizeObserver(([entry]) => {
+      if (entry) {
+        const height = Math.ceil(entry.contentRect.height);
+        setLeftPanelHeight((current) => (current === height ? current : height));
+      }
+    });
+
+    observer.observe(leftPanel);
+    return () => observer.disconnect();
+  }, []);
+
+  const rightPanelStyle: React.CSSProperties & { '--left-panel-height'?: string } =
+    leftPanelHeight === null ? {} : { '--left-panel-height': `${leftPanelHeight}px` };
+
   return (
     <section
       id="why-us"
@@ -10,9 +31,9 @@ export default function WhyDikshyaSection() {
       className="relative bg-white text-[#0D0C0C] py-24 sm:py-32 overflow-hidden"
     >
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-10">
-        <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16 items-start">
+        <div className="grid grid-cols-1 gap-14 lg:grid-cols-2 lg:gap-16 items-start">
           {/* Left Sticky Editorial Intro + Photo */}
-          <div className="lg:col-span-5 lg:sticky lg:top-28">
+          <div ref={leftPanelRef} className="lg:sticky lg:top-0">
             <SectionFade>
               <div className="mb-5">
                 <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#E31E24]">
@@ -43,7 +64,11 @@ export default function WhyDikshyaSection() {
           </div>
 
           {/* Right Editorial Pillar List */}
-          <div className="lg:col-span-7 divide-y divide-[#E5E5E3]">
+          <div
+            data-lenis-prevent
+            style={rightPanelStyle}
+            className="thin-scrollbar lg:h-[var(--left-panel-height)] lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain lg:pr-3 divide-y divide-[#E5E5E3]"
+          >
             {WHY_PILLARS.map((pillar, idx) => (
               <SectionFade
                 key={pillar.id}

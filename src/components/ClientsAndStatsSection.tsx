@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { ExternalLink } from 'lucide-react';
 import { CLIENT_LOGOS, VERIFIED_STATS } from '../data/siteData';
 import { WordReveal, SectionFade } from './MotionPrimitives';
 
@@ -111,12 +110,6 @@ export default function ClientsAndStatsSection({ showHeader = true }: { showHead
             {filteredLogos.map((logo) => {
               const cardInner = (
                 <>
-                  {logo.website && (
-                    <ExternalLink
-                      aria-hidden="true"
-                      className="absolute right-2.5 top-2.5 h-3.5 w-3.5 text-[#9E9A96] opacity-40 transition-all duration-300 group-hover:text-[#E31E24] group-hover:opacity-100"
-                    />
-                  )}
                   <div className="flex h-16 w-full items-center justify-center">
                     <img
                       src={logo.image}

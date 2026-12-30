@@ -1,22 +1,10 @@
 @import "tailwindcss";
 
-@font-face {
-  font-family: 'Minion 3 Caption';
-  src:
-    local('Minion 3 Caption Regular'),
-    local('Minion 3 Caption'),
-    local('Minion3Caption-Regular'),
-    local('Minion3Caption');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
 @theme {
-  --font-sans: 'Minion 3 Caption', 'minion-3-caption', 'Minion 3', 'Minion Pro', 'Source Serif 4', Georgia, serif;
-  --font-display: 'Minion 3 Caption', 'minion-3-caption', 'Minion 3', 'Minion Pro', 'Source Serif 4', Georgia, serif;
-  --font-hero: 'Minion 3 Caption', 'minion-3-caption', 'Minion 3', 'Minion Pro', 'Source Serif 4', Georgia, serif;
-  --font-serif: 'Minion 3 Caption', 'minion-3-caption', 'Minion 3', 'Minion Pro', 'Source Serif 4', Georgia, serif;
+  --font-sans: 'Poppins', sans-serif;
+  --font-display: 'Montserrat', sans-serif;
+  --font-hero: 'Montserrat', sans-serif;
+  --font-serif: 'Montserrat', sans-serif;
 }
 
 @layer base {
@@ -43,10 +31,11 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     scroll-behavior: auto;
+    overflow-x: clip;
   }
 
   body {
-    overflow-x: hidden;
+    overflow-x: clip;
     background-color: #0d0c0c;
     color: #1e1d1c;
     font-family: var(--font-sans);
@@ -60,7 +49,7 @@
 
   h3, h4, h5, h6,
   h3.font-display, h4.font-display, h5.font-display, h6.font-display {
-    font-family: var(--font-sans);
+    font-family: var(--font-display);
     font-weight: 400;
   }
 
@@ -68,9 +57,15 @@
     font-family: var(--font-sans);
   }
 
-  p:not(.uppercase) {
+  p {
     text-align: justify;
+    -webkit-hyphens: auto;
+    hyphens: auto;
   }
+}
+
+.grecaptcha-badge {
+  visibility: hidden;
 }
 
 /* Subtle refined scrollbars matched to logo charcoal + crimson */
@@ -95,6 +90,29 @@
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+.thin-scrollbar {
+  scrollbar-color: #bdbab6 transparent;
+  scrollbar-width: thin;
+}
+
+.thin-scrollbar::-webkit-scrollbar {
+  width: 3px;
+  height: 3px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb {
+  background: #bdbab6;
+  border-radius: 999px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #736f6c;
 }
 
 /* Glass navigation surfaces */

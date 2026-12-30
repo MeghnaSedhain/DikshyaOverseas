@@ -13,12 +13,12 @@ export default function BrandLogo({ variant = 'on-dark', className = '' }: Brand
   if (variant === 'on-dark') {
     return (
       <span
-        className={`inline-flex items-center rounded-full bg-white/96 px-3.5 py-1.5 shadow-[0_6px_24px_-8px_rgba(9,9,9,0.55)] ring-1 ring-white/30 transition-all duration-300 ${className}`}
+        className={`inline-flex items-center rounded-full bg-white/96 px-3 py-1.5 sm:px-3.5 shadow-[0_6px_24px_-8px_rgba(9,9,9,0.55)] ring-1 ring-white/30 transition-all duration-300 ${className}`}
       >
         <img
           src="/logo-original.png"
           alt="Dikshya Overseas Pvt. Ltd."
-          className="h-6 w-auto object-contain sm:h-7"
+          className="h-5 min-[360px]:h-6 w-auto object-contain sm:h-7"
           loading="eager"
           decoding="async"
         />
@@ -31,7 +31,7 @@ export default function BrandLogo({ variant = 'on-dark', className = '' }: Brand
       <img
         src="/logo-original.png"
         alt="Dikshya Overseas Pvt. Ltd."
-        className="h-7 w-auto object-contain sm:h-8"
+        className="h-6 min-[360px]:h-7 w-auto object-contain sm:h-8"
         loading="eager"
         decoding="async"
       />

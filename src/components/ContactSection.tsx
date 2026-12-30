@@ -1,13 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   MapPin,
   Phone,
   Mail,
-  Globe,
   CheckCircle2,
   Send,
-  ExternalLink,
   ShieldCheck,
   AlertCircle,
   Loader2,
@@ -15,6 +14,7 @@ import {
 } from 'lucide-react';
 import { COMPANY_INFO } from '../data/siteData';
 import { APPLE_EASE } from './MotionPrimitives';
+import EmbeddedLocationMap from './EmbeddedLocationMap';
 
 interface FormState {
   fullName: string;
@@ -58,6 +58,12 @@ export default function ContactSection() {
   const [submissionSuccess, setSubmissionSuccess] = useState(false);
 
   const onSubmitRef = useRef<(token: string) => void>(() => {});
+
+  useEffect(() => {
+    if (!submissionSuccess) return;
+    const timeoutId = window.setTimeout(() => setSubmissionSuccess(false), 3500);
+    return () => window.clearTimeout(timeoutId);
+  }, [submissionSuccess]);
 
   const validateFields = () => {
     const nextErrors: Partial<Record<keyof FormState, string>> = {};
@@ -223,117 +229,111 @@ export default function ContactSection() {
     <section
       id="contact"
       data-nav-theme="light"
-      className="relative bg-white text-[#0D0C0C] pt-20 sm:pt-28 pb-0 overflow-hidden"
+      className="relative bg-white text-[#0D0C0C] pt-14 pb-12 sm:pt-24 sm:pb-0 lg:pt-28 overflow-hidden"
     >
-      <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-10">
-        <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16 items-start">
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {submissionSuccess && (
+              <motion.div
+                key="success"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 8 }}
+                role="status"
+                aria-live="polite"
+                className="fixed bottom-4 right-4 left-auto z-[100] mx-0 flex w-[calc(100%-2rem)] max-w-3xl items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800 shadow-lg sm:bottom-6 sm:w-auto"
+              >
+                <CheckCircle2 className="h-5 w-5 shrink-0" />
+                <span>Your inquiry was submitted successfully.</span>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
+        )}
+      <div className="mx-auto max-w-[1400px] px-4 sm:px-8 lg:px-10">
+        <div className="grid grid-cols-1 gap-10 sm:gap-14 lg:grid-cols-12 lg:gap-16 items-start">
           {/* Left: Verified Contact Info & Google Maps */}
-          <div className="lg:col-span-5 space-y-8">
+          <div className="lg:col-span-5 space-y-6 sm:space-y-8 min-w-0">
             <div>
-              <div className="mb-5">
+              <div className="mb-4 sm:mb-5">
                 <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#E31E24]">
                   Direct Channels
                 </span>
               </div>
-              <h2 className="font-display text-[clamp(2rem,3.6vw,3rem)] font-medium leading-[1.08] tracking-[-0.03em] text-[#0D0C0C]">
+              <h2 className="font-display text-[clamp(1.85rem,3.6vw,3rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[#0D0C0C]">
                 Start a Meaningful Conversation.
               </h2>
-              <p className="mt-4 text-[15.5px] leading-[1.7] text-[#54514F]">
+              <p className="mt-3.5 sm:mt-4 text-[15px] sm:text-[15.5px] leading-[1.7] text-[#54514F]">
                 Reach our Kathmandu head office for international staffing partnerships, demand
                 consultations, or candidate inquiries.
               </p>
             </div>
 
-            <div className="space-y-3.5">
-              <div className="flex items-start gap-4 rounded-xl border border-[#E7E7E5] bg-[#F8F8F7] p-4">
+            <div className="space-y-3">
+              <div className="flex items-start gap-3.5 rounded-xl border border-[#E7E7E5] bg-[#F8F8F7] p-4 min-w-0">
                 <MapPin className="h-5 w-5 text-[#E31E24] shrink-0 mt-0.5" />
-                <div>
+                <div className="min-w-0">
                   <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#736F6C]">
                     Office Location
                   </p>
-                  <p className="text-sm font-medium text-[#0D0C0C] mt-0.5">{COMPANY_INFO.address}</p>
+                  <p className="text-sm font-medium text-[#0D0C0C] mt-0.5 break-words">
+                    {COMPANY_INFO.address}
+                  </p>
                 </div>
               </div>
 
               <a
                 href={COMPANY_INFO.phoneHref}
-                className="flex items-start gap-4 rounded-xl border border-[#E7E7E5] bg-[#F8F8F7] p-4 transition-colors hover:border-[#E31E24]"
+                className="flex items-start gap-3.5 rounded-xl border border-[#E7E7E5] bg-[#F8F8F7] p-4 transition-colors hover:border-[#E31E24] min-w-0"
               >
                 <Phone className="h-5 w-5 text-[#E31E24] shrink-0 mt-0.5" />
-                <div>
+                <div className="min-w-0">
                   <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#736F6C]">
                     Direct Phone
                   </p>
-                  <p className="text-sm font-medium text-[#0D0C0C] mt-0.5">{COMPANY_INFO.phone}</p>
+                  <p className="text-sm font-medium text-[#0D0C0C] mt-0.5 break-words">
+                    {COMPANY_INFO.phone}
+                  </p>
                 </div>
               </a>
 
               <a
                 href={COMPANY_INFO.emailHref}
-                className="flex items-start gap-4 rounded-xl border border-[#E7E7E5] bg-[#F8F8F7] p-4 transition-colors hover:border-[#E31E24]"
+                className="flex items-start gap-3.5 rounded-xl border border-[#E7E7E5] bg-[#F8F8F7] p-4 transition-colors hover:border-[#E31E24] min-w-0"
               >
                 <Mail className="h-5 w-5 text-[#E31E24] shrink-0 mt-0.5" />
-                <div>
+                <div className="min-w-0">
                   <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#736F6C]">
                     Email
                   </p>
-                  <p className="text-sm font-medium text-[#0D0C0C] mt-0.5">{COMPANY_INFO.email}</p>
+                  <p className="text-sm font-medium text-[#0D0C0C] mt-0.5 break-all sm:break-words">
+                    {COMPANY_INFO.email}
+                  </p>
                 </div>
               </a>
 
-              <a
-                href={COMPANY_INFO.website}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-start gap-4 rounded-xl border border-[#E7E7E5] bg-[#F8F8F7] p-4 transition-colors hover:border-[#E31E24]"
-              >
-                <Globe className="h-5 w-5 text-[#E31E24] shrink-0 mt-0.5" />
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#736F6C]">
-                    Official Website
-                  </p>
-                  <p className="text-sm font-medium text-[#0D0C0C] mt-0.5">
-                    www.dikshyaoverseas.com
-                  </p>
-                </div>
-              </a>
+              <EmbeddedLocationMap variant="full" className="mt-4 mb-8 w-full sm:mb-10" />
             </div>
           </div>
 
           {/* One contact form; reCAPTCHA appears only after submission. */}
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-7 min-w-0">
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: APPLE_EASE }}
-              className="rounded-2xl bg-[#F0EFED] p-6 sm:p-10"
+              className="rounded-2xl bg-[#F0EFED] p-5 sm:p-10"
             >
-              <AnimatePresence>
-                {submissionSuccess && (
-                  <motion.div
-                    key="success"
-                    initial={{ opacity: 0, y: -8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0 }}
-                    role="status"
-                    aria-live="polite"
-                    className="mb-6 flex items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800"
-                  >
-                    <CheckCircle2 className="h-5 w-5 shrink-0" />
-                    <span>Your inquiry was submitted successfully. You can send another message below.</span>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-
               <motion.form
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 onSubmit={handleFormSubmit}
                 noValidate
-                className="space-y-5"
+                className="space-y-4 sm:space-y-5"
               >
-                    <div className="mb-8">
-                      <h2 className="font-display text-3xl font-medium tracking-[-0.03em] text-[#222] sm:text-4xl">
+                    <div className="mb-6 sm:mb-8">
+                      <h2 className="font-display text-2xl font-medium tracking-[-0.03em] text-[#222] sm:text-4xl">
                         Ready To Get Started?
                       </h2>
                       <p className="mt-2 text-sm text-[#686563]">
@@ -355,7 +355,7 @@ export default function ContactSection() {
                         }}
                         placeholder="Your name"
                         autoComplete="name"
-                        className="w-full rounded-xl border border-[#D7D6D2] bg-[#FCFBF8] px-5 py-5 text-base text-[#0D0C0C] outline-none transition-colors placeholder:text-[#8CA0BD] focus:border-[#E31E24] focus:ring-2 focus:ring-[#E31E24]/15"
+                        className="w-full rounded-xl border border-[#D7D6D2] bg-[#FCFBF8] px-4 py-3.5 sm:px-5 sm:py-4 text-base text-[#0D0C0C] outline-none transition-colors placeholder:text-[#8CA0BD] focus:border-[#E31E24] focus:ring-2 focus:ring-[#E31E24]/15"
                       />
                       {errors.fullName && (
                         <p className="mt-1 text-xs text-[#C2181E]">{errors.fullName}</p>
@@ -376,7 +376,7 @@ export default function ContactSection() {
                         }}
                         placeholder="Email"
                         autoComplete="email"
-                        className="w-full rounded-xl border border-[#D7D6D2] bg-[#FCFBF8] px-5 py-5 text-base text-[#0D0C0C] outline-none transition-colors placeholder:text-[#8CA0BD] focus:border-[#E31E24] focus:ring-2 focus:ring-[#E31E24]/15"
+                        className="w-full rounded-xl border border-[#D7D6D2] bg-[#FCFBF8] px-4 py-3.5 sm:px-5 sm:py-4 text-base text-[#0D0C0C] outline-none transition-colors placeholder:text-[#8CA0BD] focus:border-[#E31E24] focus:ring-2 focus:ring-[#E31E24]/15"
                       />
                       {errors.email && (
                         <p className="mt-1 text-xs text-[#C2181E]">{errors.email}</p>
@@ -394,7 +394,7 @@ export default function ContactSection() {
                         onChange={(e) => setForm({ ...form, phone: e.target.value })}
                         placeholder="Enter number"
                         autoComplete="tel"
-                        className="w-full rounded-xl border border-[#D7D6D2] bg-[#FCFBF8] px-5 py-5 text-base text-[#0D0C0C] outline-none transition-colors placeholder:text-[#8CA0BD] focus:border-[#E31E24] focus:ring-2 focus:ring-[#E31E24]/15"
+                        className="w-full rounded-xl border border-[#D7D6D2] bg-[#FCFBF8] px-4 py-3.5 sm:px-5 sm:py-4 text-base text-[#0D0C0C] outline-none transition-colors placeholder:text-[#8CA0BD] focus:border-[#E31E24] focus:ring-2 focus:ring-[#E31E24]/15"
                       />
                     </div>
 
@@ -414,7 +414,7 @@ export default function ContactSection() {
                           if (errors.message) setErrors({ ...errors, message: undefined });
                         }}
                         placeholder="Write a message..."
-                        className="w-full resize-none rounded-xl border border-[#D7D6D2] bg-[#FCFBF8] px-5 py-5 text-base text-[#0D0C0C] outline-none transition-colors placeholder:text-[#8CA0BD] focus:border-[#E31E24] focus:ring-2 focus:ring-[#E31E24]/15"
+                        className="w-full resize-none rounded-xl border border-[#D7D6D2] bg-[#FCFBF8] px-4 py-3.5 sm:px-5 sm:py-4 text-base text-[#0D0C0C] outline-none transition-colors placeholder:text-[#8CA0BD] focus:border-[#E31E24] focus:ring-2 focus:ring-[#E31E24]/15"
                       />
                       {errors.message && (
                         <p className="mt-1 text-xs text-[#C2181E]">{errors.message}</p>
@@ -468,11 +468,11 @@ export default function ContactSection() {
                       </div>
                     )}
 
-                    <div className="pt-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                    <div className="pt-2 flex items-center gap-3">
                       <button
                         type="submit"
                         disabled={isSubmitting}
-                        className={`group inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-full bg-[#2B2A29] px-8 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#171616] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer ${
+                        className={`group inline-flex shrink-0 items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-[#2B2A29] px-8 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#171616] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer ${
                           RECAPTCHA_SITE_KEY ? 'g-recaptcha' : ''
                         }`}
                         data-sitekey={RECAPTCHA_SITE_KEY || undefined}
@@ -492,28 +492,28 @@ export default function ContactSection() {
                         )}
                       </button>
 
-                      <span className="inline-flex items-center gap-1.5 text-[11px] text-[#736F6C]">
+                      <span className="inline-flex min-w-0 flex-1 items-center gap-1.5 text-[10px] leading-relaxed text-[#736F6C]">
                         <ShieldCheck className="h-3.5 w-3.5 text-[#E31E24] shrink-0" />
                         <span>
-                          Protected by Invisible reCAPTCHA (
+                          This site is protected by reCAPTCHA and the Google{' '}
                           <a
                             href="https://policies.google.com/privacy"
                             target="_blank"
                             rel="noreferrer"
                             className="underline hover:text-[#2B2A29]"
                           >
-                            Privacy
+                            Privacy Policy
                           </a>
-                          {' · '}
+                          {' and '}
                           <a
                             href="https://policies.google.com/terms"
                             target="_blank"
                             rel="noreferrer"
                             className="underline hover:text-[#2B2A29]"
                           >
-                            Terms
+                            Terms of Service
                           </a>
-                          )
+                          {' apply.'}
                         </span>
                       </span>
                     </div>
@@ -524,42 +524,13 @@ export default function ContactSection() {
         </div>
       </div>
 
-      {/* Full-Width Google Maps Band */}
-      <div className="mt-16 sm:mt-20 w-full">
-        <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-10 mb-4 flex flex-wrap items-center justify-between gap-3">
-          <div className="text-sm text-[#54514F]">
-            <span className="font-semibold text-[#0D0C0C]">Find Us:</span> {COMPANY_INFO.address}
-          </div>
-          <a
-            href={COMPANY_INFO.mapsUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E31E24] hover:underline"
-          >
-            Open in Google Maps
-            <ExternalLink className="h-3 w-3" />
-          </a>
-        </div>
-        <div className="relative h-[320px] sm:h-[440px] w-full overflow-hidden border-y border-[#DFDFDC] bg-[#ECECEB]">
-          <iframe
-            title="Dikshya Overseas Location — Tilganga Marg, Kathmandu"
-            src={COMPANY_INFO.mapsEmbedUrl}
-            width="100%"
-            height="100%"
-            allowFullScreen
-            style={{ border: 0 }}
-            className="absolute inset-0 block h-full w-full border-0"
-            referrerPolicy="no-referrer-when-downgrade"
-          />
-        </div>
-      </div>
-
       <AnimatePresence>
         {policyModal && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            data-lenis-prevent
             className="fixed inset-0 z-[90] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
             role="dialog"
             aria-modal="true"
@@ -571,7 +542,7 @@ export default function ContactSection() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 8 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-lg rounded-2xl bg-[#181717] p-7 text-white shadow-2xl"
+              className="relative max-h-[85dvh] w-full max-w-lg overflow-y-auto rounded-2xl bg-[#181717] p-6 sm:p-7 text-white shadow-2xl"
             >
               <button
                 type="button"

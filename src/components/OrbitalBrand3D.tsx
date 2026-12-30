@@ -53,7 +53,7 @@ export default function OrbitalBrand3D({
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
       style={{ perspective: 1000 }}
-      className={`relative flex items-center justify-center select-none ${className}`}
+      className={`relative flex max-w-full items-center justify-center select-none scale-[0.88] min-[380px]:scale-100 ${className}`}
       aria-label="Dikshya Overseas 3D orbital globe emblem"
     >
       {/* Subtle crimson back-halo */}

@@ -18,6 +18,7 @@ export default function CertificateLightbox({
   const activeIndex = activeCert
     ? certificates.findIndex((c) => c.id === activeCert.id)
     : -1;
+  const authorityLines = activeCert?.authority.split(' · ') ?? [];
 
   const goPrev = () => {
     if (activeIndex < 0 || certificates.length < 2) return;
@@ -85,8 +86,11 @@ export default function CertificateLightbox({
                 <h4 className="mt-0.5 font-display text-lg sm:text-xl font-medium text-[#0D0C0C]">
                   {activeCert.title}
                 </h4>
-                <p className="mt-0.5 text-xs text-[#63605E]">
-                  {activeCert.authority} · Issued {activeCert.issuedDate}
+                <p className="mt-0.5 flex flex-col text-xs text-[#63605E]">
+                  {authorityLines.map((line) => (
+                    <span key={line}>{line}</span>
+                  ))}
+                  <span>Issued {activeCert.issuedDate}</span>
                 </p>
               </div>
               <button

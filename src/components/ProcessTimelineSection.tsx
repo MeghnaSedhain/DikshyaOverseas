@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useScroll, useTransform } from 'framer-motion';
+import { ArrowRight } from 'lucide-react';
 import { RECRUITMENT_PROCESS } from '../data/siteData';
 import { WordReveal, SectionFade } from './MotionPrimitives';
 import OrbitalBrand3D from './OrbitalBrand3D';
@@ -55,8 +56,8 @@ export default function ProcessTimelineSection({ showHeader = true }: { showHead
     <section
       id="process"
       data-nav-theme="dark"
-      className={`relative bg-[#0D0C0C] text-white ${
-        showHeader ? 'py-24 sm:py-32' : 'py-16 sm:py-24'
+      className={`relative overflow-x-clip bg-[#0D0C0C] text-white ${
+        showHeader ? 'py-16 sm:py-28 lg:py-32' : 'py-14 sm:py-24'
       }`}
     >
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-10">
@@ -88,31 +89,73 @@ export default function ProcessTimelineSection({ showHeader = true }: { showHead
               </div>
             </div>
 
-            {/* Compact Short 6-Step Overview (Homepage only) */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-              {RECRUITMENT_PROCESS.map((stage) => (
-                <Link
-                  key={stage.step}
-                  to={`/process#process-step-${stage.step}`}
-                  className="group rounded-2xl border border-white/10 bg-[#141313]/85 p-6 transition-all duration-300 hover:border-[#E31E24]/50 hover:bg-[#191616]"
-                >
-                  <div className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.2em]">
-                    <span className="text-[#F05A5F] tabular-nums">{stage.step}</span>
-                    <span className="text-[#9E9A96]">{stage.subtitle}</span>
-                  </div>
-                  <h3 className="mt-3 font-display text-lg font-medium leading-snug text-white group-hover:text-[#F05A5F] transition-colors">
-                    {stage.title}
-                  </h3>
-                </Link>
+            {/* Six-step process timeline (Homepage only) */}
+            <ol className="grid grid-cols-1 gap-y-7 lg:grid-cols-6 lg:gap-x-0">
+              {RECRUITMENT_PROCESS.map((stage, index) => (
+                <li key={stage.step} className="relative">
+                  {index < RECRUITMENT_PROCESS.length - 1 && (
+                    <>
+                      <span
+                        aria-hidden="true"
+                        className="absolute left-5 top-5 bottom-[-3rem] w-px bg-white/15 lg:hidden"
+                      >
+                        <motion.span
+                          className="absolute left-0 top-0 w-full rounded-full bg-[#E31E24] shadow-[0_0_8px_rgba(227,30,36,0.5)]"
+                          initial={{ height: '0%', opacity: 0.85 }}
+                          whileInView={{ height: '100%' }}
+                          viewport={{ once: true, amount: 0.5 }}
+                          transition={{
+                            duration: 0.9,
+                            delay: index * 0.9,
+                            ease: [0.22, 1, 0.36, 1],
+                          }}
+                        />
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="absolute left-5 right-[-1.25rem] top-5 hidden h-px bg-white/15 lg:block"
+                      >
+                        <motion.span
+                          className="absolute left-0 top-0 h-full rounded-full bg-[#E31E24] shadow-[0_0_8px_rgba(227,30,36,0.5)]"
+                          initial={{ width: '0%', opacity: 0.85 }}
+                          whileInView={{ width: '100%' }}
+                          viewport={{ once: true, amount: 0.5 }}
+                          transition={{
+                            duration: 0.9,
+                            delay: index * 0.9,
+                            ease: [0.22, 1, 0.36, 1],
+                          }}
+                        />
+                      </span>
+                    </>
+                  )}
+                  <Link
+                    to={`/process#process-step-${stage.step}`}
+                    className="group relative flex items-start gap-4 sm:min-h-[110px] lg:min-h-0 lg:flex-col lg:gap-5 lg:pr-5"
+                  >
+                    <span className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 bg-[#0D0C0C] font-mono text-xs font-medium tabular-nums text-[#F05A5F] transition-colors duration-300 group-hover:border-[#E31E24] group-hover:bg-[#E31E24] group-hover:text-white">
+                      {stage.step}
+                    </span>
+                    <span className="block pt-0.5 lg:pt-0">
+                      <span className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-[#9E9A96] transition-colors group-hover:text-[#F05A5F]">
+                        {stage.subtitle}
+                      </span>
+                      <span className="mt-2 block max-w-[18rem] font-display text-base font-semibold leading-snug tracking-[-0.02em] text-white transition-colors group-hover:text-[#F05A5F] lg:text-[15px]">
+                        {stage.title}
+                      </span>
+                    </span>
+                  </Link>
+                </li>
               ))}
-            </div>
+            </ol>
 
-            <div className="mt-10 flex justify-center">
+            <div className="mt-10 flex justify-center lg:justify-start">
               <Link
                 to="/process"
-                className="inline-flex items-center justify-center rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-[#0D0C0C] transition-all duration-300 hover:bg-[#E31E24] hover:text-white"
+                className="group inline-flex items-center gap-2 border-b border-[#E31E24]/60 pb-1.5 text-sm font-semibold text-white transition-colors hover:border-[#F05A5F] hover:text-[#F05A5F]"
               >
                 Explore Full Process
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
             </div>
           </>

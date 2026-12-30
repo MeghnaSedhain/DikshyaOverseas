@@ -99,12 +99,12 @@ export default function HeroSection() {
       {/* Bottom-Anchored Cinema Editorial Stage */}
       <motion.div
         style={{ y: contentY, opacity: contentOpacity }}
-        className="relative z-10 mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-10 pt-36 pb-9 sm:pb-11 will-change-transform"
+        className="relative z-10 mx-auto w-full max-w-[1400px] px-4 sm:px-8 lg:px-10 pt-28 sm:pt-36 pb-7 sm:pb-11 will-change-transform"
       >
         <div className="flex flex-col gap-9 lg:flex-row lg:items-end lg:justify-between">
           {/* Left: Sculptural Headline + Supporting Copy + CTAs */}
           <div className="max-w-5xl w-full text-center sm:text-left">
-            <h1 className="font-hero text-[clamp(2rem,4.1vw,3.75rem)] font-medium leading-[1.08] tracking-[-0.025em] text-white">
+            <h1 className="font-hero text-[clamp(2rem,4.1vw,3.75rem)] font-bold leading-[1.08] tracking-[-0.025em] text-white">
               <span className="block">
                 {line1Words.map((word, idx) => (
                   <span
@@ -167,7 +167,7 @@ export default function HeroSection() {
               <button
                 type="button"
                 onClick={() => navigate('/destinations')}
-                className="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-[13.5px] font-semibold text-[#0D0C0C] transition-all duration-300 hover:bg-[#F3F2F1] hover:shadow-[0_14px_38px_-10px_rgba(255,255,255,0.42)] cursor-pointer"
+                className="group inline-flex w-full max-w-[280px] sm:w-auto items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-[13.5px] font-semibold text-[#0D0C0C] transition-all duration-300 hover:bg-[#F3F2F1] hover:shadow-[0_14px_38px_-10px_rgba(255,255,255,0.42)] cursor-pointer"
               >
                 Explore Opportunities
               </button>
@@ -175,7 +175,7 @@ export default function HeroSection() {
               <button
                 type="button"
                 onClick={() => navigate('/contact')}
-                className="inline-flex items-center gap-2 rounded-full border border-white/28 bg-[#0D0C0C]/35 px-6 py-3.5 text-[13.5px] font-semibold text-white backdrop-blur-xl transition-all duration-300 hover:border-[#E31E24] hover:bg-[#E31E24]/18 cursor-pointer"
+                className="inline-flex w-full max-w-[280px] sm:w-auto items-center justify-center gap-2 rounded-full border border-white/28 bg-[#0D0C0C]/35 px-6 py-3.5 text-[13.5px] font-semibold text-white backdrop-blur-xl transition-all duration-300 hover:border-[#E31E24] hover:bg-[#E31E24]/18 cursor-pointer"
               >
                 Partner With Us
               </button>

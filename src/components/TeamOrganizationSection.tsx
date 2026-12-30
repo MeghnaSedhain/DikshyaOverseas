@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Building2, Briefcase, Users, ExternalLink } from 'lucide-react';
+import { Building2, Briefcase, Users } from 'lucide-react';
 import { LEADERSHIP_TEAM } from '../data/siteData';
 
 const ORGANIZATION_GROUPS = [
@@ -203,9 +203,9 @@ export default function TeamOrganizationSection({ showHeader = true }: { showHea
                             target="_blank"
                             rel="noreferrer"
                             aria-label={`${member.name} LinkedIn`}
-                            className="shrink-0 rounded-full p-2 text-[#736F6C] transition-colors hover:bg-[#F8F8F7] hover:text-[#E31E24]"
+                              className="shrink-0 text-xs font-semibold text-[#736F6C] transition-colors hover:text-[#E31E24]"
                           >
-                            <ExternalLink className="h-3.5 w-3.5" />
+                              LinkedIn
                           </a>
                         )}
                       </li>

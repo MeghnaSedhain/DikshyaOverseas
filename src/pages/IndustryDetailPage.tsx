@@ -25,7 +25,7 @@ export default function IndustryDetailPage() {
       {/* Dedicated Industry Hero */}
       <section
         data-nav-theme="dark"
-        className="relative overflow-hidden bg-[#0D0C0C] text-white pt-32 pb-20 sm:pt-40 sm:pb-24 border-b border-white/10"
+        className="relative overflow-hidden bg-[#0D0C0C] text-white pt-28 pb-14 sm:pt-36 sm:pb-20 lg:pt-40 lg:pb-24 border-b border-white/10"
       >
         <img
           src={industry.image}
@@ -36,17 +36,17 @@ export default function IndustryDetailPage() {
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-b from-[#0D0C0C]/82 via-[#0D0C0C]/68 to-[#0D0C0C]"
         />
-        <div className="relative z-10 mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-10">
-          <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs text-[#999592]">
+        <div className="relative z-10 mx-auto max-w-[1400px] px-4 sm:px-8 lg:px-10">
+          <nav aria-label="Breadcrumb" className="mb-5 sm:mb-6 flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs text-[#999592]">
             <Link to="/" className="hover:text-white transition-colors">
               Home
             </Link>
-            <ChevronRight className="h-3.5 w-3.5 opacity-60" />
+            <ChevronRight className="h-3.5 w-3.5 shrink-0 opacity-60" />
             <Link to="/industries" className="hover:text-white transition-colors">
               Industries
             </Link>
-            <ChevronRight className="h-3.5 w-3.5 opacity-60" />
-            <span className="text-[#E6E4E1]">{industry.name}</span>
+            <ChevronRight className="h-3.5 w-3.5 shrink-0 opacity-60" />
+            <span className="text-[#E6E4E1] break-words">{industry.name}</span>
           </nav>
 
           <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#F05A5F] mb-4">
@@ -80,7 +80,7 @@ export default function IndustryDetailPage() {
                 under Department of Foreign Employment Licence No. {COMPANY_INFO.licenceNo}.
               </p>
 
-              <div className="pt-2 flex flex-wrap gap-3">
+              <div className="pt-2 flex flex-col min-[430px]:flex-row flex-wrap gap-3">
                 <Link
                   to="/contact"
                   className="inline-flex items-center justify-center rounded-full bg-[#E31E24] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#C2181E]"

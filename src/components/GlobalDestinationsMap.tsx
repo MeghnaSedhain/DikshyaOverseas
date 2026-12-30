@@ -82,9 +82,9 @@ export default function GlobalDestinationsMap({ showHeader = true }: { showHeade
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(227,30,36,0.12),transparent_60%)]"
       />
 
-      <div className="relative mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-10">
+      <div className="relative mx-auto max-w-[1400px] px-4 sm:px-8 lg:px-10">
         {showHeader && (
-          <div className="max-w-3xl mb-12 sm:mb-16">
+          <div className="max-w-3xl mb-10 sm:mb-16">
             <SectionFade>
               <div className="mb-5">
                 <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#F05A5F]">
@@ -95,7 +95,7 @@ export default function GlobalDestinationsMap({ showHeader = true }: { showHeade
             <WordReveal
               text="Connecting Opportunities Across Borders."
               as="h2"
-              className="font-display text-[clamp(2.2rem,4.5vw,3.9rem)] font-medium leading-[1.06] tracking-[-0.03em] text-white"
+              className="font-display text-[clamp(2rem,4.5vw,3.9rem)] font-medium leading-[1.06] tracking-[-0.03em] text-white"
             />
             <SectionFade delay={0.12}>
               <p className="mt-5 text-base sm:text-lg leading-relaxed text-[#ADAAA6]">
@@ -106,25 +106,27 @@ export default function GlobalDestinationsMap({ showHeader = true }: { showHeade
           </div>
         )}
 
-        {/* Country Selector Pill Strip */}
-        <div className="mb-8 flex flex-wrap gap-2">
-          {DESTINATIONS.map((dest) => {
-            const isActive = dest.id === selected.id;
-            return (
-              <button
-                key={dest.id}
-                type="button"
-                onClick={() => setSelectedId(dest.id)}
-                className={`rounded-full px-4 py-2 text-xs sm:text-[13px] font-medium transition-all duration-300 cursor-pointer ${
-                  isActive
-                    ? 'bg-[#E31E24] text-white shadow-[0_8px_24px_-6px_rgba(227,30,36,0.7)]'
-                    : 'border border-white/15 bg-white/[0.04] text-white/75 hover:border-white/35 hover:text-white'
-                }`}
-              >
-                {dest.name}
-              </button>
-            );
-          })}
+        {/* Country Selector Pill Strip — Horizontal swipe on narrow phones, wrapped pills on sm+ */}
+        <div className="relative mb-6 sm:mb-8 -mx-4 px-4 sm:mx-0 sm:px-0">
+          <div className="flex sm:flex-wrap gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
+            {DESTINATIONS.map((dest) => {
+              const isActive = dest.id === selected.id;
+              return (
+                <button
+                  key={dest.id}
+                  type="button"
+                  onClick={() => setSelectedId(dest.id)}
+                  className={`shrink-0 min-h-[38px] rounded-full px-4 py-2 text-xs sm:text-[13px] font-medium transition-all duration-300 cursor-pointer ${
+                    isActive
+                      ? 'bg-[#E31E24] text-white shadow-[0_8px_24px_-6px_rgba(227,30,36,0.7)]'
+                      : 'border border-white/15 bg-white/[0.04] text-white/75 hover:border-white/35 hover:text-white'
+                  }`}
+                >
+                  {dest.name}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {/* Main Interactive World Map + Destination Spotlight */}
@@ -235,7 +237,7 @@ export default function GlobalDestinationsMap({ showHeader = true }: { showHeade
                   })}
                 </g>
 
-                {/* Destination Location Beacons */}
+                {/* Destination Location Beacons with Expanded Mobile Touch Targets */}
                 {destPoints.map(({ dest, x, y }) => {
                   const isActive = dest.id === selected.id;
                   return (
@@ -244,11 +246,13 @@ export default function GlobalDestinationsMap({ showHeader = true }: { showHeade
                       className="cursor-pointer"
                       onClick={() => setSelectedId(dest.id)}
                     >
+                      {/* Invisible touch hit-area so small Gulf beacons are effortless to tap on phones */}
+                      <circle cx={x} cy={y} r={18} fill="transparent" />
                       {isActive && (
                         <circle
                           cx={x}
                           cy={y}
-                          r={8}
+                          r={10}
                           fill="#E31E24"
                           opacity={0.45}
                           className="beacon-ring"
@@ -257,29 +261,29 @@ export default function GlobalDestinationsMap({ showHeader = true }: { showHeade
                       <circle
                         cx={x}
                         cy={y}
-                        r={isActive ? 5.5 : 3.5}
+                        r={isActive ? 6.5 : 4.2}
                         fill={isActive ? '#FFFFFF' : '#F05A5F'}
                         stroke="#0D0C0C"
-                        strokeWidth={1.5}
+                        strokeWidth={1.6}
                       />
                       {isActive && (
-                        <g transform={`translate(${x}, ${y - 14})`}>
+                        <g transform={`translate(${x}, ${y - 15})`}>
                           <rect
-                            x={-48}
-                            y={-18}
-                            width={96}
-                            height={20}
-                            rx={10}
+                            x={-56}
+                            y={-21}
+                            width={112}
+                            height={23}
+                            rx={11.5}
                             fill="#0D0C0C"
-                            fillOpacity={0.9}
+                            fillOpacity={0.92}
                             stroke="#E31E24"
-                            strokeWidth={1}
+                            strokeWidth={1.2}
                           />
                           <text
                             textAnchor="middle"
-                            y={-4.5}
+                            y={-5.5}
                             fill="#FFFFFF"
-                            fontSize={10}
+                            fontSize={11.5}
                             fontWeight={600}
                             fontFamily="var(--font-sans)"
                           >
