@@ -158,7 +158,7 @@ export default function ClientsAndStatsSection({ showHeader = true }: { showHead
             <h2 className="font-display text-2xl sm:text-3xl font-medium tracking-[-0.025em] text-[#0D0C0C]">
               Our Impact in Numbers
             </h2>
-            <p className="mt-2.5 text-sm sm:text-[15px] leading-relaxed text-[#63605E]">
+            <p className="mt-2.5 text-[15px] sm:text-[15.5px] leading-[1.7] text-[#63605E]">
               A closer look at our global reach, achievements, and commitment to excellence.
             </p>
           </div>

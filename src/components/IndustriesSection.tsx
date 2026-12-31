@@ -62,7 +62,7 @@ export default function IndustriesSection({
               />
             </div>
 
-            <p className="max-w-md text-[15px] leading-relaxed text-[#ADAAA6]">
+            <p className="max-w-md text-[15.5px] sm:text-[16px] leading-[1.7] text-[#ADAAA6]">
               Specialized recruitment spanning 14 essential global sectors, from major infrastructure
               and energy projects to hospitality, healthcare, and modern manufacturing.
             </p>
@@ -218,7 +218,7 @@ export default function IndustriesSection({
                       >
                         {ind.name}
                       </h3>
-                      <p className="text-[13px] leading-relaxed text-[#A8A4A0] pt-0.5">
+                      <p className="text-[14.5px] sm:text-[15px] leading-[1.68] text-[#A8A4A0] pt-0.5">
                         {ind.description}
                       </p>
                     </div>

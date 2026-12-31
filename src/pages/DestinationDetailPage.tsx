@@ -94,7 +94,7 @@ export default function DestinationDetailPage() {
               <h2 className="font-display text-3xl sm:text-4xl font-medium leading-tight tracking-[-0.03em]">
                 Connecting Nepali Talent With Employers in {destination.shortName}.
               </h2>
-              <p className="text-[15.5px] leading-[1.75] text-[#54514F]">
+              <p className="text-[15.5px] sm:text-[16px] leading-[1.75] text-[#54514F]">
                 From requirement analysis and trade testing in Kathmandu to medical clearance,
                 documentation, visa stamping, and post deployment follow up,{' '}
                 {COMPANY_INFO.legalName} manages every step for partner organizations across{' '}
@@ -225,7 +225,7 @@ export default function DestinationDetailPage() {
                 <p className="text-sm font-semibold text-[#0D0C0C]">
                   Active Recruitment Corridor: {destination.name}
                 </p>
-                <p className="mt-1 text-sm leading-relaxed text-[#54514F]">
+                <p className="mt-1 text-[15px] leading-[1.7] text-[#54514F]">
                   Contact our Kathmandu team to request client references, current sector
                   availability, and recruitment schedules for {destination.name}.
                 </p>

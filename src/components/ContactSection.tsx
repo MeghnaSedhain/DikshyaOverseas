@@ -264,7 +264,7 @@ export default function ContactSection() {
               <h2 className="font-display text-[clamp(1.85rem,3.6vw,3rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[#0D0C0C]">
                 Start a Meaningful Conversation.
               </h2>
-              <p className="mt-3.5 sm:mt-4 text-[15px] sm:text-[15.5px] leading-[1.7] text-[#54514F]">
+              <p className="mt-3.5 sm:mt-4 text-[15.5px] sm:text-[16px] leading-[1.72] text-[#54514F]">
                 Reach our Kathmandu head office for international staffing partnerships, demand
                 consultations, or candidate inquiries.
               </p>
@@ -336,7 +336,7 @@ export default function ContactSection() {
                       <h2 className="font-display text-2xl font-medium tracking-[-0.03em] text-[#222] sm:text-4xl">
                         Ready To Get Started?
                       </h2>
-                      <p className="mt-2 text-sm text-[#686563]">
+                      <p className="mt-2 text-[15px] leading-[1.68] text-[#686563]">
                         Your email address will not be published. Required fields are marked.
                       </p>
                     </div>
@@ -558,7 +558,7 @@ export default function ContactSection() {
               <h3 id="contact-policy-title" className="mb-4 font-display text-2xl font-medium">
                 {policyModal === 'privacy' ? 'Privacy Policy' : 'Terms & Conditions'}
               </h3>
-              <p className="text-sm leading-relaxed text-[#D2CFCC]">
+              <p className="text-[15px] leading-[1.7] text-[#D2CFCC]">
                 {policyModal === 'privacy'
                   ? 'Information submitted through our inquiry forms is used strictly by Dikshya Overseas Pvt. Ltd. to respond to employer staffing requests, candidate inquiries, and official recruitment correspondence. We do not sell or distribute personal contact data to unauthorized third parties. For data inquiries, email info@dikshyaoverseas.com.'
                   : 'Content on this website provides general corporate information regarding Dikshya Overseas Pvt. Ltd. services, sectors, and destination corridors. Specific employment roles, terms, and deployment conditions are governed solely by verified demand documents, official contracts, and applicable foreign employment regulations.'}

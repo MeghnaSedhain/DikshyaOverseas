@@ -114,7 +114,7 @@ export default function ServicesSection({ showHeader = true }: { showHeader?: bo
                   <h3 className="font-display text-2xl sm:text-3xl lg:text-[2.2rem] font-medium leading-[1.15] tracking-[-0.025em] text-[#0D0C0C]">
                     {service.headline}
                   </h3>
-                  <p className="mt-5 text-[15.5px] leading-[1.7] text-[#54514F]">
+                  <p className="mt-5 text-[15.5px] sm:text-[16px] leading-[1.72] text-[#54514F]">
                     {service.description}
                   </p>
 

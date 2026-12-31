@@ -293,7 +293,7 @@ export default function ProcessTimelineSection({ showHeader = true }: { showHead
                             {stage.title}
                           </h3>
 
-                          <p className="mt-3 text-[14.5px] sm:text-[15.5px] leading-[1.75] text-[#C8C4C0]">
+                          <p className="mt-3 text-[15px] sm:text-[16px] leading-[1.74] text-[#C8C4C0]">
                             {stage.description}
                           </p>
                         </div>

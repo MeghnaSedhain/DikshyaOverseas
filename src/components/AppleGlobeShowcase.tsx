@@ -258,7 +258,7 @@ export default function AppleGlobeShowcase() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.34, ease: APPLE_EASE }}
-                className="min-h-[148px] sm:min-h-[210px] lg:min-h-[245px]"
+                className="min-h-[168px] sm:min-h-[215px] lg:min-h-[245px]"
               >
                 <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-[#D4D2CF] mb-1.5 sm:mb-2">
                   {activeStop.step} / 0{GLOBE_STOPS.length} · {activeStop.label}
@@ -266,7 +266,7 @@ export default function AppleGlobeShowcase() {
                 <h2 className="font-display text-[clamp(1.5rem,4.2vw,3.4rem)] font-medium leading-[1.08] tracking-[-0.03em] text-white">
                   {activeStop.title}
                 </h2>
-                <p className="mt-2.5 sm:mt-4 text-[13.5px] sm:text-[15.5px] leading-[1.6] sm:leading-[1.68] text-[#ADAAA6] max-w-lg">
+                <p className="mt-2.5 sm:mt-4 text-[14.5px] sm:text-[16px] leading-[1.66] sm:leading-[1.7] text-[#ADAAA6] text-justify [text-align-last:left] [text-justify:inter-word] max-w-full lg:max-w-[540px]">
                   {activeStop.description}
                 </p>
               </motion.div>

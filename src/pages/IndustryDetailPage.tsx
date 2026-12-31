@@ -72,10 +72,10 @@ export default function IndustryDetailPage() {
               <h2 className="font-display text-3xl sm:text-4xl font-medium leading-tight tracking-[-0.03em]">
                 Dedicated Workforce Solutions for {industry.name}.
               </h2>
-              <p className="text-[15.5px] leading-[1.8] text-[#4A4745]">
+              <p className="text-[15.5px] sm:text-[16px] leading-[1.78] text-[#4A4745]">
                 {industry.overview}
               </p>
-              <p className="text-sm leading-[1.7] text-[#63605E]">
+              <p className="text-[15px] leading-[1.72] text-[#63605E]">
                 Every deployment is managed end to end by {COMPANY_INFO.legalName} from Kathmandu
                 under Department of Foreign Employment Licence No. {COMPANY_INFO.licenceNo}.
               </p>
@@ -163,7 +163,7 @@ export default function IndustryDetailPage() {
                     <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#E31E24]/10 text-[#E31E24]">
                       <Check className="h-3.5 w-3.5" />
                     </span>
-                    <p className="text-sm leading-relaxed text-[#474543]">{point}</p>
+                    <p className="text-[15px] leading-[1.68] text-[#474543]">{point}</p>
                   </div>
                 ))}
               </div>

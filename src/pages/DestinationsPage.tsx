@@ -58,7 +58,7 @@ export default function DestinationsPage() {
                     <h3 className="font-display text-2xl font-medium text-[#0D0C0C] mt-1 group-hover:text-[#E31E24] transition-colors">
                       {dest.name}
                     </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-[#54514F]">
+                    <p className="mt-3 text-[15px] leading-[1.7] text-[#54514F]">
                       {dest.description}
                     </p>
                   </div>

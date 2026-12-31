@@ -382,7 +382,7 @@ export default function GlobalDestinationsMap({ showHeader = true }: { showHeade
                       <h3 className="font-display text-2xl sm:text-3xl font-medium text-white mt-1.5">
                         {selected.name}
                       </h3>
-                      <p className="mt-4 text-sm leading-[1.7] text-[#CCC9C5]">
+                      <p className="mt-4 text-[15px] leading-[1.7] text-[#CCC9C5]">
                         {selected.description}
                       </p>
 

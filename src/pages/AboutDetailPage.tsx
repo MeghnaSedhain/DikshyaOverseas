@@ -49,10 +49,10 @@ function CompanyContent() {
           <h2 className="mt-4 font-display text-3xl font-bold leading-tight tracking-[-0.03em] sm:text-4xl">
             Connecting talent with opportunity across borders.
           </h2>
-          <p className="mt-6 text-[15px] leading-[1.7] text-[#474543]">
+          <p className="mt-6 text-[15.5px] sm:text-[16px] leading-[1.72] text-[#474543]">
             {COMPANY_INFO.companyIntro}
           </p>
-          <p className="mt-4 text-[15px] leading-[1.7] text-[#474543]">
+          <p className="mt-4 text-[15.5px] sm:text-[16px] leading-[1.72] text-[#474543]">
             {COMPANY_INFO.companyDetail}
           </p>
           <div className="mt-7 flex flex-wrap gap-2">
@@ -84,7 +84,7 @@ function CompanyContent() {
               <h3 className="text-xs font-medium uppercase tracking-[0.18em] text-[#E31E24]">
                 Our Mission
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-[#2B2A29]">
+              <p className="mt-3 text-[15px] leading-[1.7] text-[#2B2A29]">
                 {COMPANY_INFO.mission}
               </p>
             </article>
@@ -92,7 +92,7 @@ function CompanyContent() {
               <h3 className="text-xs font-medium uppercase tracking-[0.18em] text-[#736F6C]">
                 Our Vision
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-[#2B2A29]">{COMPANY_INFO.vision}</p>
+              <p className="mt-3 text-[15px] leading-[1.7] text-[#2B2A29]">{COMPANY_INFO.vision}</p>
             </article>
           </div>
           <div className="rounded-2xl border border-[#E5E5E3] p-5 text-sm text-[#54514F]">
@@ -195,7 +195,7 @@ function LeadershipContent() {
             <span className="block text-[12.5px] sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-[#E31E24]">
               Chairperson&apos;s Note
             </span>
-            <p className="text-[15px] leading-[1.78] text-[#474543]">
+            <p className="text-[15.5px] sm:text-[16px] leading-[1.76] text-[#474543]">
               “Behind every successful international career is an opportunity, a vision, and a
               trusted partner who believes in making dreams possible. At Dikshya Overseas, we
               believe that recruitment is more than connecting people with jobs; it is about
@@ -236,7 +236,7 @@ function LeadershipContent() {
               <span className="block text-[12.5px] sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-[#E31E24]">
                 Head of Operations&apos; Note
               </span>
-              <p className="text-[15px] leading-[1.78] text-[#474543]">
+              <p className="text-[15.5px] sm:text-[16px] leading-[1.76] text-[#474543]">
                 “Operational excellence is not just about delivering services; it is about ensuring
                 that every journey is smooth, transparent, and built on trust. At Dikshya Overseas,
                 we are committed to making international recruitment a reliable and seamless

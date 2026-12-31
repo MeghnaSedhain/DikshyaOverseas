@@ -28,7 +28,7 @@ export default function Footer() {
             <Link to="/" className="inline-block">
               <BrandLogo variant="on-dark" />
             </Link>
-            <p className="text-justify [text-align-last:left] [text-justify:inter-word] text-[13.5px] leading-[1.72] tracking-[-0.005em] text-[#ADAAA6] max-w-md lg:max-w-[380px]">
+            <p className="text-justify [text-align-last:left] [text-justify:inter-word] text-[14.5px] sm:text-[15px] leading-[1.7] text-[#ADAAA6] max-w-md lg:max-w-[400px]">
               {COMPANY_INFO.secondaryTagline} Delivering ethical, transparent international
               recruitment, talent sourcing, and workforce preparation connecting Nepal with trusted
               global employers.
@@ -187,7 +187,7 @@ export default function Footer() {
             <h4 className="font-display text-2xl font-medium mb-4">
               {policyModal === 'privacy' ? 'Privacy Policy' : 'Terms & Conditions'}
             </h4>
-            <p className="text-sm leading-relaxed text-[#D2CFCC]">
+            <p className="text-[15px] leading-[1.7] text-[#D2CFCC]">
               {policyModal === 'privacy'
                 ? 'Information submitted through our inquiry forms is used strictly by Dikshya Overseas Pvt. Ltd. to respond to employer staffing requests, candidate inquiries, and official recruitment correspondence. We do not sell or distribute personal contact data to unauthorized third parties. For data inquiries, email info@dikshyaoverseas.com.'
                 : 'Content on this website provides general corporate information regarding Dikshya Overseas Pvt. Ltd. services, sectors, and destination corridors. Specific employment roles, terms, and deployment conditions are governed solely by verified demand documents, official contracts, and applicable foreign employment regulations.'}

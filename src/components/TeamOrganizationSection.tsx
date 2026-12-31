@@ -67,7 +67,7 @@ export default function TeamOrganizationSection({ showHeader = true }: { showHea
               <h3 className="mt-5 font-display text-2xl sm:text-[1.95rem] font-medium leading-[1.2] tracking-[-0.02em] text-white">
                 “Teamwork divides the task and multiplies the success”
               </h3>
-              <div className="mt-7 space-y-4 border-t border-white/10 pt-6 text-[15px] leading-[1.8] text-[#D4D2CF]">
+              <div className="mt-7 space-y-4 border-t border-white/10 pt-6 text-[15.5px] sm:text-[16px] leading-[1.78] text-[#D4D2CF]">
                 <p>
                   Our team comprises young, skilled, and dynamic individuals with over a decade of
                   experience in the recruitment field. We believe in getting our hands dirty,
@@ -122,7 +122,7 @@ export default function TeamOrganizationSection({ showHeader = true }: { showHea
               <span className="text-[12.5px] sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-[#E31E24]">
                 Organization
               </span>
-              <p className="mt-4 text-[15px] leading-[1.8] text-[#474543]">
+              <p className="mt-4 text-[15.5px] sm:text-[16px] leading-[1.76] text-[#474543]">
                 Dikshya Overseas is established from the passion and dedication of individuals
                 deeply entrenched in the recruitment industry. With a decade of collective
                 experience, the team, led by the visionary Ms. Dikshya Thapaliya, decided to
@@ -177,7 +177,7 @@ export default function TeamOrganizationSection({ showHeader = true }: { showHea
                     <h3 className="font-display text-xl font-medium text-[#0D0C0C]">
                       {group.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#63605E]">
+                    <p className="mt-2 text-[14.5px] sm:text-[15px] leading-[1.68] text-[#63605E]">
                       {group.description}
                     </p>
                   </div>

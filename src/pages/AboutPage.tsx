@@ -64,7 +64,7 @@ export default function AboutPage() {
                     <h2 className="mt-1.5 font-display text-2xl font-medium tracking-[-0.02em] text-[#0D0C0C] group-hover:text-[#E31E24] transition-colors">
                       {item.title}
                     </h2>
-                    <p className="mt-3 text-sm leading-relaxed text-[#54514F]">
+                    <p className="mt-3 text-[15px] leading-[1.7] text-[#54514F]">
                       {item.description}
                     </p>
                   </div>
